@@ -7,5 +7,8 @@ export const wordKey = (name) => name.normalize().toLowerCase().replaceAll('’'
 const BIGGER = 'claude-';
 export const partnerOf = (deckId) => (deckId.startsWith(BIGGER) ? deckId.slice(BIGGER.length) : BIGGER + deckId);
 
-/** Moves the cards that `isLate` picks to the end; the order is otherwise kept. */
-export const putLast = (cards, isLate) => [...cards.filter((card) => !isLate(card)), ...cards.filter(isLate)];
+/** Moves the cards that `isLate` picks to the end. `arrange` orders each of the two parts. */
+export const putLast = (cards, isLate, arrange = (part) => part) => [
+  ...arrange(cards.filter((card) => !isLate(card))),
+  ...arrange(cards.filter(isLate)),
+];

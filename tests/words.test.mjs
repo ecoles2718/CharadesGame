@@ -26,4 +26,5 @@ test('putLast keeps every card and the order within both parts', () => {
   assert.deepEqual(putLast([1, 2], () => true), [1, 2]);
   assert.deepEqual(putLast([1, 2], () => false), [1, 2]);
   assert.deepEqual(putLast([], () => true), []);
+  assert.deepEqual(putLast([1, 2, 3, 4], (n) => n % 2, (part) => part.toReversed()), [4, 2, 3, 1]);
 });

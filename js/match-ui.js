@@ -13,7 +13,7 @@ export const hasMatchScreens = () => Boolean($('match') && $('turn') && $('winne
 
 /**
  * What it needs from the app:
- * - chosenGame(), and gameOf(deckIds, seconds), which is null if a deck does not exist (any more)
+ * - chosenGame(), and gameOf(deckIds, seconds), which is null if none of the decks exists (any more)
  * - deckState(game): 'ready', 'loading' or 'failed'; loadDecks() tries again
  * - show(view), openDialog(id), goHome()
  * - isMeantTap(): false just after a screen appeared, when a tap was meant for the one before
@@ -38,7 +38,7 @@ export function createMatchUi(storage, app) {
     let match = store.getMatch();
     const game = match && hasDecks ? app.gameOf(match.deckIds, match.seconds) : null;
     if (match && hasDecks && !game) {
-      store.setMatch(null); // its deck is gone
+      store.setMatch(null); // its decks are gone
       match = null;
     }
     const chosen = hasDecks && app.chosenGame();
@@ -60,10 +60,10 @@ export function createMatchUi(storage, app) {
 
   function openSetup() {
     const { names, turns } = store.getSetup();
-    const { name, seconds } = app.chosenGame();
+    const { nameInText, seconds } = app.chosenGame();
     names.forEach((value, i) => { $(`name-${i + 1}`).value = value; });
     for (const radio of document.querySelectorAll('input[name="turns"]')) radio.checked = Number(radio.value) === turns;
-    $('match-deck').textContent = name;
+    $('match-deck').textContent = nameInText;
     $('match-seconds').textContent = String(seconds);
     app.openDialog('match-dialog');
   }
@@ -134,7 +134,7 @@ export function createMatchUi(storage, app) {
     const button = $('turn-start');
     button.disabled = state === 'loading';
     button.textContent = { ready: 'Start', loading: 'Loading…', failed: 'Try again' }[state];
-    $('turn-status').textContent = state === 'failed' ? 'The deck could not be loaded. Check your connection.' : '';
+    $('turn-status').textContent = state === 'failed' ? 'The words could not be loaded. Check your connection.' : '';
   }
 
   $('continue').addEventListener('click', showNext);
@@ -198,10 +198,10 @@ export function createMatchUi(storage, app) {
   return {
     update,
     showNext,
-    /** Words that were not yet shown in the match first. */
-    order(cards) {
+    /** Words that were not yet shown in the match first, ordered by `arrange`. */
+    order(cards, arrange) {
       const match = store.getMatch();
-      return match ? newWordsFirst(match, cards) : cards;
+      return match ? newWordsFirst(match, cards, arrange) : arrange(cards);
     },
     /** Saved at once, so the word stays out of the match even if the app is closed now. */
     wordShown(name) {

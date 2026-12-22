@@ -1,9 +1,11 @@
 // Screens, input, sound and phone features. The rules of a round live in engine.js.
-import { createRound, createTilt, parseDeck, shuffle } from './engine.js';
+import { createRound, createTilt, parseDeck } from './engine.js';
 import { createMatchUi, hasMatchScreens } from './match-ui.js';
+import { MIX, cleanMix, drawEvenly, gameKey } from './mix.js';
+import { createMixUi, hasMixDialog } from './mix-ui.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
 import { createStore } from './storage.js';
-import { putLast } from './words.js';
+import { putLast, wordKey } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const now = () => performance.now();
@@ -104,24 +106,37 @@ async function loadDecks() {
 function fillDeckSelect() {
   if (!decks.length) return;
   deckSelect.replaceChildren(...decks.map((deck) => new Option(deck.name, deck.id)));
-  const saved = store.getSettings().deckId;
-  deckSelect.value = decks.some((deck) => deck.id === saved) ? saved : decks[0].id;
+  const mix = savedMix();
+  if (mixUi) deckSelect.add(new Option(mix ? `Mix: ${mix.length} decks` : 'Mix decks…', MIX));
+  selectSavedDeck();
   deckSelect.disabled = false;
   showHighScores();
 }
 
+/** The decks last mixed that still exist, or null if that is no mix (any more). */
+const savedMix = () => cleanMix(store.getSettings().mix, decks.map((deck) => deck.id));
+
+function selectSavedDeck() {
+  const saved = store.getSettings().deckId;
+  const exists = saved === MIX ? mixUi && savedMix() : decks.some((deck) => deck.id === saved);
+  deckSelect.value = exists ? saved : decks[0].id;
+}
+
 function updateStart() {
-  const ready = decks.length > 0 && deckCards.has(deckSelect.value);
+  const chosen = chosenGame();
+  const ready = Boolean(chosen) && isLoaded(chosen);
   const failed = !ready && !loadingDecks;
   startButton.disabled = !ready;
   startButton.textContent = ready || failed ? 'Start Game' : 'Loading…';
   if (failed) {
     if (!decks.length) deckSelect.replaceChildren(new Option('No decks'));
-    $('deck-error-text').textContent = decks.length
-      ? 'This deck could not be loaded. Check your connection, or pick another deck.'
-      : 'The word decks could not be loaded. Check your connection.';
+    let text = 'This deck could not be loaded. Check your connection, or pick another deck.';
+    if (!decks.length) text = 'The word decks could not be loaded. Check your connection.';
+    else if (isMix(chosen)) text = 'A deck of this mix could not be loaded. Check your connection.';
+    $('deck-error-text').textContent = text;
   }
   $('deck-error').hidden = !failed;
+  mixUi?.update(isMix(chosen));
   matchUi?.update(decks.length > 0);
 }
 
@@ -160,7 +175,7 @@ function useRatingsLink() {
 
 function showCredit() {
   const credit = $('credit');
-  if (credit) credit.hidden = !ratings.has(deckSelect.value); // missing only if an old copy of index.html was cached
+  if (credit) credit.hidden = !chosenGame()?.deckIds.some(ratings.has); // missing only if an old copy of index.html was cached
 }
 
 // ---------------------------------------------------------------- sound
@@ -511,7 +526,7 @@ let finished = null; // what the "Deck finished!" dialog is about: { game, turn 
 let game = null; // what the round is played with, see gameOf()
 let matchTurn = null; // the turn of the match that the round is, or null for a normal round
 let recap = []; // every word shown: { card, mark, miss }, see MARKS; `miss` is the mark if it is not correct
-const lastRecaps = new Map(); // game key -> recap of its latest round since the app was opened
+const lastRecaps = new Map(); // deck id -> recap of the latest round with that deck since the app was opened
 let frame = 0;
 let starting = null; // an object of its own for each start, while the phone asks about the tilt sensor
 let shown = {};
@@ -519,19 +534,34 @@ let shown = {};
 const isPaused = () => Boolean(round?.state.paused);
 
 /**
- * What a round is played with, or null if there is no such deck. High scores are kept under `key`.
- * Today a game always has one deck, and its key is the id of that deck.
+ * What a round is played with: one deck or a mix. High scores are kept under `key`.
+ * Decks that do not exist (any more) are left out; null if there are no others.
  */
 function gameOf(deckIds, seconds) {
-  const deck = deckIds.length === 1 && decks.find((item) => item.id === deckIds[0]);
-  return deck ? { key: deck.id, name: deck.name, deckIds: [deck.id], seconds } : null;
+  const found = decks.filter((deck) => deckIds.includes(deck.id));
+  if (!found.length) return null;
+  const ids = found.map((deck) => deck.id);
+  const isOne = found.length === 1;
+  return {
+    key: gameKey(ids),
+    name: isOne ? found[0].name : `Mix of ${found.length} decks`,
+    nameInText: isOne ? found[0].name : `this mix of ${found.length} decks`,
+    deckIds: ids,
+    seconds,
+  };
 }
 
-/** The deck and time chosen on home. */
-const chosenGame = () => gameOf([deckSelect.value], store.getSettings().seconds);
+const isMix = (wanted) => wanted?.deckIds.length > 1;
+
+/** The deck or mix and the time chosen on home. */
+function chosenGame() {
+  const deckIds = deckSelect.value === MIX ? savedMix() ?? [] : [deckSelect.value];
+  return gameOf(deckIds, store.getSettings().seconds);
+}
 
 const isLoaded = ({ deckIds }) => deckIds.every((id) => deckCards.has(id));
 
+/** In a mix, a name can be in it more than once: see drawEvenly(). */
 function cardsLeft({ deckIds }) {
   return deckIds.flatMap((deckId) => {
     const unseen = new Set(store.unseen(deckId, namesIn(deckId)));
@@ -548,15 +578,25 @@ function startGame(wanted, turn = null) {
     return;
   }
   finished = { game: wanted, turn };
-  $('finished-deck').textContent = wanted.name;
+  $('finished-title').textContent = isMix(wanted) ? 'Mix finished!' : 'Deck finished!';
+  $('finished-deck').textContent = wanted.nameInText;
+  const ask = $('finished-ask'); // missing only if an old copy of index.html was cached
+  if (ask) ask.textContent = isMix(wanted) ? 'Reset these decks and play them again?' : 'Reset this deck and play it again?';
   openDialog('finished-dialog');
 }
 
-/** Words shown but not guessed in the latest round come up last, not straight away again. */
-function deal(key, cards) {
-  const missed = new Set((lastRecaps.get(key) ?? []).filter((entry) => entry.mark !== 'correct')
-    .map((entry) => entry.card));
-  return putLast(shuffle(cards), (card) => missed.has(card));
+const isMissed = (entry) => entry.mark !== 'correct';
+const keyOf = (card) => wordKey(card.name);
+
+/**
+ * Words shown but not guessed in the latest round with a deck come up last, not straight away again.
+ * In a match, the words already shown in it come even after those.
+ */
+function deal({ deckIds }, turn, cards) {
+  const missed = new Set(deckIds.flatMap((id) => lastRecaps.get(id) ?? []).filter(isMissed)
+    .map((entry) => keyOf(entry.card)));
+  const draw = (part) => putLast(part, (card) => missed.has(keyOf(card)), (half) => drawEvenly(half));
+  return turn === null ? draw(cards) : matchUi.order(cards, draw);
 }
 
 /** Everything that needs the tap itself happens before the first await. */
@@ -575,9 +615,7 @@ async function beginRound(wanted, turn, cards) {
   game = wanted;
   matchTurn = turn;
   recap = [];
-  let words = deal(game.key, cards);
-  if (matchTurn !== null) words = matchUi.order(words);
-  round = createRound({ words, durationMs: game.seconds * 1000 });
+  round = createRound({ words: deal(game, matchTurn, cards), durationMs: game.seconds * 1000 });
   shown = {};
   resetTilt();
   $('pause-overlay').hidden = true;
@@ -616,7 +654,7 @@ function handle(events) {
   for (const event of events) {
     if (event.type === 'word') {
       recap.push({ card: event.word, mark: null, miss: null });
-      lastRecaps.set(game.key, recap);
+      for (const deckId of game.deckIds) lastRecaps.set(deckId, recap);
       if (matchTurn !== null) matchUi.wordShown(event.word.name);
     } else if (event.type === 'correct' || event.type === 'skip') {
       action = event.type;
@@ -739,16 +777,26 @@ function saveAndShowScore() {
   $('result-message').textContent = message;
   $('result-score').textContent = String(score);
   const notes = [];
-  if (best === 'first') notes.push(`First high score for ${game.name} at ${game.seconds} seconds.`);
+  if (best === 'first') notes.push(`First high score for ${game.nameInText} at ${game.seconds} seconds.`);
   else if (!best && recordsBefore.best) notes.push(`Score to beat: ${recordsBefore.best}`);
   if (bestEver && recordsBefore.bestEver) notes.push('Your best ever!');
-  const left = cardsLeft(game).length;
-  if (!left) notes.push("That's every word in this deck!");
-  else if (endReason === 'words') notes.push(left === 1 ? 'Only the word you skipped is left.' : `Only the ${left} words you skipped are left.`);
+  const left = new Set(cardsLeft(game).map(keyOf));
+  if (!left.size) notes.push(`That's every word in this ${isMix(game) ? 'mix' : 'deck'}!`);
+  else if (endReason === 'words') notes.push(wordsLeftNote(left));
   $('result-note').textContent = notes.join('\n');
   screens.results.classList.toggle('is-high', isHigh);
   if (matchTurn !== null) matchUi.showScore(matchTurn, score);
   return score;
+}
+
+/** Every word was shown. Those left were skipped, or a mix has another word of the same name in a second deck. */
+function wordsLeftNote(left) {
+  const skipped = new Set(recap.filter(isMissed).map((entry) => keyOf(entry.card)));
+  const isOne = left.size === 1;
+  if ([...left].every((key) => skipped.has(key))) {
+    return isOne ? 'Only the word you skipped is left.' : `Only the ${left.size} words you skipped are left.`;
+  }
+  return isOne ? 'Only 1 word is left.' : `Only ${left.size} words are left.`;
 }
 
 const MARKS = {
@@ -809,6 +857,22 @@ function goHome() {
   show('home');
   backGuard.disarm();
 }
+
+// ---------------------------------------------------------------- a mix of decks
+
+const mixUi = hasMixDialog() ? createMixUi({
+  decks: () => decks,
+  savedMix,
+  /** The keys of the words that can still come up, or null if the deck is not loaded. */
+  wordsLeft: (deckId) => (deckCards.has(deckId) ? cardsLeft({ deckIds: [deckId] }).map(keyOf) : null),
+  isLoading: () => loadingDecks,
+  openDialog,
+  choose(mix) {
+    store.saveSettings({ deckId: MIX, mix });
+    fillDeckSelect();
+    updateStart();
+  },
+}) : null;
 
 // ---------------------------------------------------------------- a match
 
@@ -872,10 +936,10 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------------------------------------------------------------- home
 
-/** The score for the chosen deck and time. Blank until the deck list is here. */
+/** The score for the chosen deck or mix and the time. Blank until the deck list is here. */
 function showHighScores() {
-  const { seconds } = store.getSettings();
-  const best = store.getBest(deckSelect.value, seconds);
+  const chosen = chosenGame();
+  const best = chosen ? store.getBest(chosen.key, chosen.seconds) : 0;
   if (decks.length) $('high-score').textContent = best ? `High Score: ${best}` : 'No score yet';
   const bestEver = store.getHighScore();
   $('best-ever').textContent = `Best ever: ${bestEver}`;
@@ -907,6 +971,11 @@ $('finished-yes').addEventListener('click', () => {
 });
 $('deck-retry').addEventListener('click', loadDecks);
 deckSelect.addEventListener('change', () => {
+  if (deckSelect.value === MIX && !savedMix()) {
+    selectSavedDeck(); // the earlier choice stays until a mix is made
+    mixUi.open();
+    return;
+  }
   store.saveSettings({ deckId: deckSelect.value });
   updateStart();
   showHighScores();

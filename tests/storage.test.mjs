@@ -13,7 +13,7 @@ function fakeBackend(initial) {
   };
 }
 
-const DEFAULTS = { deckId: null, seconds: 60, theme: null };
+const DEFAULTS = { deckId: null, mix: null, seconds: 60, theme: null };
 
 function assertEmpty(store) {
   assert.deepEqual(store.getSeen('movies'), []);
@@ -32,14 +32,14 @@ test('everything survives a restart, under one key in the agreed shape', () => {
   assert.deepEqual([...backend.items.keys()], [KEY]);
   assert.deepEqual(JSON.parse(backend.items.get(KEY)), {
     version: 1, seen: { movies: ['Jaws'] }, highScore: 7, best: { movies: { 60: 7 } },
-    settings: { deckId: 'movies', seconds: 90, theme: null },
+    settings: { deckId: 'movies', mix: null, seconds: 90, theme: null },
   });
 
   const reopened = createStore(backend);
   assert.deepEqual(reopened.getSeen('movies'), ['Jaws']);
   assert.equal(reopened.getHighScore(), 7);
   assert.equal(reopened.getBest('movies', 60), 7);
-  assert.deepEqual(reopened.getSettings(), { deckId: 'movies', seconds: 90, theme: null });
+  assert.deepEqual(reopened.getSettings(), { deckId: 'movies', mix: null, seconds: 90, theme: null });
 });
 
 test('unseen keeps order, and resetSeen clears one deck or all of them', () => {
@@ -101,7 +101,7 @@ test('data exactly as the version before best scores wrote it loads intact', () 
   const check = (store) => {
     assert.deepEqual(store.getSeen('movies'), ['Jaws', 'Up']);
     assert.deepEqual(store.getSeen('characters'), ['Dobby']);
-    assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 90, theme: null });
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', mix: null, seconds: 90, theme: null });
   };
   const store = createStore(backend);
   check(store);
@@ -122,7 +122,7 @@ test('corrupt best scores are dropped without losing the rest', () => {
   const intact = (store) => {
     assert.deepEqual(store.getSeen('movies'), ['Jaws']);
     assert.equal(store.getHighScore(), 12);
-    assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 30, theme: null });
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', mix: null, seconds: 30, theme: null });
   };
   for (const best of ['null', '5', '"x"', '[]', '[[1]]', '{"movies":null}', '{"movies":7}', '{"movies":"7"}',
     '{"movies":[7]}', '{"movies":{}}', ...['"7"', '-7', '0', '1.5', '1e999', 'null', '{}', '[7]', 'true']
@@ -146,7 +146,7 @@ test('invalid settings leave the saved ones alone', () => {
   const store = createStore(fakeBackend());
   store.saveSettings({ deckId: 'movies', seconds: 30 });
   for (const bad of [{ seconds: 45 }, { seconds: '60' }, { deckId: 5 }, null, undefined]) store.saveSettings(bad);
-  assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 30, theme: null });
+  assert.deepEqual(store.getSettings(), { deckId: 'movies', mix: null, seconds: 30, theme: null });
   store.saveSettings({ deckId: null });
   assert.equal(store.getSettings().deckId, null);
 });
@@ -275,7 +275,7 @@ test('seen words of the two old character decks become names in "characters"', (
     assert.deepEqual(store.getSeen('movies-new'), []);
     assert.deepEqual(store.getSeen('characters-with-actors'), []);
     assert.equal(store.getHighScore(), 12);
-    assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 90, theme: null });
+    assert.deepEqual(store.getSettings(), { deckId: 'characters', mix: null, seconds: 90, theme: null });
   };
   check();
   check();
@@ -290,12 +290,12 @@ test('the old decks move over together with scores', () => {
   assert.deepEqual(createStore(backend).submitScore('characters', 90, 13), { best: 'first', bestEver: true });
   const store = createStore(backend);
   assert.deepEqual(store.getSeen('characters'), MIGRATED);
-  assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 90, theme: null });
+  assert.deepEqual(store.getSettings(), { deckId: 'characters', mix: null, seconds: 90, theme: null });
   assert.equal(store.getHighScore(), 13);
   store.resetSeen();
   assert.deepEqual(JSON.parse(backend.items.get(KEY)), {
     version: 1, seen: {}, highScore: 13, best: { characters: { 60: 6, 90: 13 }, movies: { 30: 4 } },
-    settings: { deckId: 'characters', seconds: 90, theme: null },
+    settings: { deckId: 'characters', mix: null, seconds: 90, theme: null },
   });
 });
 
@@ -311,7 +311,7 @@ test('old seen words do not come back after a reset', () => {
 test('either old deck id in the settings becomes "characters"', () => {
   for (const deckId of ['characters-with-actors', 'movies-new']) {
     const store = createStore(fakeBackend(JSON.stringify({ settings: { deckId, seconds: 30 } })));
-    assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 30, theme: null });
+    assert.deepEqual(store.getSettings(), { deckId: 'characters', mix: null, seconds: 30, theme: null });
     assert.deepEqual(store.getSeen('characters'), []);
   }
 });
@@ -346,17 +346,17 @@ test('the theme is saved without touching anything else, and a bad one is ignore
   for (const theme of ['dark', 'light', null]) {
     createStore(backend).saveSettings({ theme });
     for (const bad of [{ theme: 'blue' }, { theme: true }, { theme: ['dark'] }, {}]) createStore(backend).saveSettings(bad);
-    assert.deepEqual(JSON.parse(backend.items.get(KEY)), { ...old, settings: { ...old.settings, theme } });
+    assert.deepEqual(JSON.parse(backend.items.get(KEY)), { ...old, settings: { ...old.settings, mix: null, theme } });
   }
   createStore(backend).saveSettings({ theme: 'dark' });
   createStore(backend).saveSettings({ deckId: 'dnd', seconds: 30 });
-  assert.deepEqual(createStore(backend).getSettings(), { deckId: 'dnd', seconds: 30, theme: 'dark' });
+  assert.deepEqual(createStore(backend).getSettings(), { deckId: 'dnd', mix: null, seconds: 30, theme: 'dark' });
 });
 
 test('a damaged saved theme follows the phone', () => {
   for (const theme of ['Dark', 1, true, {}, ['dark'], null]) {
     const store = createStore(fakeBackend(JSON.stringify({ highScore: 3, settings: { deckId: 'movies', seconds: 30, theme } })));
-    assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 30, theme: null });
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', mix: null, seconds: 30, theme: null });
     assert.equal(store.getHighScore(), 3);
   }
 });
@@ -466,4 +466,31 @@ test('resetting a finished deck frees all its words and leaves the other words o
   assert.deepEqual(store.unseen('movies', small), small);
   assert.deepEqual(store.getSeen('claude-movies'), ['Alien', 'Up']);
   assert.deepEqual(store.getSeen('dnd'), ['Ghost']);
+});
+
+test('the mix is saved with the settings, and choosing one deck keeps it for later', () => {
+  const backend = fakeBackend();
+  createStore(backend).saveSettings({ deckId: 'mix', mix: ['movies', 'dnd', 'movies'] });
+  assert.deepEqual(createStore(backend).getSettings(), { deckId: 'mix', mix: ['movies', 'dnd'], seconds: 60, theme: null });
+  createStore(backend).saveSettings({ deckId: 'science', seconds: 30 });
+  assert.deepEqual(createStore(backend).getSettings(), { deckId: 'science', mix: ['movies', 'dnd'], seconds: 30, theme: null });
+  createStore(backend).saveSettings({ mix: ['movies'] }); // no mix: the saved one stays
+  assert.deepEqual(createStore(backend).getSettings().mix, ['movies', 'dnd']);
+  createStore(backend).saveSettings({ mix: null });
+  assert.equal(createStore(backend).getSettings().mix, null);
+});
+
+test('a damaged mix reads as no mix and loses nothing else', () => {
+  for (const mix of [undefined, null, 5, 'movies', {}, [], ['movies'], ['movies', 'movies'], ['movies', 5, null, '']]) {
+    const store = createStore(fakeBackend(JSON.stringify({ highScore: 3, settings: { deckId: 'movies', mix, seconds: 30 } })));
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', mix: null, seconds: 30, theme: null });
+    assert.equal(store.getHighScore(), 3);
+  }
+});
+
+test('a mix has its own best scores', () => {
+  const backend = fakeBackend();
+  createStore(backend).submitScore('mix:dnd+movies', 60, 7);
+  assert.equal(createStore(backend).getBest('mix:dnd+movies', 60), 7);
+  assert.equal(createStore(backend).getBest('movies', 60), 0);
 });

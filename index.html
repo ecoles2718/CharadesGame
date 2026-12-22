@@ -47,7 +47,10 @@
       <div class="selectors">
         <div class="field">
           <label class="field-label" for="deck">Deck</label>
-          <select id="deck" disabled><option>Loading…</option></select>
+          <div class="deck-row">
+            <select id="deck" disabled><option>Loading…</option></select>
+            <button id="edit-mix" class="btn plain edit-mix" type="button" hidden>Edit mix</button>
+          </div>
         </div>
         <fieldset class="field">
           <legend class="field-label">Time</legend>
@@ -198,6 +201,16 @@
     </div>
   </dialog>
 
+  <dialog id="mix-dialog" class="dialog mix-dialog" aria-labelledby="mix-title" aria-describedby="mix-status">
+    <h2 id="mix-title">Mix decks</h2>
+    <form id="mix-form" class="dialog-body mix-decks" autocomplete="off"></form>
+    <div class="dialog-actions">
+      <p id="mix-status" class="mix-status" role="status"></p>
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="mix-done" class="btn green" type="submit" form="mix-form">Done</button>
+    </div>
+  </dialog>
+
   <dialog id="how-dialog" class="dialog" aria-labelledby="how-title">
     <h2 id="how-title">How to Play</h2>
     <div class="dialog-body">
@@ -232,7 +245,7 @@
   <dialog id="finished-dialog" class="dialog" aria-labelledby="finished-title">
     <h2 id="finished-title">Deck finished!</h2>
     <div class="dialog-body">
-      <p>You have seen every word in <strong id="finished-deck"></strong>. Reset this deck and play it again?</p>
+      <p>You have seen every word in <strong id="finished-deck"></strong>. <span id="finished-ask">Reset this deck and play it again?</span></p>
     </div>
     <div class="dialog-actions">
       <button class="btn plain" type="button" data-close>Cancel</button>

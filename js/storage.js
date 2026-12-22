@@ -1,4 +1,5 @@
 // Saved progress. Bad or missing data reads as empty, and nothing here throws.
+import { cleanMix } from './mix.js';
 import { partnerOf, wordKey } from './words.js';
 
 const KEY = 'emilys-charades:v1';
@@ -7,10 +8,11 @@ const THEMES = ['light', 'dark', null]; // null = follow the phone
 
 const isObject = (value) => typeof value === 'object' && value !== null;
 
-function cleanSettings(raw, fallback = { deckId: null, seconds: 60, theme: null }) {
-  const { deckId, seconds, theme } = isObject(raw) ? raw : {};
+function cleanSettings(raw, fallback = { deckId: null, mix: null, seconds: 60, theme: null }) {
+  const { deckId, mix, seconds, theme } = isObject(raw) ? raw : {};
   return {
     deckId: typeof deckId === 'string' || deckId === null ? deckId : fallback.deckId,
+    mix: mix === null ? null : cleanMix(mix) ?? fallback.mix, // the decks last mixed; played if deckId is MIX
     seconds: SECONDS.includes(seconds) ? seconds : fallback.seconds,
     theme: THEMES.includes(theme) ? theme : fallback.theme,
   };

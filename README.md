@@ -40,6 +40,8 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
   each with a bigger "Claude" version.
 - Words marked Correct do not come back, even after closing the game, until you reset them. When you finish a
   deck, the game offers to reset just that one.
+- **Mix decks**, at the end of the deck list, plays two or more decks as one. Each deck comes up equally often,
+  a word that is in several decks comes up once, and each mix has its own high scores.
 - Skipped words, and the one showing when the time runs out, come up again in a later round.
 - A word guessed in a deck does not come up in its matching one either, such as Movies and Claude Movies.
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.

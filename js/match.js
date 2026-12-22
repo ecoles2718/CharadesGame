@@ -69,13 +69,17 @@ export function withShown(match, name) {
   return { ...match, shown: [...match.shown.filter((other) => other !== key), key] };
 }
 
-/** Words already shown in the match come up only after all others, the one shown longest ago first. */
-export function newWordsFirst(match, cards) {
+/**
+ * Words already shown in the match come up only after all others, the one shown longest ago first
+ * and none of them twice. `arrange` orders the others.
+ */
+export function newWordsFirst(match, cards, arrange = (part) => part) {
   const shownAt = new Map(match.shown.map((key, i) => [key, i]));
   const at = (card) => shownAt.get(wordKey(card.name));
   const fresh = (card) => at(card) === undefined;
   const shown = cards.filter((card) => !fresh(card)).sort((a, b) => at(a) - at(b));
-  return [...cards.filter(fresh), ...shown];
+  const once = shown.filter((card, i) => i === 0 || at(card) !== at(shown[i - 1]));
+  return [...arrange(cards.filter(fresh)), ...once];
 }
 
 // ---------------------------------------------------------------- saving

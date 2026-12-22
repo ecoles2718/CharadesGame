@@ -79,6 +79,13 @@ test('words shown in the match come after all others, the one shown longest ago 
   assert.deepEqual(newWordsFirst(match, []), []);
 });
 
+test('only the words not yet shown are arranged, and a shown name of two decks comes up once', () => {
+  const match = withShown(withShown(start(), 'Alpha'), 'Beta');
+  const mixed = cards('Beta', 'New 1', 'ALPHA', 'New 2', 'Alpha', 'beta');
+  const names = newWordsFirst(match, mixed, (part) => part.toReversed()).map((card) => card.name);
+  assert.deepEqual(names, ['New 2', 'New 1', 'ALPHA', 'Beta']);
+});
+
 test('a saved match comes back the same', () => {
   const backend = fakeBackend();
   const match = withShown(play(start({ first: 1, deckIds: ['movies', 'dnd'] }), 3), '__proto__');
