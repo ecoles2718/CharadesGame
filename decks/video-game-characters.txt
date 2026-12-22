@@ -1,0 +1,186 @@
+Tracer
+Reinhardt
+Junkrat
+Mercy
+Genji
+D.Va
+Winston
+Widowmaker
+Soldier: 76
+Sombra
+Ashe
+Zenyatta
+Torbjörn
+Pharah
+Roadhog
+Moira
+Orisa
+Echo
+Zarya
+Doomfist
+Brigitte
+Bastion
+Symmetra
+Ana
+Sigma
+Echo
+Ramattra
+Sojourn
+Kiriko
+Junker Queen
+Lifeweaver
+Ramattra
+
+Ahri
+Lux
+Garen
+Ezreal
+Thresh
+Jinx
+Yasuo
+Zed
+Teemo
+Lee Sin
+Miss Fortune
+Darius
+Ashe
+Riven
+Katarina
+Warwick
+Blitzcrank
+Morgana
+Syndra
+Rengar
+Sett
+Aphelios
+Samira
+Viego
+Seraphine
+Senna
+Lucian
+Ornn
+Irelia
+Camille
+Kayn
+Nidalee
+Talon
+Draven
+Kindred
+Pyke
+Azir
+Swain
+Xayah
+Rakan
+Kaisa
+Jhin
+Mordekaiser
+Yuumi
+Fiddlesticks
+Volibear
+Kled
+Rumble
+Nunu
+Graves
+Ziggs
+Malphite
+Shen
+Sona
+Heimerdinger
+
+Spider-Man
+Iron Man
+Captain America
+Thor
+Hulk
+Black Widow
+Wolverine
+Deadpool
+Doctor Strange
+Black Panther
+Scarlet Witch
+Loki
+Magneto
+Venom
+Thanos
+Hawkeye
+Ant-Man
+Daredevil
+Punisher
+Ghost Rider
+Captain Marvel
+Falcon
+Winter Soldier
+Nick Fury
+Storm
+Cyclops
+Jean Grey
+Professor X
+Beast
+Nightcrawler
+Gambit
+Colossus
+Silver Surfer
+Drax
+Rocket Raccoon
+Groot
+Star-Lord
+Nebula
+Gamora
+Hela
+Elektra
+Blade
+Ms. Marvel
+Doctor Doom
+Kingpin
+Carnage
+Green Goblin
+Mystique
+
+Thrall
+Jaina Proudmoore
+Arthas Menethil
+Sylvanas Windrunner
+Illidan Stormrage
+Tyrande Whisperwind
+Gul'dan
+Anduin Wrynn
+Varian Wrynn
+Kel'Thuzad
+Malfurion Stormrage
+Vol’jin
+Garrosh Hellscream
+Kael'thas Sunstrider
+Bolvar Fordragon
+Medivh
+Valeera Sanguinar
+Lor'themar Theron
+Anub'arak
+Chen Stormstout
+Gul’dan
+Cairne Bloodhoof
+Velen
+Turalyon
+Genn Greymane
+Rexxar
+Kil’jaeden
+Yrel
+Magni Bronzebeard
+Alexstrasza
+Deathwing
+Ner'zhul
+Teron'khan
+Mannoroth
+Lor’themar Theron
+Broxigar
+Ragnaros
+Nozdormu
+Archimonde
+Zul'jin
+Vol’jin
+Mekkatorque
+Valeera
+Nazgrel
+Anub'arak
+High Overlord Saurfang
+Kel'Thuzad
+Gul'dan

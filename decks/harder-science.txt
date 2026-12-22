@@ -1,0 +1,115 @@
+Quark
+Lepton
+Hadron
+Baryon
+Meson
+Higgs boson
+Standard Model
+Quantum tunnelling
+Photoelectric effect
+Wave-particle duality
+De Broglie wavelength
+Heisenberg uncertainty principle
+Schrödinger’s equation
+Energy levels
+Ionisation energy
+Successive ionisation energies
+Nucleophilic substitution
+Electrophilic addition
+Radical substitution
+Aromatic compounds
+Benzene
+Friedel-Crafts reaction
+Tautomerism
+Enantiomers
+Chiral centre
+Racemic mixture
+Optical isomerism
+Markovnikov's rule
+Zaitsev’s rule
+Carbonyl group
+Carboxylic acid
+Esterification
+Hydrolysis
+Acylation
+Amide
+Peptide bond
+Primary structure (protein)
+Beta-pleated sheet
+Alpha helix
+NMR spectroscopy
+Mass spectrometry
+IR spectroscopy
+Chemical shift
+Integration trace
+Spin-spin splitting
+R f value
+Titration curve
+Buffer solution
+pKa
+Ka
+Kw
+Ionic product of water
+Born-Haber cycle
+Lattice enthalpy
+Enthalpy of hydration
+Entropy change
+Gibbs free energy
+Electrode potential
+Standard hydrogen electrode
+Redox titration
+Complex ion
+Ligand exchange
+Chelation
+Transition metal
+Catalytic cycle
+Vanadium catalyst
+Ziegler–Natta catalyst
+Faraday’s laws of electrolysis
+Mass defect
+Binding energy
+Nuclear decay series
+Alpha decay
+Beta-minus decay
+Beta-plus decay
+Gamma emission
+Einstein’s mass-energy equivalence
+Photon energy
+Planck’s constant
+Magnetic flux density
+Flux linkage
+Faraday’s Law of induction
+Lenz’s Law
+Simple harmonic motion
+Damped oscillations
+Resonance
+Capacitance
+Charging curve
+Time constant
+RC circuit
+Kirchhoff’s laws
+Potential divider
+Superposition of waves
+Stationary wave
+First harmonic
+Diffraction grating
+Young’s double-slit
+Polarisation
+Refractive index
+Critical angle
+Total internal reflection
+Newton’s rings
+Gravitational potential
+Escape velocity
+Orbital period
+Simple harmonic motion
+Thermal conductivity
+Black-body radiation
+Stefan–Boltzmann law
+Wien’s displacement law
+Ideal gas equation
+Maxwell–Boltzmann distribution
+Boltzmann constant
+Carnot cycle
+Efficiency of a heat engine
+Logarithmic decay (exponential models)

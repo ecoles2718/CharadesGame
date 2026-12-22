@@ -1,0 +1,593 @@
+Fireball
+Eldritch Blast
+Magic Missile
+Shield
+Cure Wounds
+Healing Word
+Dispel Magic
+Counterspell
+Mage Armor
+Detect Magic
+Invisibility
+Thunderwave
+Chromatic Orb
+Polymorph
+Fly
+Hold Person
+Wall of Fire
+Cone of Cold
+Lightning Bolt
+Animate Dead
+Mage Hand
+Prestidigitation
+Sleep
+Guidance
+Bless
+Hex
+Mirror Image
+Misty Step
+Shield of Faith
+Spiritual Weapon
+Vicious Mockery
+Tasha’s Hideous Laughter
+Faerie Fire
+Darkness
+Cloud of Daggers
+Silence
+Fear
+Detect Thoughts
+Dimension Door
+Identify
+Find Familiar
+Searing Smite
+Branding Smite
+Divine Smite
+Etherealness
+Greater Invisibility
+True Strike
+Ray of Frost
+Sacred Flame
+Shatter
+Spider Climb
+Counterspell
+Absorb Elements
+Arcane Eye
+Blight
+Brain Fog
+Call Lightning
+Calm Emotions
+Charm Person
+Cloudkill
+Commune
+Crown of Madness
+Create Food and Water
+Create Undead
+Cure Disease
+Dancing Lights
+Darkvision
+Death Ward
+Detect Evil and Good
+Disguise Self
+Elemental Weapon
+Enlarge/Reduce
+Entangle
+Erupting Earth
+Find Steed
+Fire Shield
+Flame Blade
+Fog Cloud
+Freedom of Movement
+Gaseous Form
+Glyph of Warding
+Goodberry
+Haste
+Hex
+Hold Monster
+Ice Knife
+Insect Plague
+Lesser Restoration
+Levitate
+Light
+Locate Object
+Magic Circle
+Magic Weapon
+Mass Cure Wounds
+Melf’s Acid Arrow
+Mind Spike
+Phantasmal Killer
+Prayer of Healing
+Protection from Energy
+Protection from Poison
+Ray of Enfeeblement
+Revivify
+Sanctuary
+Scorching Ray
+See Invisibility
+Sending
+Shadow Step
+Shield of Faith
+Silent Image
+Sleep
+Spider Climb
+Spiritual Weapon
+Stinking Cloud
+Stoneskin
+Storm Sphere
+Suggestion
+Summon Elemental
+Thunder Step
+Toll the Dead
+Tongues
+True Resurrection
+True Seeing
+Vampiric Touch
+Wall of Stone
+Warding Bond
+Water Breathing
+Water Walk
+Wind Walk
+Zone of Truth
+Acrobatics
+Arcana
+Athletics
+Deception
+History
+Insight
+Intimidation
+Investigation
+Medicine
+Nature
+Perception
+Performance
+Persuasion
+Religion
+Sleight of Hand
+Stealth
+Survival
+Bard
+Cleric
+Druid
+Fighter
+Monk
+Paladin
+Ranger
+Rogue
+Sorcerer
+Warlock
+Wizard
+Halfling
+Elf
+Dwarf
+Human
+Tiefling
+Dragonborn
+Gnome
+Half-Orc
+Half-Elf
+D20
+Critical Hit
+Saving Throw
+Initiative
+Armor Class
+Hit Points
+Proficiency Bonus
+Longsword
+Shortsword
+Greatsword
+Battleaxe
+Warhammer
+Crossbow
+Longbow
+Shield
+Chain Mail
+Plate Armor
+Leather Armor
+Spell Slot
+Cantrip
+Sorcery Points
+Eldritch Invocations
+Background
+Alignment
+Strength
+Dexterity
+Constitution
+Intelligence
+Wisdom
+Charisma
+Advantage
+Disadvantage
+Hit Dice
+Darkvision
+Fey Ancestry
+Sneak Attack
+Second Wind
+Action Surge
+Divine Sense
+Lay on Hands
+Channel Divinity
+Rage
+Unarmored Defense
+Ki Points
+Extra Attack
+Evasion
+Uncanny Dodge
+Indomitable
+Martial Archetype
+Circle of the Moon
+Circle of the Land
+School of Evocation
+School of Necromancy
+School of Illusion
+School of Abjuration
+School of Conjuration
+School of Divination
+School of Enchantment
+School of Transmutation
+Hexblade
+Pact of the Chain
+Pact of the Blade
+Pact of the Tome
+Eldritch Blast
+Devil’s Sight
+Misty Step
+Dark One’s Blessing
+Armor of Agathys
+Hellish Rebuke
+War Caster
+Mobile
+Sharpshooter
+Sentinel
+Lucky
+Inspiring Leader
+Great Weapon Master
+Polearm Master
+Resilient
+Tough
+Alert
+Observant
+Mage Slayer
+Crossbow Expert
+Healer
+Skulker
+Alert
+Sentinel
+Champion
+Battle Master
+Eldritch Knight
+Arcane Trickster
+Thief
+Assassin
+Swashbuckler
+Gloom Stalker
+Horizon Walker
+Beast Master
+Monster Slayer
+Hunter
+Circle of Dreams
+Circle of Spores
+Circle of Stars
+Circle of Shepherd
+Favored Enemy
+Natural Explorer
+Favored Terrain
+Hexblade
+Pact of the Chain
+Pact of the Blade
+Pact of the Tome
+Invocation
+Pact Magic
+Eldritch Smite
+Mask of Many Faces
+Book of Shadows
+Fiend Patron
+Great Old One Patron
+Archfey Patron
+Undying Patron
+Celestial Patron
+Hexblade Patron
+Sword Coast
+Waterdeep
+Baldur’s Gate
+Neverwinter
+Underdark
+Icewind Dale
+Chult
+Thay
+Candlekeep
+Silver Marches
+Amn
+Cormyr
+Tethyr
+Calimport
+Mirabar
+Neverwinter Nights
+Zhentarim
+Red Wizards
+The Harpers
+The Lords’ Alliance
+The Order of the Gauntlet
+The Black Network
+The Cult of the Dragon
+Beholders
+Mind Flayers
+Liches
+Dragons
+Demogorgon
+Tarrasque
+Displacer Beast
+Gelatinous Cube
+Mimic
+Owlbear
+Rust Monster
+Kobold
+Goblin
+Hobgoblin
+Gnoll
+Orc
+Troll
+Bugbear
+Yuan-ti
+Giant Spider
+Phase Spider
+Carrion Crawler
+Skeleton
+Zombie
+Ghoul
+Wight
+Wraith
+Specter
+Vampire
+Werewolf
+Lycanthrope
+Lich
+Beholder
+Mind Flayer
+Gelatinous Cube
+Displacer Beast
+Mimic
+Owlbear
+Rust Monster
+Treant
+Elemental
+Angel
+Demon
+Devil
+Archdevil
+Rakshasa
+Slaad
+Githyanki
+Githzerai
+Spelljammer
+Planescape
+Forgotten Realms
+Greyhawk
+Eberron
+Ravenloft
+Myconids
+Illithid
+Kuo-toa
+Merfolk
+Sahuagin
+Troglodyte
+Bullywug
+Griffon
+Pegasus
+Unicorn
+Wyvern
+Hydra
+Chimera
+Manticore
+Basilisk
+Cockatrice
+Behir
+Purple Worm
+Kraken
+Leviathan
+Dragon Turtle
+Sphinx
+Marid
+Efreeti
+Dao
+Mephits
+Helmed Horror
+Iron Golem
+Flesh Golem
+Stone Golem
+Clay Golem
+Animated Armor
+Clockwork Horror
+Warforged
+Pathfinder
+Dungeon Master
+Initiative Tracker
+Character Sheet
+Hit Dice
+Experience Points
+Level Up
+Multiclass
+Feats
+Ability Score Improvement
+Spell Components
+Material Component
+Verbal Component
+Somatic Component
+Concentration
+Ritual Casting
+Short Rest
+Long Rest
+Hit Point Maximum
+Saving Throw DC
+Attack Roll
+Damage Roll
+Critical Hit
+Critical Fail
+Opportunity Attack
+Reaction
+Bonus Action
+Action
+Movement
+Stealth Check
+Perception Check
+Investigation Check
+Arcana Check
+History Check
+Insight Check
+Medicine Check
+Nature Check
+Religion Check
+Survival Check
+Deception Check
+Intimidation Check
+Performance Check
+Persuasion Check
+Sleight of Hand Check
+Athletics Check
+Acrobatics Check
+Initiative Bonus
+Proficiency Bonus
+Darkvision
+Blindsight
+Tremorsense
+Truesight
+Advantage
+Disadvantage
+Concentration
+Spell Save DC
+Spell Attack Bonus
+Hit Points
+Temporary Hit Points
+Saving Throws
+Conditions
+Exhaustion
+Poisoned
+Blinded
+Deafened
+Paralyzed
+Stunned
+Charmed
+Frightened
+Grappled
+Incapacitated
+Invisible
+Restrained
+Unconscious
+Death Saving Throw
+Death Save
+Critical Success
+Critical Failure
+Roleplaying
+Backstory
+Alignment
+Lawful Good
+Neutral Good
+Chaotic Good
+Lawful Neutral
+True Neutral
+Chaotic Neutral
+Lawful Evil
+Neutral Evil
+Chaotic Evil
+Campaign
+Session
+Encounter
+Dungeon
+Trap
+Puzzle
+Treasure
+Magic Item
+Artifact
+Legendary Item
+Very Rare Item
+Rare Item
+Uncommon Item
+Common Item
+Wondrous Item
+Consumable
+Scroll
+Potion
+Ring
+Wand
+Staff
+Rod
+Amulet
+Cloak
+Boots
+Belt
+Gloves
+Helm
+Shield
+Weapon
+Armor
+Melee Weapon
+Ranged Weapon
+Simple Weapon
+Martial Weapon
+Two-Handed Weapon
+Light Weapon
+Heavy Weapon
+Thrown Weapon
+Loading Property
+Ammunition
+Versatile Weapon
+Finesse Weapon
+Reach Weapon
+Special Weapon
+Improvised Weapon
+Sneak Attack
+Cunning Action
+Second Wind
+Action Surge
+Indomitable
+Unarmored Defense
+Ki Points
+Divine Smite
+Channel Divinity
+Wild Shape
+Rage
+Lay on Hands
+Evasion
+Uncanny Dodge
+Mages’ Initiate
+Arcane Recovery
+Dark One’s Blessing
+Pact Magic
+Eldritch Invocation
+Fiend Patron
+Archfey Patron
+Great Old One Patron
+Undying Patron
+Celestial Patron
+Hexblade Patron
+Swarmkeeper Ranger
+Gloom Stalker Ranger
+Horizon Walker Ranger
+Monster Slayer Ranger
+Beast Master Ranger
+Path of the Totem Warrior
+Path of the Ancestral Guardian
+Path of the Battlerager
+Path of the Berserker
+Path of the Kensei
+Path of the Sun Soul
+Path of the Storm Herald
+Path of the Zealot
+Circle of the Moon Druid
+Circle of the Land Druid
+Circle of Dreams Druid
+Circle of Spores Druid
+Circle of Shepherd Druid
+School of Abjuration Wizard
+School of Conjuration Wizard
+School of Divination Wizard
+School of Enchantment Wizard
+School of Evocation Wizard
+School of Illusion Wizard
+School of Necromancy Wizard
+School of Transmutation Wizard
+Arcane Trickster Rogue
+Assassin Rogue
+Swashbuckler Rogue
+Thief Rogue
+Champion Fighter
+Battle Master Fighter
+Eld

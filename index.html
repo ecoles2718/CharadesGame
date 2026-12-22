@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emily's Charades!</title>
+  <meta name="description" content="A charades party game for your phone. Works offline.">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Charades">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript">Emily's Charades needs JavaScript to run. Please turn it on and reload.</p></noscript>
+
+  <main id="home" class="screen home">
+    <header class="home-head">
+      <h1><span class="shimmer">Emily's</span> Charades!</h1>
+      <p id="high-score" class="high-score">High Score: 0</p>
+    </header>
+
+    <div class="home-controls">
+      <div class="selectors">
+        <div class="field">
+          <label class="field-label" for="deck">Deck</label>
+          <select id="deck" disabled><option>Loading…</option></select>
+        </div>
+        <fieldset class="field">
+          <legend class="field-label">Time</legend>
+          <div class="segments">
+            <label><input type="radio" name="seconds" value="30"><span>30 s</span></label>
+            <label><input type="radio" name="seconds" value="60" checked><span>60 s</span></label>
+            <label><input type="radio" name="seconds" value="90"><span>90 s</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="actions">
+        <button id="start" class="btn green start" type="button" disabled>Loading…</button>
+        <div class="actions-row">
+          <button id="reset" class="btn orange" type="button">Reset seen words</button>
+          <button id="how" class="btn blue" type="button">How to Play</button>
+          <button id="install" class="btn plain" type="button" hidden>Install</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="deck-error" class="deck-error" role="alert" hidden>
+      <p id="deck-error-text"></p>
+      <button id="deck-retry" class="btn blue" type="button">Try again</button>
+    </div>
+    <p id="home-status" class="home-status" role="status"></p>
+  </main>
+
+  <section id="game" class="screen game" aria-label="Game" hidden>
+    <div id="stage" class="stage">
+      <button id="skip-zone" class="zone zone-top" type="button" aria-label="Skip"></button>
+      <button id="correct-zone" class="zone zone-bottom" type="button" aria-label="Correct"></button>
+      <div class="hud">
+        <p class="hud-top"><span id="timer" class="timer"></span></p>
+        <div id="word-box" class="word-box"><div id="word" class="word"></div></div>
+        <p class="hud-bottom"><span id="score" class="score"></span></p>
+      </div>
+      <p id="tilt-hint" class="tilt-hint" hidden>Hold the phone upright</p>
+      <button id="pause" class="pause-btn" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+    </div>
+    <div id="pause-overlay" class="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="paused-title" hidden>
+      <h2 id="paused-title">PAUSED</h2>
+      <div class="pause-actions">
+        <button id="resume" class="btn green" type="button">Resume</button>
+        <button id="quit" class="btn orange" type="button">Quit to Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="screen results" aria-labelledby="result-message" hidden>
+    <h2 id="result-message" tabindex="-1"></h2>
+    <p id="result-score" class="result-score"></p>
+    <p id="result-note" class="result-note" hidden></p>
+    <button id="again" class="btn green" type="button">Play Again</button>
+  </section>
+
+  <dialog id="how-dialog" class="dialog" aria-labelledby="how-title">
+    <h2 id="how-title">How to Play</h2>
+    <div class="dialog-body">
+      <ol>
+        <li>Turn the phone sideways and hold it upright against your forehead, with the screen facing the others.</li>
+        <li>They act out the word. You guess it before the time runs out!</li>
+      </ol>
+      <dl>
+        <dt class="is-correct">Correct</dt>
+        <dd>Tilt the phone down (screen to the floor), or tap the bottom half of the screen.</dd>
+        <dt class="is-skip">Skip</dt>
+        <dd>Tilt the phone up (screen to the ceiling), or tap the top half of the screen.</dd>
+      </dl>
+      <p>After a tilt, bring the phone back upright before the next one.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn blue" type="button" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset seen words?</h2>
+    <div class="dialog-body">
+      <p>Words you have already seen, in all decks, will start coming up again. Your high score is kept.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="reset-yes" class="btn orange" type="button">Yes, reset</button>
+    </div>
+  </dialog>
+
+  <dialog id="finished-dialog" class="dialog" aria-labelledby="finished-title">
+    <h2 id="finished-title">Deck finished!</h2>
+    <div class="dialog-body">
+      <p>You have seen every word in <strong id="finished-deck"></strong>. Reset this deck and play it again?</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="finished-yes" class="btn green" type="button">Reset and play</button>
+    </div>
+  </dialog>
+</body>
+</html>
