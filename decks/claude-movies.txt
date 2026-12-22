@@ -1,421 +1,421 @@
-The Graduate
-Sinners
-Misery
-The Green Mile
-Poor Things
-Moulin Rouge!
-Wicked
-Another Earth
-Rocky
-Schindler's List
-Big
-Moon
-City of God
-Drive My Car
-Lawrence of Arabia
-The Truman Show
-John Wick
-The Social Network
-The Green Knight
-Chungking Express
-Us
-The Grand Budapest Hotel
-Bohemian Rhapsody
-The Matrix
-Force Majeure
-It's a Wonderful Life
-The Descent
-The Platform
-Tangerine
-Planet of the Apes
-The Notebook
-Call Me by Your Name
-Battle Royale
-1917
-The Wind Rises
-Psycho
-Shaolin Soccer
-Shoplifters
-Night of the Living Dead
-A Clockwork Orange
-Scarface
-Good Bye, Lenin!
-Braveheart
-A Ghost Story
-The Pianist
-Weathering with You
-Back to the Future
-The Lighthouse
-Monty Python and the Holy Grail
-Thelma & Louise
-Home Alone
-I Saw the Devil
-The Prestige
-Spotlight
-The Good, the Bad and the Ugly
-The Shining
-La Dolce Vita
-Titane
-The King's Speech
-Nightcrawler
-Another Round
-Talk to Me
-Decision to Leave
-Shrek
-Gone with the Wind
-Beetlejuice
-The Aviator
-Breathless
-Tokyo Godfathers
-Requiem for a Dream
-Amélie
-The Wicker Man
-Apocalypse Now
-The Incredibles
-The Fellowship of the Ring
-Superbad
-Men in Black
-The Whale
-Anatomy of a Fall
-Mary Poppins
-The Birds
-Blade Runner
-The Breakfast Club
-The 400 Blows
-Princess Mononoke
-Past Lives
-Life of Pi
-12 Angry Men
-The Silence of the Lambs
-Ben-Hur
-The Jungle Book
-Memories of Murder
-Mamma Mia!
-Zodiac
-Halloween
-Argo
-Black Panther
-The Handmaiden
-Coco
-Coraline
-Belle
-Labyrinth
-The Big Short
-Little Miss Sunshine
-Raiders of the Lost Ark
-The Others
-Rear Window
-Wild Tales
-Coherence
-Ferris Bueller's Day Off
-Portrait of a Lady on Fire
-Gremlins
-School of Rock
-Roma
-Ratatouille
-Your Name
-The Big Lebowski
-Hereditary
-Drive
-Goodfellas
-The Cabin in the Woods
-Memento
-Top Gun: Maverick
-Casablanca
-Cast Away
-Whiplash
-Inside Out
-Charlie and the Chocolate Factory
-Shutter Island
-The Killing of a Sacred Deer
-His House
-Ong-Bak
-The Girl with the Dragon Tattoo
-The Favourite
-Blade Runner 2049
-Perfect Blue
-The Greatest Showman
-The Martian
-Beasts of No Nation
-Jaws
-The Seventh Seal
-Arrival
-Deadpool
-Nope
-All Quiet on the Western Front
-Predator
-Little Women
-The Blair Witch Project
-The Texas Chain Saw Massacre
-Citizen Kane
-Grave of the Fireflies
-Pretty Woman
-Midsommar
-Get Out
-The Shawshank Redemption
-Children of Men
-Being John Malkovich
-Oppenheimer
-Guardians of the Galaxy
-WALL-E
-Bird Box
-Spider-Man
-Frozen
-Lost in Translation
-Titanic
-The Orphanage
-The Secret in Their Eyes
-The Hangover
-The Royal Tenenbaums
-Akira
-Millennium Actress
-Pulp Fiction
-The Italian Job
-Fight Club
-Scott Pilgrim vs. the World
-Metropolis
-Kiki's Delivery Service
-The Evil Dead
-West Side Story
-Okja
-2001: A Space Odyssey
-Tokyo Story
-The Godfather
-Parasite
-Clueless
-Groundhog Day
-The Thing
-To Kill a Mockingbird
-Spirited Away
-Independence Day
-Suspiria
-Django Unchained
-Scream
-Shaun of the Dead
-Kung Fu Hustle
-Flow
-Fargo
-Mulholland Drive
-Rashomon
-Dunkirk
-Burning
-Godzilla Minus One
-Ghostbusters
-Breakfast at Tiffany's
-When Harry Met Sally...
-The Empire Strikes Back
-Sunset Boulevard
-Dr. Strangelove
-Summer Wars
-Jurassic Park
-Aftersun
-Paprika
-The Departed
-Lady Bird
-The Curious Case of Benjamin Button
-Bridget Jones's Diary
-Isle of Dogs
-The Lion King
-No Country for Old Men
-Eternal Sunshine of the Spotless Mind
-First Blood
-Downfall
-Joker
-Grease
-The Nightmare Before Christmas
-Singin' in the Rain
-District 9
-Moonlight
-The Goonies
-Child's Play
-The Lobster
-Love Actually
-A Beautiful Mind
-Once Upon a Time in Hollywood
-The Mummy
-House of Flying Daggers
-The Babadook
-North by Northwest
-The Fall
-Inglourious Basterds
-Trollhunter
-There Will Be Blood
-Her
-Sing Street
-Life of Brian
-The Secret Life of Walter Mitty
-The Girl Who Leapt Through Time
-Dogtooth
-Moana
-A Separation
-Dune
-Life Is Beautiful
-Toy Story
-Waltz with Bashir
-Ex Machina
-Carrie
-Chinatown
-Gravity
-Eyes Wide Shut
-Persepolis
-Interstellar
-Cinema Paradiso
-Suzume
-The Iron Giant
-Black Swan
-Under the Skin
-RRR
-Seven Samurai
-The Revenant
-The Princess Bride
-The Lives of Others
-Donnie Darko
-Bridesmaids
-Rain Man
-Everything Everywhere All at Once
-The Witch
-The Sound of Music
-Trainspotting
-The Exorcist
-Ponyo
-The Ring
-One Flew Over the Cuckoo's Nest
-V for Vendetta
-A Quiet Place
-Gladiator
-The Raid
-Borat
-Rosemary's Baby
-Reservoir Dogs
-The Usual Suspects
-Fantastic Mr. Fox
-Butch Cassidy and the Sundance Kid
-Alien
-Pirates of the Caribbean
-The Host
-The Return of the King
-O Brother, Where Art Thou?
-Slumdog Millionaire
-Gone Girl
-Die Hard
-The Dark Knight
-American Beauty
-Howl's Moving Castle
-M3GAN
-Let the Right One In
-The Zone of Interest
-A Nightmare on Elm Street
-3 Idiots
-The Menu
-The Hunger Games
-M
-Skyfall
-The Florida Project
-Saving Private Ryan
-Crouching Tiger, Hidden Dragon
-Solaris
-Finding Nemo
-Candyman
-Four Lions
-Knives Out
-Some Like It Hot
-My Neighbour Totoro
-The Worst Person in the World
-Barbie
-Billy Elliot
-Speed
-Saint Maud
-The Red Turtle
-Saw
-Edward Scissorhands
-Who Framed Roger Rabbit
-Kill Bill
-Se7en
-Brokeback Mountain
-Ghost
-Dead Poets Society
-How to Train Your Dragon
-The Great Escape
-La Haine
-The Substance
-Triangle of Sadness
-The Terminator
-Elf
-Twelve Monkeys
-In Bruges
-It Follows
-Train to Busan
-The Fifth Element
-Snowpiercer
-Run Lola Run
-The Boy and the Heron
-What We Do in the Shadows
-Avatar
-E.T. the Extra-Terrestrial
-Bicycle Thieves
-The Sixth Sense
-Notting Hill
-Eraserhead
-RoboCop
-The Theory of Everything
-Full Metal Jacket
-Les Misérables
-Airplane!
-Short Term 12
-American Psycho
-Anchorman
-Come and See
-Wolf Children
-The Imitation Game
-King Kong
-Good Will Hunting
-This Is England
-A Silent Voice
-Mad Max: Fury Road
-The Elephant Man
-Juno
-Nosferatu
-Withnail and I
-Inception
-The Devil Wears Prada
-La La Land
-Up
-The Artist
-A New Hope
-Napoleon Dynamite
-The Tale of the Princess Kaguya
-Catch Me If You Can
-The Triplets of Belleville
-Poltergeist
-The Wizard of Oz
-The Banshees of Inisherin
-Paterson
-Beauty and the Beast
-Taxi Driver
-Raging Bull
-The Pursuit of Happyness
-Forrest Gump
-Hot Fuzz
-The Way Way Back
-28 Days Later
-Dumb and Dumber
-The Last Duel
-Oldboy
-Shiva Baby
-Paranormal Activity
-It
-The Devil All the Time
-In the Mood for Love
-The Intouchables
-Dirty Dancing
-Me and Earl and the Dying Girl
-Paddington
-Ghost in the Shell
-Stalker
-Mean Girls
-The Hunt
-Song of the Sea
-The Rocky Horror Picture Show
-The Fly
-The Wolf of Wall Street
-Pan's Labyrinth
+The Graduate | Directed by Mike Nichols
+Sinners | Directed by Ryan Coogler
+Misery | Directed by Rob Reiner
+The Green Mile | Directed by Frank Darabont
+Poor Things | Directed by Yorgos Lanthimos
+Moulin Rouge! | Directed by Baz Luhrmann
+Wicked | Directed by Jon M. Chu
+Another Earth | Directed by Mike Cahill
+Rocky | Directed by John G. Avildsen
+Schindler's List | Directed by Steven Spielberg
+Big | Directed by Penny Marshall
+Moon | Directed by Duncan Jones
+City of God | Directed by Fernando Meirelles
+Drive My Car | Directed by Ryusuke Hamaguchi
+Lawrence of Arabia | Directed by David Lean
+The Truman Show | Directed by Peter Weir
+John Wick | Directed by Chad Stahelski
+The Social Network | Directed by David Fincher
+The Green Knight | Directed by David Lowery
+Chungking Express | Directed by Wong Kar-wai
+Us | Directed by Jordan Peele
+The Grand Budapest Hotel | Directed by Wes Anderson
+Bohemian Rhapsody | Directed by Bryan Singer
+The Matrix | Directed by Lana & Lilly Wachowski
+Force Majeure | Directed by Ruben Östlund
+It's a Wonderful Life | Directed by Frank Capra
+The Descent | Directed by Neil Marshall
+The Platform | Directed by Galder Gaztelu-Urrutia
+Tangerine | Directed by Sean Baker
+Planet of the Apes | Directed by Franklin J. Schaffner
+The Notebook | Directed by Nick Cassavetes
+Call Me by Your Name | Directed by Luca Guadagnino
+Battle Royale | Directed by Kinji Fukasaku
+1917 | Directed by Sam Mendes
+The Wind Rises | Directed by Hayao Miyazaki
+Psycho | Directed by Alfred Hitchcock
+Shaolin Soccer | Directed by Stephen Chow
+Shoplifters | Directed by Hirokazu Kore-eda
+Night of the Living Dead | Directed by George A. Romero
+A Clockwork Orange | Directed by Stanley Kubrick
+Scarface | Directed by Brian De Palma
+Good Bye, Lenin! | Directed by Wolfgang Becker
+Braveheart | Directed by Mel Gibson
+A Ghost Story | Directed by David Lowery
+The Pianist | Directed by Roman Polanski
+Weathering with You | Directed by Makoto Shinkai
+Back to the Future | Directed by Robert Zemeckis
+The Lighthouse | Directed by Robert Eggers
+Monty Python and the Holy Grail | Directed by Terry Gilliam & Terry Jones
+Thelma & Louise | Directed by Ridley Scott
+Home Alone | Directed by Chris Columbus
+I Saw the Devil | Directed by Kim Ji-woon
+The Prestige | Directed by Christopher Nolan
+Spotlight | Directed by Tom McCarthy
+The Good, the Bad and the Ugly | Directed by Sergio Leone
+The Shining | Directed by Stanley Kubrick
+La Dolce Vita | Directed by Federico Fellini
+Titane | Directed by Julia Ducournau
+The King's Speech | Directed by Tom Hooper
+Nightcrawler | Directed by Dan Gilroy
+Another Round | Directed by Thomas Vinterberg
+Talk to Me | Directed by Danny & Michael Philippou
+Decision to Leave | Directed by Park Chan-wook
+Shrek | Directed by Andrew Adamson & Vicky Jenson
+Gone with the Wind | Directed by Victor Fleming
+Beetlejuice | Directed by Tim Burton
+The Aviator | Directed by Martin Scorsese
+Breathless | Directed by Jean-Luc Godard
+Tokyo Godfathers | Directed by Satoshi Kon
+Requiem for a Dream | Directed by Darren Aronofsky
+Amélie | Directed by Jean-Pierre Jeunet
+The Wicker Man | Directed by Robin Hardy
+Apocalypse Now | Directed by Francis Ford Coppola
+The Incredibles | Directed by Brad Bird
+The Fellowship of the Ring | Directed by Peter Jackson
+Superbad | Directed by Greg Mottola
+Men in Black | Directed by Barry Sonnenfeld
+The Whale | Directed by Darren Aronofsky
+Anatomy of a Fall | Directed by Justine Triet
+Mary Poppins | Directed by Robert Stevenson
+The Birds | Directed by Alfred Hitchcock
+Blade Runner | Directed by Ridley Scott
+The Breakfast Club | Directed by John Hughes
+The 400 Blows | Directed by François Truffaut
+Princess Mononoke | Directed by Hayao Miyazaki
+Past Lives | Directed by Celine Song
+Life of Pi | Directed by Ang Lee
+12 Angry Men | Directed by Sidney Lumet
+The Silence of the Lambs | Directed by Jonathan Demme
+Ben-Hur | Directed by William Wyler
+The Jungle Book | Directed by Wolfgang Reitherman
+Memories of Murder | Directed by Bong Joon-ho
+Mamma Mia! | Directed by Phyllida Lloyd
+Zodiac | Directed by David Fincher
+Halloween | Directed by John Carpenter
+Argo | Directed by Ben Affleck
+Black Panther | Directed by Ryan Coogler
+The Handmaiden | Directed by Park Chan-wook
+Coco | Directed by Lee Unkrich
+Coraline | Directed by Henry Selick
+Belle | Directed by Mamoru Hosoda
+Labyrinth | Directed by Jim Henson
+The Big Short | Directed by Adam McKay
+Little Miss Sunshine | Directed by Jonathan Dayton & Valerie Faris
+Raiders of the Lost Ark | Directed by Steven Spielberg
+The Others | Directed by Alejandro Amenábar
+Rear Window | Directed by Alfred Hitchcock
+Wild Tales | Directed by Damián Szifron
+Coherence | Directed by James Ward Byrkit
+Ferris Bueller's Day Off | Directed by John Hughes
+Portrait of a Lady on Fire | Directed by Céline Sciamma
+Gremlins | Directed by Joe Dante
+School of Rock | Directed by Richard Linklater
+Roma | Directed by Alfonso Cuarón
+Ratatouille | Directed by Brad Bird
+Your Name | Directed by Makoto Shinkai
+The Big Lebowski | Directed by Joel & Ethan Coen
+Hereditary | Directed by Ari Aster
+Drive | Directed by Nicolas Winding Refn
+Goodfellas | Directed by Martin Scorsese
+The Cabin in the Woods | Directed by Drew Goddard
+Memento | Directed by Christopher Nolan
+Top Gun: Maverick | Directed by Joseph Kosinski
+Casablanca | Directed by Michael Curtiz
+Cast Away | Directed by Robert Zemeckis
+Whiplash | Directed by Damien Chazelle
+Inside Out | Directed by Pete Docter
+Charlie and the Chocolate Factory | Directed by Tim Burton
+Shutter Island | Directed by Martin Scorsese
+The Killing of a Sacred Deer | Directed by Yorgos Lanthimos
+His House | Directed by Remi Weekes
+Ong-Bak | Directed by Prachya Pinkaew
+The Girl with the Dragon Tattoo | Directed by David Fincher
+The Favourite | Directed by Yorgos Lanthimos
+Blade Runner 2049 | Directed by Denis Villeneuve
+Perfect Blue | Directed by Satoshi Kon
+The Greatest Showman | Directed by Michael Gracey
+The Martian | Directed by Ridley Scott
+Beasts of No Nation | Directed by Cary Joji Fukunaga
+Jaws | Directed by Steven Spielberg
+The Seventh Seal | Directed by Ingmar Bergman
+Arrival | Directed by Denis Villeneuve
+Deadpool | Directed by Tim Miller
+Nope | Directed by Jordan Peele
+All Quiet on the Western Front | Directed by Edward Berger
+Predator | Directed by John McTiernan
+Little Women | Directed by Greta Gerwig
+The Blair Witch Project | Directed by Daniel Myrick & Eduardo Sánchez
+The Texas Chain Saw Massacre | Directed by Tobe Hooper
+Citizen Kane | Directed by Orson Welles
+Grave of the Fireflies | Directed by Isao Takahata
+Pretty Woman | Directed by Garry Marshall
+Midsommar | Directed by Ari Aster
+Get Out | Directed by Jordan Peele
+The Shawshank Redemption | Directed by Frank Darabont
+Children of Men | Directed by Alfonso Cuarón
+Being John Malkovich | Directed by Spike Jonze
+Oppenheimer | Directed by Christopher Nolan
+Guardians of the Galaxy | Directed by James Gunn
+WALL-E | Directed by Andrew Stanton
+Bird Box | Directed by Susanne Bier
+Spider-Man | Directed by Sam Raimi
+Frozen | Directed by Chris Buck & Jennifer Lee
+Lost in Translation | Directed by Sofia Coppola
+Titanic | Directed by James Cameron
+The Orphanage | Directed by J. A. Bayona
+The Secret in Their Eyes | Directed by Juan J. Campanella
+The Hangover | Directed by Todd Phillips
+The Royal Tenenbaums | Directed by Wes Anderson
+Akira | Directed by Katsuhiro Otomo
+Millennium Actress | Directed by Satoshi Kon
+Pulp Fiction | Directed by Quentin Tarantino
+The Italian Job | Directed by Peter Collinson
+Fight Club | Directed by David Fincher
+Scott Pilgrim vs. the World | Directed by Edgar Wright
+Metropolis | Directed by Fritz Lang
+Kiki's Delivery Service | Directed by Hayao Miyazaki
+The Evil Dead | Directed by Sam Raimi
+West Side Story | Directed by Robert Wise & Jerome Robbins
+Okja | Directed by Bong Joon-ho
+2001: A Space Odyssey | Directed by Stanley Kubrick
+Tokyo Story | Directed by Yasujirō Ozu
+The Godfather | Directed by Francis Ford Coppola
+Parasite | Directed by Bong Joon-ho
+Clueless | Directed by Amy Heckerling
+Groundhog Day | Directed by Harold Ramis
+The Thing | Directed by John Carpenter
+To Kill a Mockingbird | Directed by Robert Mulligan
+Spirited Away | Directed by Hayao Miyazaki
+Independence Day | Directed by Roland Emmerich
+Suspiria | Directed by Dario Argento
+Django Unchained | Directed by Quentin Tarantino
+Scream | Directed by Wes Craven
+Shaun of the Dead | Directed by Edgar Wright
+Kung Fu Hustle | Directed by Stephen Chow
+Flow | Directed by Gints Zilbalodis
+Fargo | Directed by Joel & Ethan Coen
+Mulholland Drive | Directed by David Lynch
+Rashomon | Directed by Akira Kurosawa
+Dunkirk | Directed by Christopher Nolan
+Burning | Directed by Lee Chang-dong
+Godzilla Minus One | Directed by Takashi Yamazaki
+Ghostbusters | Directed by Ivan Reitman
+Breakfast at Tiffany's | Directed by Blake Edwards
+When Harry Met Sally... | Directed by Rob Reiner
+The Empire Strikes Back | Directed by Irvin Kershner
+Sunset Boulevard | Directed by Billy Wilder
+Dr. Strangelove | Directed by Stanley Kubrick
+Summer Wars | Directed by Mamoru Hosoda
+Jurassic Park | Directed by Steven Spielberg
+Aftersun | Directed by Charlotte Wells
+Paprika | Directed by Satoshi Kon
+The Departed | Directed by Martin Scorsese
+Lady Bird | Directed by Greta Gerwig
+The Curious Case of Benjamin Button | Directed by David Fincher
+Bridget Jones's Diary | Directed by Sharon Maguire
+Isle of Dogs | Directed by Wes Anderson
+The Lion King | Directed by Roger Allers & Rob Minkoff
+No Country for Old Men | Directed by Joel & Ethan Coen
+Eternal Sunshine of the Spotless Mind | Directed by Michel Gondry
+First Blood | Directed by Ted Kotcheff
+Downfall | Directed by Oliver Hirschbiegel
+Joker | Directed by Todd Phillips
+Grease | Directed by Randal Kleiser
+The Nightmare Before Christmas | Directed by Henry Selick
+Singin' in the Rain | Directed by Stanley Donen & Gene Kelly
+District 9 | Directed by Neill Blomkamp
+Moonlight | Directed by Barry Jenkins
+The Goonies | Directed by Richard Donner
+Child's Play | Directed by Tom Holland
+The Lobster | Directed by Yorgos Lanthimos
+Love Actually | Directed by Richard Curtis
+A Beautiful Mind | Directed by Ron Howard
+Once Upon a Time in Hollywood | Directed by Quentin Tarantino
+The Mummy | Directed by Stephen Sommers
+House of Flying Daggers | Directed by Zhang Yimou
+The Babadook | Directed by Jennifer Kent
+North by Northwest | Directed by Alfred Hitchcock
+The Fall | Directed by Tarsem Singh
+Inglourious Basterds | Directed by Quentin Tarantino
+Trollhunter | Directed by André Øvredal
+There Will Be Blood | Directed by Paul Thomas Anderson
+Her | Directed by Spike Jonze
+Sing Street | Directed by John Carney
+Life of Brian | Directed by Terry Jones
+The Secret Life of Walter Mitty | Directed by Ben Stiller
+The Girl Who Leapt Through Time | Directed by Mamoru Hosoda
+Dogtooth | Directed by Yorgos Lanthimos
+Moana | Directed by Ron Clements & John Musker
+A Separation | Directed by Asghar Farhadi
+Dune | Directed by Denis Villeneuve
+Life Is Beautiful | Directed by Roberto Benigni
+Toy Story | Directed by John Lasseter
+Waltz with Bashir | Directed by Ari Folman
+Ex Machina | Directed by Alex Garland
+Carrie | Directed by Brian De Palma
+Chinatown | Directed by Roman Polanski
+Gravity | Directed by Alfonso Cuarón
+Eyes Wide Shut | Directed by Stanley Kubrick
+Persepolis | Directed by Marjane Satrapi & Vincent Paronnaud
+Interstellar | Directed by Christopher Nolan
+Cinema Paradiso | Directed by Giuseppe Tornatore
+Suzume | Directed by Makoto Shinkai
+The Iron Giant | Directed by Brad Bird
+Black Swan | Directed by Darren Aronofsky
+Under the Skin | Directed by Jonathan Glazer
+RRR | Directed by S. S. Rajamouli
+Seven Samurai | Directed by Akira Kurosawa
+The Revenant | Directed by Alejandro González Iñárritu
+The Princess Bride | Directed by Rob Reiner
+The Lives of Others | Directed by Florian Henckel von Donnersmarck
+Donnie Darko | Directed by Richard Kelly
+Bridesmaids | Directed by Paul Feig
+Rain Man | Directed by Barry Levinson
+Everything Everywhere All at Once | Directed by Daniel Kwan & Daniel Scheinert
+The Witch | Directed by Robert Eggers
+The Sound of Music | Directed by Robert Wise
+Trainspotting | Directed by Danny Boyle
+The Exorcist | Directed by William Friedkin
+Ponyo | Directed by Hayao Miyazaki
+The Ring | Directed by Gore Verbinski
+One Flew Over the Cuckoo's Nest | Directed by Miloš Forman
+V for Vendetta | Directed by James McTeigue
+A Quiet Place | Directed by John Krasinski
+Gladiator | Directed by Ridley Scott
+The Raid | Directed by Gareth Evans
+Borat | Directed by Larry Charles
+Rosemary's Baby | Directed by Roman Polanski
+Reservoir Dogs | Directed by Quentin Tarantino
+The Usual Suspects | Directed by Bryan Singer
+Fantastic Mr. Fox | Directed by Wes Anderson
+Butch Cassidy and the Sundance Kid | Directed by George Roy Hill
+Alien | Directed by Ridley Scott
+Pirates of the Caribbean | Directed by Gore Verbinski
+The Host | Directed by Bong Joon-ho
+The Return of the King | Directed by Peter Jackson
+O Brother, Where Art Thou? | Directed by Joel & Ethan Coen
+Slumdog Millionaire | Directed by Danny Boyle
+Gone Girl | Directed by David Fincher
+Die Hard | Directed by John McTiernan
+The Dark Knight | Directed by Christopher Nolan
+American Beauty | Directed by Sam Mendes
+Howl's Moving Castle | Directed by Hayao Miyazaki
+M3GAN | Directed by Gerard Johnstone
+Let the Right One In | Directed by Tomas Alfredson
+The Zone of Interest | Directed by Jonathan Glazer
+A Nightmare on Elm Street | Directed by Wes Craven
+3 Idiots | Directed by Rajkumar Hirani
+The Menu | Directed by Mark Mylod
+The Hunger Games | Directed by Gary Ross
+M | Directed by Fritz Lang
+Skyfall | Directed by Sam Mendes
+The Florida Project | Directed by Sean Baker
+Saving Private Ryan | Directed by Steven Spielberg
+Crouching Tiger, Hidden Dragon | Directed by Ang Lee
+Solaris | Directed by Andrei Tarkovsky
+Finding Nemo | Directed by Andrew Stanton
+Candyman | Directed by Bernard Rose
+Four Lions | Directed by Chris Morris
+Knives Out | Directed by Rian Johnson
+Some Like It Hot | Directed by Billy Wilder
+My Neighbour Totoro | Directed by Hayao Miyazaki
+The Worst Person in the World | Directed by Joachim Trier
+Barbie | Directed by Greta Gerwig
+Billy Elliot | Directed by Stephen Daldry
+Speed | Directed by Jan de Bont
+Saint Maud | Directed by Rose Glass
+The Red Turtle | Directed by Michaël Dudok de Wit
+Saw | Directed by James Wan
+Edward Scissorhands | Directed by Tim Burton
+Who Framed Roger Rabbit | Directed by Robert Zemeckis
+Kill Bill | Directed by Quentin Tarantino
+Se7en | Directed by David Fincher
+Brokeback Mountain | Directed by Ang Lee
+Ghost | Directed by Jerry Zucker
+Dead Poets Society | Directed by Peter Weir
+How to Train Your Dragon | Directed by Chris Sanders & Dean DeBlois
+The Great Escape | Directed by John Sturges
+La Haine | Directed by Mathieu Kassovitz
+The Substance | Directed by Coralie Fargeat
+Triangle of Sadness | Directed by Ruben Östlund
+The Terminator | Directed by James Cameron
+Elf | Directed by Jon Favreau
+Twelve Monkeys | Directed by Terry Gilliam
+In Bruges | Directed by Martin McDonagh
+It Follows | Directed by David Robert Mitchell
+Train to Busan | Directed by Yeon Sang-ho
+The Fifth Element | Directed by Luc Besson
+Snowpiercer | Directed by Bong Joon-ho
+Run Lola Run | Directed by Tom Tykwer
+The Boy and the Heron | Directed by Hayao Miyazaki
+What We Do in the Shadows | Directed by Jemaine Clement & Taika Waititi
+Avatar | Directed by James Cameron
+E.T. the Extra-Terrestrial | Directed by Steven Spielberg
+Bicycle Thieves | Directed by Vittorio De Sica
+The Sixth Sense | Directed by M. Night Shyamalan
+Notting Hill | Directed by Roger Michell
+Eraserhead | Directed by David Lynch
+RoboCop | Directed by Paul Verhoeven
+The Theory of Everything | Directed by James Marsh
+Full Metal Jacket | Directed by Stanley Kubrick
+Les Misérables | Directed by Tom Hooper
+Airplane! | Directed by Jim Abrahams, David & Jerry Zucker
+Short Term 12 | Directed by Destin Daniel Cretton
+American Psycho | Directed by Mary Harron
+Anchorman | Directed by Adam McKay
+Come and See | Directed by Elem Klimov
+Wolf Children | Directed by Mamoru Hosoda
+The Imitation Game | Directed by Morten Tyldum
+King Kong | Directed by Merian C. Cooper & Ernest B. Schoedsack
+Good Will Hunting | Directed by Gus Van Sant
+This Is England | Directed by Shane Meadows
+A Silent Voice | Directed by Naoko Yamada
+Mad Max: Fury Road | Directed by George Miller
+The Elephant Man | Directed by David Lynch
+Juno | Directed by Jason Reitman
+Nosferatu | Directed by F. W. Murnau
+Withnail and I | Directed by Bruce Robinson
+Inception | Directed by Christopher Nolan
+The Devil Wears Prada | Directed by David Frankel
+La La Land | Directed by Damien Chazelle
+Up | Directed by Pete Docter
+The Artist | Directed by Michel Hazanavicius
+A New Hope | Directed by George Lucas
+Napoleon Dynamite | Directed by Jared Hess
+The Tale of the Princess Kaguya | Directed by Isao Takahata
+Catch Me If You Can | Directed by Steven Spielberg
+The Triplets of Belleville | Directed by Sylvain Chomet
+Poltergeist | Directed by Tobe Hooper
+The Wizard of Oz | Directed by Victor Fleming
+The Banshees of Inisherin | Directed by Martin McDonagh
+Paterson | Directed by Jim Jarmusch
+Beauty and the Beast | Directed by Gary Trousdale & Kirk Wise
+Taxi Driver | Directed by Martin Scorsese
+Raging Bull | Directed by Martin Scorsese
+The Pursuit of Happyness | Directed by Gabriele Muccino
+Forrest Gump | Directed by Robert Zemeckis
+Hot Fuzz | Directed by Edgar Wright
+The Way Way Back | Directed by Nat Faxon & Jim Rash
+28 Days Later | Directed by Danny Boyle
+Dumb and Dumber | Directed by Peter & Bobby Farrelly
+The Last Duel | Directed by Ridley Scott
+Oldboy | Directed by Park Chan-wook
+Shiva Baby | Directed by Emma Seligman
+Paranormal Activity | Directed by Oren Peli
+It | Directed by Andy Muschietti
+The Devil All the Time | Directed by Antonio Campos
+In the Mood for Love | Directed by Wong Kar-wai
+The Intouchables | Directed by Olivier Nakache & Éric Toledano
+Dirty Dancing | Directed by Emile Ardolino
+Me and Earl and the Dying Girl | Directed by Alfonso Gomez-Rejon
+Paddington | Directed by Paul King
+Ghost in the Shell | Directed by Mamoru Oshii
+Stalker | Directed by Andrei Tarkovsky
+Mean Girls | Directed by Mark Waters
+The Hunt | Directed by Thomas Vinterberg
+Song of the Sea | Directed by Tomm Moore
+The Rocky Horror Picture Show | Directed by Jim Sharman
+The Fly | Directed by David Cronenberg
+The Wolf of Wall Street | Directed by Martin Scorsese
+Pan's Labyrinth | Directed by Guillermo del Toro

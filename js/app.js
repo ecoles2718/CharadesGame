@@ -1,5 +1,6 @@
 // Screens, input, sound and phone features. The rules of a round live in engine.js.
 import { createRound, createTilt, parseDeck, shuffle } from './engine.js';
+import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
 import { createStore } from './storage.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +21,9 @@ const HINT_DELAY_MS = 700;
 const RESULT_GUARD_MS = 700;
 const FLASH_MS = 350;
 
-const store = createStore(attempt(() => window.localStorage) ?? null);
+const storage = attempt(() => window.localStorage) ?? null;
+const store = createStore(storage);
+const ratings = createRatings(storage);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const screens = { home: $('home'), game: $('game'), results: $('results') };
@@ -79,11 +82,13 @@ async function loadDecks() {
         const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
         if (cards.length) deckCards.set(deck.id, new Map(cards.map((card) => [card.name, card.detail])));
         updateStart();
+        if (deck.id === RATED_DECK) useRatingsLink();
       } catch { /* updateStart() below reports a deck that is still missing */ }
     }));
   } catch { /* no deck list: reported below */ }
   loadingDecks = false;
   updateStart();
+  if (ratingsLink) $('home-status').textContent = 'The film ratings could not be loaded. Check your connection, then open the link again.';
 }
 
 function fillDeckSelect() {
@@ -107,6 +112,44 @@ function updateStart() {
       : 'The word decks could not be loaded. Check your connection.';
   }
   $('deck-error').hidden = !failed;
+}
+
+// ---------------------------------------------------------------- film ratings
+
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
+let ratingsLink = null; // waits here until the deck is loaded
+
+const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+
+function ratingPill(rating) {
+  const pill = element('span', 'rating', rating.toFixed(1));
+  pill.insertAdjacentHTML('afterbegin', STAR);
+  return pill;
+}
+
+/** Takes a ratings link out of the address, so it is used once. True if there was one. */
+function takeRatingsLink(state) {
+  if (!isRatingsLink(location.hash)) return false;
+  ratingsLink = location.hash;
+  attempt(() => history.replaceState(state, '', location.pathname + location.search));
+  if (deckCards.has(RATED_DECK)) useRatingsLink();
+  else loadDecks();
+  return true;
+}
+
+function useRatingsLink() {
+  if (!ratingsLink) return;
+  const loaded = ratings.useLink(ratingsLink, [...deckCards.get(RATED_DECK).keys()]);
+  ratingsLink = null;
+  $('home-status').textContent = loaded
+    ? 'Film ratings loaded for Claude Movies.'
+    : 'These ratings are for another version of the deck.';
+  showCredit();
+}
+
+function showCredit() {
+  const credit = $('credit');
+  if (credit) credit.hidden = !ratings.has(deckSelect.value); // missing only if an old copy of index.html was cached
 }
 
 // ---------------------------------------------------------------- sound
@@ -273,15 +316,23 @@ const backGuard = (() => {
     }
   }
 
+  // A ratings link opened while the app is running adds a history entry. It is not a back press:
+  // the new entry takes the place of the one we were on, and is a guard if that was one.
+  const tookLink = () => takeRatingsLink(onGuard ? { guard: true } : null);
+  window.addEventListener('hashchange', tookLink);
+
   window.addEventListener('popstate', (event) => {
+    if (tookLink()) return;
+    const wasOnGuard = onGuard;
     onGuard = Boolean(event.state?.guard);
     if (popping) popping = false;
-    else if (!onGuard) onBack();
+    else if (!onGuard || wasOnGuard) onBack(); // from one guard to another: a link had added the second
     sync();
   });
 
   return {
     sync,
+    tookLink,
     arm() { wanted = true; sync(); },
     disarm() { wanted = false; sync(); },
   };
@@ -316,8 +367,18 @@ function fitWord() {
     }
     return low;
   };
-  cardEl.classList.remove('break');
+  cardEl.classList.remove('break', 'beside');
   let size = largest();
+  if (detailEl.classList.contains('has-rating')) {
+    // The rating goes under the detail, or beside it where that leaves room for a clearly bigger word.
+    const under = size;
+    cardEl.classList.add('beside');
+    size = largest();
+    if (size < under * 1.12) {
+      cardEl.classList.remove('beside');
+      size = under;
+    }
+  }
   if (size < 14) { // one enormous word: allow it to wrap anywhere
     cardEl.classList.add('break');
     size = largest() || 8;
@@ -333,7 +394,7 @@ function stopWordAnimation() {
 }
 
 /** The real card holds the new word at once; only a copy of the old one slides away. */
-function showWord(text, detail, slide) {
+function showWord(text, detail, rating, slide) {
   stopWordAnimation();
   const animate = slide && !reducedMotion.matches && typeof cardEl.animate === 'function';
   if (animate) {
@@ -344,6 +405,12 @@ function showWord(text, detail, slide) {
   }
   wordEl.textContent = text;
   detailEl.textContent = (detail ?? '').replace(/ ([·/]) /g, '\u00A0$1 '); // no line starts with a separator
+  detailEl.classList.toggle('has-rating', Boolean(rating));
+  if (rating) {
+    const pill = ratingPill(rating);
+    pill.append(element('small', '', 'IMDb'));
+    detailEl.append(pill);
+  }
   fitWord();
   if (!animate) return;
   const timing = { duration: 260, easing: 'ease-out' };
@@ -530,7 +597,8 @@ function draw() {
   const key = counting ? `countdown ${text}` : `word ${state.wordIndex}`;
   if (text && shown.key !== key) {
     shown.key = key;
-    showWord(text, counting ? null : deckCards.get(roundDeckId).get(text), !counting);
+    if (counting) showWord(text, null, null, false);
+    else showWord(text, deckCards.get(roundDeckId).get(text), ratings.get(roundDeckId, text), true);
   }
   if (shown.seconds !== state.secondsLeft) {
     shown.seconds = state.secondsLeft;
@@ -628,12 +696,13 @@ const MARKS = {
 };
 
 function recapItem({ word, mark }) {
-  const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
   const [label, colour] = MARKS[mark];
   const detail = deckCards.get(roundDeckId).get(word);
   const item = element('li', 'recap-item', '');
   item.append(element('span', 'recap-word', word));
-  if (detail) item.append(element('span', 'recap-detail', detail));
+  const rating = ratings.get(roundDeckId, word);
+  if (detail || rating) item.append(element('span', 'recap-detail', detail ?? ''));
+  if (rating) item.lastChild.prepend(ratingPill(rating));
   item.append(element('span', `recap-mark ${colour}`, label));
   return item;
 }
@@ -695,6 +764,7 @@ function showHighScores() {
   const bestEver = store.getHighScore();
   $('best-ever').textContent = `Best ever: ${bestEver}`;
   $('best-ever').hidden = !bestEver;
+  showCredit();
 }
 
 function openDialog(id) {
@@ -749,6 +819,7 @@ installButton.addEventListener('click', () => {
 });
 
 showHighScores();
+backGuard.tookLink();
 backGuard.sync();
 sound.preload();
 loadDecks();

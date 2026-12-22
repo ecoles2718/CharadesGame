@@ -186,6 +186,7 @@ select:disabled { opacity: .55; }
 }
 .home-status { text-align: center; font-weight: 600; }
 .home-status:empty { display: none; }
+.credit { font-size: .75rem; line-height: 1.3; text-align: center; text-wrap: balance; }
 
 /* ---------- Game ---------- */
 .game {
@@ -256,6 +257,26 @@ select:disabled { opacity: .55; }
   overflow-wrap: anywhere;
 }
 .detail:empty { display: none; }
+.detail.has-rating { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45em .8em; margin-top: .3em; }
+.beside .has-rating { flex-direction: row; white-space: nowrap; }
+
+/* The same gold in light and dark mode, with dark text. */
+.rating {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .3em;
+  padding: .2em .75em;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rating svg { width: .95em; height: .95em; }
+.rating small { font-size: .65em; font-weight: 600; }
 
 .pause-btn {
   position: absolute;
@@ -354,6 +375,7 @@ select:disabled { opacity: .55; }
 .recap-item + .recap-item { border-top: 1px solid var(--neutral); }
 .recap-word { font-size: 1.125rem; font-weight: 700; }
 .recap-detail { grid-column: 1; font-size: .875rem; }
+.recap .rating { margin: .15rem .5rem .1rem 0; padding: .1em .55em; font-size: .8125rem; vertical-align: middle; } /* long names go on under it */
 .recap-mark {
   grid-area: 1 / 2 / span 2;
   padding: .2em .7em;
@@ -412,6 +434,7 @@ select:disabled { opacity: .55; }
 /* ---------- Short landscape phones ---------- */
 @media (orientation: landscape) and (max-height: 430px) {
   .home { gap: .75rem; }
+  .credit { margin-top: -.25rem; }
   .screen.home, .results { padding-top: calc(.75rem + var(--safe-t)); padding-bottom: calc(.75rem + var(--safe-b)); }
   .result-main { gap: .5rem; }
   .results h2 { font-size: 1.375rem; }

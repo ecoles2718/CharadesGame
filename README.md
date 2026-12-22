@@ -39,6 +39,21 @@ Words you have seen do not come back until you reset them.
 To change the words in a deck, edit its file. Words you have seen are remembered by name,
 so a renamed word counts as new.
 
+## Film ratings in Claude Movies
+
+Claude Movies shows the director under each film. It can also show IMDb ratings, but these are for
+personal use only and must not be published, so they are **never in this repo**, not even in the tests.
+A private link loads them once, and they are then kept on that phone only:
+
+`<app address>#ratings=<date>.<check>.<digits>`
+
+- `date` is `YYYYMMDD`.
+- `check` is the FNV-1a 32-bit hash (8 lower-case hex digits) of the film names, joined with line breaks, in UTF-8.
+- `digits` has two digits for each film, in the order of `decks/claude-movies.txt`: `88` is 8.8 and `00` is no rating.
+
+The part after `#` is not sent to the server. Opening a new link replaces the old ratings. If a film is added,
+removed, renamed or moved, old links stop working and a new one is needed; ratings already on the phone stay.
+
 ## Run it on a computer
 
     python3 -m http.server
