@@ -6,6 +6,41 @@ It is a web app: it installs like a normal app and works offline.
 
 Play it at <https://ecoles2718.github.io/CharadesGame/>
 
+## Features
+
+**Playing a round**
+
+- Rounds of 30, 60 or 90 seconds, after a 3-2-1-Go! countdown.
+- Tilt the phone or tap the screen to mark a word correct or skip it. The arrow keys work on a computer.
+- One tilt counts once: the phone has to come back upright before the next one. If it isn't upright, the
+  game shows a reminder.
+- A green flash for correct and an orange one for skip, each with its own sound and buzz.
+- Ticking and a highlighted timer for the last 5 seconds.
+- The word is shown as big as will fit, with small text under it in some decks, such as the film and actor.
+- Pause with the button or Android's back button. The game also pauses itself if you leave the app.
+- The screen stays awake, full screen and sideways during a round, where the phone allows it.
+
+**After a round**
+
+- Your score, and a recap of every word marked Correct, Skipped or Time ran out.
+- A high score for each deck and time, plus your best ever score.
+
+**Decks**
+
+- 16 decks: Characters, D&D, Harder Science, Movies, Science, TV Shows, Video Game Characters and Video Games,
+  each with a bigger "Claude" version.
+- Words you have seen do not come back, even after closing the game, until you reset them. When you finish a
+  deck, the game offers to reset just that one.
+- Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
+- Decks are plain text files, so you can [add your own](#add-a-deck).
+
+**The app**
+
+- Installs from a link, works offline, and updates itself when you are online.
+- Dark mode switch on the main menu. Until you use it, the game follows the phone's setting.
+- Remembers your last deck and time.
+- No account and no ads. Scores and seen words stay on your phone, so clearing the browser's data for the game erases them.
+
 ## Install on Android
 
 1. Open the link above in Chrome.
@@ -20,11 +55,6 @@ Open it once while you are online, so it can save everything for offline play.
 2. Hold the phone upright in landscape.
 3. **Correct:** tilt the screen down, or tap the bottom half.
 4. **Skip:** tilt the screen up, or tap the top half.
-
-The screen flashes and the phone buzzes when a word is counted. The score screen lists every word from the round.
-High scores are kept for each deck and time.
-
-Words you have seen do not come back until you reset them.
 
 ## Add a deck
 
