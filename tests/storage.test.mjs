@@ -494,3 +494,26 @@ test('a mix has its own best scores', () => {
   assert.equal(createStore(backend).getBest('mix:dnd+movies', 60), 7);
   assert.equal(createStore(backend).getBest('movies', 60), 0);
 });
+
+test('forgetting a deleted deck leaves no trace of it, and nothing else changes', () => {
+  const best = {
+    'own-a': { 60: 3 }, 'own-ab': { 60: 4 }, movies: { 30: 5 }, 'mix:movies+own-a': { 60: 6 }, 'mix:own-a+own-ab': { 90: 7 }, 'mix:movies+own-ab': { 60: 8 },
+  };
+  const start = (settings) => fakeBackend(JSON.stringify({
+    version: 1, seen: { 'own-a': ['x'], 'own-ab': ['x'], movies: ['Jaws'] }, highScore: 9, best, settings: { seconds: 30, theme: 'dark', ...settings },
+  }));
+  const after = (settings) => {
+    const backend = start(settings);
+    createStore(backend).forgetDeck('own-a');
+    return JSON.parse(backend.items.get(KEY));
+  };
+  const data = after({ deckId: 'mix', mix: ['movies', 'own-a', 'own-ab'] });
+  assert.deepEqual(data.seen, { 'own-ab': ['x'], movies: ['Jaws'] });
+  assert.deepEqual(data.best, { 'own-ab': { 60: 4 }, movies: { 30: 5 }, 'mix:movies+own-ab': { 60: 8 } });
+  assert.equal(data.highScore, 9);
+  assert.deepEqual(data.settings, { deckId: 'mix', mix: ['movies', 'own-ab'], seconds: 30, theme: 'dark' });
+  const small = { mix: null, seconds: 30, theme: 'dark' };
+  assert.deepEqual(after({ deckId: 'mix', mix: ['movies', 'own-a'] }).settings, { deckId: null, ...small });
+  assert.deepEqual(after({ deckId: 'movies', mix: ['movies', 'own-a'] }).settings, { deckId: 'movies', ...small });
+  assert.deepEqual(after({ deckId: 'own-a', mix: null }).settings, { deckId: null, ...small });
+});

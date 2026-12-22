@@ -1,4 +1,6 @@
 // Screens, input, sound and phone features. The rules of a round live in engine.js.
+import { createDeckUi, hasDeckScreen } from './deck-ui.js';
+import { DECKS_KEY, createDeckStore, wordsOf } from './decks.js';
 import { createRound, createTilt, parseDeck } from './engine.js';
 import { createMatchUi, hasMatchScreens } from './match-ui.js';
 import { MIX, cleanMix, drawEvenly, gameKey } from './mix.js';
@@ -28,10 +30,12 @@ const FLASH_MS = 350;
 const storage = attempt(() => window.localStorage) ?? null;
 const store = createStore(storage);
 const ratings = createRatings(storage);
+const deckStore = createDeckStore(storage);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const screens = { home: $('home'), game: $('game'), results: $('results') };
 if (hasMatchScreens()) Object.assign(screens, { turn: $('turn'), winner: $('winner') });
+if (hasDeckScreen()) screens.edit = $('edit');
 let view = 'home';
 let shownAt = -Infinity;
 
@@ -67,11 +71,25 @@ showTheme();
 
 const deckSelect = $('deck');
 const startButton = $('start');
-let decks = [];
-const deckCards = new Map(); // deck id -> its cards: { name, detail or null, deckId }
+let fileDecks = []; // the built-in decks: { id, name, file }
+const fileCards = new Map(); // id of a built-in deck -> the cards in its file: { name, detail or null, deckId }
+let decks = []; // the built-in decks and the own ones
+const deckCards = new Map(); // deck id -> its cards, with the changes made on this phone
 let loadingDecks = false;
 
-const namesIn = (deckId) => deckCards.get(deckId).map((card) => card.name);
+const cardsIn = (deckId) => deckCards.get(deckId) ?? []; // none if it was deleted in another window
+const namesIn = (deckId) => cardsIn(deckId).map((card) => card.name);
+
+/** Called when a file has loaded, and after each change to the decks. */
+function applyChanges() {
+  const data = deckStore.load();
+  decks = [...fileDecks, ...data.own.map(({ id, name }) => ({ id, name }))];
+  deckCards.clear();
+  for (const { id } of decks) {
+    const words = wordsOf(data, id, fileCards.get(id));
+    if (words) deckCards.set(id, words.cards.map((card) => (card.deckId ? card : { ...card, deckId: id })));
+  }
+}
 
 async function fetchOk(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout?.(15000) });
@@ -84,24 +102,46 @@ async function loadDecks() {
   loadingDecks = true;
   updateStart();
   try {
-    if (!decks.length) {
+    if (!fileDecks.length) {
       const index = await (await fetchOk('decks/index.json')).json();
-      decks = index.filter((deck) => deck && deck.id && deck.name && deck.file);
+      fileDecks = index.filter((deck) => deck && deck.id && deck.name && deck.file);
+      applyChanges();
       fillDeckSelect();
     }
-    await Promise.all(decks.filter((deck) => !deckCards.has(deck.id)).map(async (deck) => {
+    await Promise.all(fileDecks.filter((deck) => !fileCards.has(deck.id)).map(async (deck) => {
       try {
         const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
-        if (cards.length) deckCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id })));
+        if (cards.length) fileCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id })));
+        applyChanges();
         updateStart();
+        deckUi?.refresh();
         if (deck.id === RATED_DECK) useRatingsLink();
       } catch { /* updateStart() below reports a deck that is still missing */ }
     }));
   } catch { /* no deck list: reported below */ }
   loadingDecks = false;
+  if (!fileDecks.length) { // the own decks can still be played
+    applyChanges();
+    fillDeckSelect();
+  }
   updateStart();
+  deckUi?.refresh();
   if (ratingsLink) $('home-status').textContent = 'The film ratings could not be loaded. Check your connection, then open the link again.';
 }
+
+/** After a change made in the editor or in another window. */
+function showChangedDecks() {
+  if (loadingDecks && !fileDecks.length) return; // it is done when they are here
+  applyChanges();
+  fillDeckSelect();
+  updateStart();
+}
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== DECKS_KEY && event.key !== null) return;
+  showChangedDecks();
+  deckUi?.refresh();
+});
 
 function fillDeckSelect() {
   if (!decks.length) return;
@@ -128,16 +168,18 @@ function updateStart() {
   const failed = !ready && !loadingDecks;
   startButton.disabled = !ready;
   startButton.textContent = ready || failed ? 'Start Game' : 'Loading…';
-  if (failed) {
+  const isListMissing = !fileDecks.length && !loadingDecks;
+  if (failed || isListMissing) {
     if (!decks.length) deckSelect.replaceChildren(new Option('No decks'));
     let text = 'This deck could not be loaded. Check your connection, or pick another deck.';
     if (!decks.length) text = 'The word decks could not be loaded. Check your connection.';
+    else if (isListMissing) text = 'Only your own decks could be loaded. Check your connection.';
     else if (isMix(chosen)) text = 'A deck of this mix could not be loaded. Check your connection.';
     $('deck-error-text').textContent = text;
   }
-  $('deck-error').hidden = !failed;
+  $('deck-error').hidden = !failed && !isListMissing;
   mixUi?.update(isMix(chosen));
-  matchUi?.update(decks.length > 0);
+  matchUi?.update(fileDecks.length > 0);
 }
 
 // ---------------------------------------------------------------- film ratings
@@ -158,14 +200,15 @@ function takeRatingsLink(state) {
   if (!isRatingsLink(location.hash)) return false;
   ratingsLink = location.hash;
   attempt(() => history.replaceState(state, '', location.pathname + location.search));
-  if (deckCards.has(RATED_DECK)) useRatingsLink();
+  if (fileCards.has(RATED_DECK)) useRatingsLink();
   else loadDecks();
   return true;
 }
 
 function useRatingsLink() {
   if (!ratingsLink) return;
-  const loaded = ratings.useLink(ratingsLink, namesIn(RATED_DECK));
+  // The link fits the file. What was changed on this phone does not matter: the ratings go by name.
+  const loaded = ratings.useLink(ratingsLink, fileCards.get(RATED_DECK).map((card) => card.name));
   ratingsLink = null;
   $('home-status').textContent = loaded
     ? 'Film ratings loaded for Claude Movies.'
@@ -309,6 +352,7 @@ function onBack() {
   const dialog = document.querySelector('dialog[open]');
   if (view !== 'home' && dialog) dialog.close(); // on browsers where a dialog does not close itself
   else if (view === 'game' && !isPaused()) pauseRound();
+  else if (view === 'edit' && deckUi.back()) return; // from a deck to the list of decks
   else if (view !== 'home') goHome();
 }
 
@@ -565,7 +609,7 @@ const isLoaded = ({ deckIds }) => deckIds.every((id) => deckCards.has(id));
 function cardsLeft({ deckIds }) {
   return deckIds.flatMap((deckId) => {
     const unseen = new Set(store.unseen(deckId, namesIn(deckId)));
-    return deckCards.get(deckId).filter((card) => unseen.has(card.name));
+    return cardsIn(deckId).filter((card) => unseen.has(card.name));
   });
 }
 
@@ -577,12 +621,31 @@ function startGame(wanted, turn = null) {
     beginRound(wanted, turn, cards);
     return;
   }
+  if (!wanted.deckIds.some((id) => cardsIn(id).length)) {
+    showNoWords(wanted);
+    return;
+  }
   finished = { game: wanted, turn };
   $('finished-title').textContent = isMix(wanted) ? 'Mix finished!' : 'Deck finished!';
   $('finished-deck').textContent = wanted.nameInText;
   const ask = $('finished-ask'); // missing only if an old copy of index.html was cached
   if (ask) ask.textContent = isMix(wanted) ? 'Reset these decks and play them again?' : 'Reset this deck and play it again?';
   openDialog('finished-dialog');
+}
+
+/** Every word was removed from the deck, or it is a new one. */
+function showNoWords(wanted) {
+  const text = isMix(wanted) ? 'The decks in this mix have no words.' : `${wanted.name} has no words.`;
+  if (!deckUi) { // an old copy of index.html was cached
+    $('home-status').textContent = text;
+    return;
+  }
+  $('empty-text').textContent = text;
+  $('empty-edit').onclick = () => {
+    $('empty-dialog').close();
+    deckUi.open(isMix(wanted) ? null : wanted.deckIds[0]);
+  };
+  openDialog('empty-dialog');
 }
 
 const isMissed = (entry) => entry.mark !== 'correct';
@@ -853,7 +916,7 @@ function goHome() {
   sound.stop();
   leaveFullscreen();
   showHighScores();
-  matchUi?.update(decks.length > 0);
+  matchUi?.update(fileDecks.length > 0);
   show('home');
   backGuard.disarm();
 }
@@ -871,6 +934,24 @@ const mixUi = hasMixDialog() ? createMixUi({
     store.saveSettings({ deckId: MIX, mix });
     fillDeckSelect();
     updateStart();
+  },
+}) : null;
+
+// ---------------------------------------------------------------- editing the decks
+
+const deckUi = hasDeckScreen() ? createDeckUi(deckStore, {
+  fileDecks: () => fileDecks,
+  fileCards: (deckId) => fileCards.get(deckId),
+  isLoading: () => loadingDecks,
+  loadDecks,
+  openDialog,
+  goHome,
+  changed: showChangedDecks,
+  wordAdded: (deckId, name) => store.unmarkSeen(deckId, name),
+  deckDeleted: (deckId) => store.forgetDeck(deckId),
+  show() {
+    show('edit');
+    backGuard.arm();
   },
 }) : null;
 

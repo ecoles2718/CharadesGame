@@ -1,5 +1,5 @@
 // Saved progress. Bad or missing data reads as empty, and nothing here throws.
-import { cleanMix } from './mix.js';
+import { MIX, cleanMix, isMixWith } from './mix.js';
 import { partnerOf, wordKey } from './words.js';
 
 const KEY = 'emilys-charades:v1';
@@ -153,6 +153,16 @@ export function createStore(backend) {
         data.seen.delete(deckId);
         removeSeen(data, partnerOf(deckId), words);
       }
+      save(data);
+    },
+    /** Forgets a deck that is deleted: its seen words, its scores alone and in mixes, and that it was chosen. */
+    forgetDeck(deckId) {
+      const data = load();
+      data.seen.delete(deckId);
+      for (const key of data.best.keys()) if (key === deckId || isMixWith(key, deckId)) data.best.delete(key);
+      const { settings } = data;
+      settings.mix = cleanMix(settings.mix?.filter((id) => id !== deckId));
+      if (settings.deckId === deckId || (settings.deckId === MIX && !settings.mix)) settings.deckId = null;
       save(data);
     },
     /** The words seen neither in this deck nor in its partner. */

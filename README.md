@@ -45,14 +45,16 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - Skipped words, and the one showing when the time runs out, come up again in a later round.
 - A word guessed in a deck does not come up in its matching one either, such as Movies and Claude Movies.
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
-- Decks are plain text files, so you can [add your own](#add-a-deck).
+- **Edit decks** on the main menu: make your own decks, and add or remove words in any deck. Removed words can be put back.
+  These changes stay on that phone only.
+- The built-in decks are plain text files, so you can also [add one to the game itself](#add-a-deck).
 
 **The app**
 
 - Installs from a link, works offline, and updates itself when you are online.
 - Dark mode switch on the main menu. Until you use it, the game follows the phone's setting.
 - Remembers your last deck and time.
-- No account and no ads. Scores, names and seen words stay on your phone, so clearing the browser's data for the game erases them.
+- No account and no ads. Scores, names, seen words and your own decks stay on your phone, so clearing the browser's data for the game erases them.
 
 ## Install on Android
 
@@ -71,12 +73,14 @@ Open it once while you are online, so it can save everything for offline play.
 
 ## Add a deck
 
+This adds a deck for everyone. For one on your phone only, use **Edit decks** in the game.
+
 1. Put a UTF-8 text file in `decks/`, one word or phrase per line, for example `decks/animals.txt`.
    A line is either `Name` or `Name | small text`, for example
    `Hermione Granger | Harry Potter · Emma Watson`. The first ` | ` splits it: the name is
    what is guessed, and the small text is shown under it. Names must be unique in a deck.
 2. Add an entry to `decks/index.json` (the menu shows decks in this order):
-   `{"id": "animals", "name": "Animals", "file": "animals.txt"}`
+   `{"id": "animals", "name": "Animals", "file": "animals.txt"}`. An id can't be `mix` or start with `own-`.
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
 
 To change the words in a deck, edit its file. Words you have seen are remembered by name,

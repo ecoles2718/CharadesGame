@@ -22,6 +22,10 @@ export function gameKey(deckIds) {
   return ids.length === 1 ? ids[0] : `mix:${ids.map(encodeURIComponent).join('+')}`;
 }
 
+/** Is this the key of a mix with that deck in it? */
+export const isMixWith = (key, deckId) => key.startsWith('mix:')
+  && key.slice(4).split('+').includes(encodeURIComponent(deckId));
+
 /**
  * Shuffles the cards of one or more decks. Each next card comes from a random deck of those that have cards
  * left, so a big deck does not drown a small one. A name that is in several decks comes up once, and if a

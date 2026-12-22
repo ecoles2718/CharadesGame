@@ -18,6 +18,7 @@ export const hasMatchScreens = () => Boolean($('match') && $('turn') && $('winne
  * - show(view), openDialog(id), goHome()
  * - isMeantTap(): false just after a screen appeared, when a tap was meant for the one before
  * - startTurn(game, turn): plays a round that belongs to the match
+ * A match keeps going when a deck is deleted, as long as one of its decks is left.
  */
 export function createMatchUi(storage, app) {
   const store = createMatchStore(storage);
@@ -33,7 +34,7 @@ export function createMatchUi(storage, app) {
 
   // -------------------------------------------------------------- home
 
-  /** Called whenever home appears or the decks change. Until there is a deck list, `hasDecks` is false. */
+  /** Called whenever home appears or the decks change. Until the whole deck list is here, `hasDecks` is false. */
   function update(hasDecks) {
     let match = store.getMatch();
     const game = match && hasDecks ? app.gameOf(match.deckIds, match.seconds) : null;
@@ -107,12 +108,12 @@ export function createMatchUi(storage, app) {
   /** The next turn, or the winner after the last one. */
   function showNext() {
     const match = store.getMatch();
-    if (!match) {
-      app.goHome();
-    } else if (isOver(match)) {
+    const game = match && app.gameOf(match.deckIds, match.seconds);
+    if (match && isOver(match)) {
       showWinner(match);
+    } else if (!game) { // changed in another window
+      app.goHome();
     } else {
-      const game = app.gameOf(match.deckIds, match.seconds);
       const name = match.names[playerOf(match)];
       $('turn-count').textContent = `Turn ${roundOf(match)} of ${match.turns}`;
       $('turn-game').textContent = `${game.name}, ${game.seconds} seconds`;
@@ -139,10 +140,11 @@ export function createMatchUi(storage, app) {
 
   $('continue').addEventListener('click', showNext);
   $('turn-start').addEventListener('click', () => {
+    if (!app.isMeantTap()) return;
     const match = store.getMatch();
-    if (!match || !app.isMeantTap()) return;
-    const game = app.gameOf(match.deckIds, match.seconds);
-    if (app.deckState(game) === 'failed') app.loadDecks();
+    const game = match && app.gameOf(match.deckIds, match.seconds);
+    if (!game) app.goHome(); // changed in another window
+    else if (app.deckState(game) === 'failed') app.loadDecks();
     else app.startTurn(game, currentTurn(match));
   });
 

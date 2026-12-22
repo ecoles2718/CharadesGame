@@ -72,6 +72,7 @@
           <button id="match" class="btn gold match" type="button" hidden disabled>Match</button>
         </div>
         <div class="actions-row">
+          <button id="edit-decks" class="btn plain" type="button">Edit decks</button>
           <button id="reset" class="btn orange" type="button">Reset seen words</button>
           <button id="how" class="btn blue" type="button">How to Play</button>
           <button id="install" class="btn plain" type="button" hidden>Install</button>
@@ -91,6 +92,37 @@
     <p id="home-status" class="home-status" role="status"></p>
     <p id="credit" class="credit" hidden>Information courtesy of IMDb (https://www.imdb.com). Used with permission.</p>
   </main>
+
+  <section id="edit" class="screen edit" aria-labelledby="edit-title" hidden>
+    <header class="edit-head">
+      <button id="edit-back" class="btn plain back" type="button">Menu</button>
+      <h2 id="edit-title" tabindex="-1">Edit decks</h2>
+      <button id="deck-new" class="btn green" type="button">New deck</button>
+      <button id="deck-rename" class="btn plain" type="button" hidden>Rename</button>
+      <button id="deck-delete" class="btn orange" type="button" hidden>Delete</button>
+    </header>
+    <p id="edit-unsaved" class="edit-unsaved" role="alert" hidden>Your changes can't be saved on this phone. They are gone when you close the app.</p>
+    <ul id="deck-list" class="deck-list" role="list" aria-label="Decks"></ul>
+    <div id="deck-words" class="deck-words" hidden>
+      <form id="word-form" class="word-form" autocomplete="off">
+        <input id="word-name" class="name" type="text" maxlength="80" placeholder="New word" aria-label="New word" autocapitalize="words" enterkeyhint="done">
+        <input id="word-detail" class="name" type="text" maxlength="120" placeholder="Small text (optional)" aria-label="Small text (optional)" autocapitalize="sentences" enterkeyhint="done">
+        <button id="word-add" class="btn green" type="submit">Add</button>
+      </form>
+      <div class="word-tools">
+        <input id="word-search" class="name" type="search" placeholder="Search" aria-label="Search the words" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button id="show-removed" class="btn plain" type="button" hidden></button>
+      </div>
+      <div class="word-list">
+        <p id="no-words" class="no-words" role="status" hidden></p>
+        <ul id="words" class="words" role="list" tabindex="-1"></ul>
+      </div>
+    </div>
+    <div id="edit-message" class="edit-message is-empty">
+      <p id="edit-status" role="status"></p>
+      <button id="undo" class="btn gold" type="button" hidden>Undo</button>
+    </div>
+  </section>
 
   <section id="game" class="screen game" aria-label="Game" hidden>
     <div id="stage" class="stage">
@@ -208,6 +240,40 @@
       <p id="mix-status" class="mix-status" role="status"></p>
       <button class="btn plain" type="button" data-close>Cancel</button>
       <button id="mix-done" class="btn green" type="submit" form="mix-form">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="name-dialog" class="dialog name-dialog" aria-labelledby="name-title">
+    <h2 id="name-title">New deck</h2>
+    <form id="name-form" class="dialog-body name-form" autocomplete="off">
+      <input id="deck-name" class="name" type="text" maxlength="40" placeholder="Name of the deck" aria-label="Name of the deck" aria-describedby="name-problem" autocapitalize="words" enterkeyhint="done">
+    </form>
+    <div class="dialog-actions">
+      <p id="name-problem" class="mix-status" role="status"></p>
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="name-done" class="btn green" type="submit" form="name-form">Make deck</button>
+    </div>
+  </dialog>
+
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this deck?</h2>
+    <div class="dialog-body">
+      <p>This deletes <strong id="delete-name" class="typed"></strong><span id="delete-count"></span>, and its high scores. It can't be undone.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="delete-yes" class="btn orange" type="button">Yes, delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="empty-dialog" class="dialog" aria-labelledby="empty-title">
+    <h2 id="empty-title">No words to play</h2>
+    <div class="dialog-body">
+      <p><span id="empty-text" class="typed"></span> Add some first.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="empty-edit" class="btn green" type="button">Edit decks</button>
     </div>
   </dialog>
 
