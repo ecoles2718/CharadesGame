@@ -21,6 +21,9 @@ Open it once while you are online, so it can save everything for offline play.
 3. **Correct:** tilt the screen down, or tap the bottom half.
 4. **Skip:** tilt the screen up, or tap the top half.
 
+The screen flashes and the phone buzzes when a word is counted. The score screen lists every word from the round.
+High scores are kept for each deck and time.
+
 Words you have seen do not come back until you reset them.
 
 ## Add a deck

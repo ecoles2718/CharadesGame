@@ -18,6 +18,7 @@ const attempt = (fn) => {
 
 const HINT_DELAY_MS = 700;
 const RESULT_GUARD_MS = 700;
+const FLASH_MS = 350;
 
 const store = createStore(attempt(() => window.localStorage) ?? null);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,6 +74,7 @@ function fillDeckSelect() {
   const saved = store.getSettings().deckId;
   deckSelect.value = decks.some((deck) => deck.id === saved) ? saved : decks[0].id;
   deckSelect.disabled = false;
+  showHighScores();
 }
 
 function updateStart() {
@@ -337,6 +339,30 @@ if ('ResizeObserver' in window) new ResizeObserver(fitWord).observe(wordBox);
 else window.addEventListener('resize', fitWord);
 document.fonts?.ready.then(fitWord);
 
+// ---------------------------------------------------------------- flash and buzz
+
+const flashEl = $('flash'); // behind the word, so the next word can be read at once
+const BUZZ = { correct: 80, skip: [40, 60, 40] };
+let flash = null;
+
+function buzz(kind) {
+  attempt(() => navigator.vibrate?.(BUZZ[kind]));
+}
+
+function showFlash(kind) {
+  flash?.cancel();
+  flashEl.className = `flash is-${kind}`;
+  flash = attempt(() => flashEl.animate(
+    reducedMotion.matches ? { opacity: [0.6, 0.6] } : { opacity: [1, 1, 0] },
+    FLASH_MS,
+  ));
+}
+
+function stopFlashAndBuzz() {
+  flash?.cancel();
+  attempt(() => navigator.vibrate?.(0));
+}
+
 // ---------------------------------------------------------------- tilt
 
 const isApple = /iP(hone|ad|od)/.test(navigator.userAgent)
@@ -373,6 +399,8 @@ const timerEl = $('timer');
 const scoreEl = $('score');
 let round = null;
 let roundDeckId = null;
+let roundSeconds = 0;
+let recap = []; // every word shown: { word, mark: 'correct', 'skip' or null }
 let frame = 0;
 let starting = false;
 let shown = {};
@@ -406,6 +434,8 @@ async function beginRound(deckId, words) {
   starting = false;
 
   roundDeckId = deckId;
+  roundSeconds = seconds;
+  recap = [];
   round = createRound({ words: shuffle(words), durationMs: seconds * 1000 });
   shown = {};
   resetTilt();
@@ -441,19 +471,27 @@ function act(kind) {
 /** Applies what the engine reports, then draws its current state. */
 function handle(events) {
   let ended = null;
+  let action = null;
   for (const event of events) {
-    if (event.type === 'word') store.markSeen(roundDeckId, event.word);
-    else if (event.type === 'correct') {
-      sound.play('correct');
-      bumpScore();
-    } else if (event.type === 'skip') sound.play('pass');
-    else if (event.type === 'tick') {
+    if (event.type === 'word') {
+      store.markSeen(roundDeckId, event.word);
+      recap.push({ word: event.word, mark: null });
+    } else if (event.type === 'correct' || event.type === 'skip') {
+      action = event.type;
+      recap.at(-1).mark = action;
+      sound.play(action === 'correct' ? 'correct' : 'pass');
+      if (action === 'correct') bumpScore();
+    } else if (event.type === 'tick') {
       sound.stop('tick');
       sound.play('tick');
     } else if (event.type === 'end') ended = event.reason;
   }
   if (ended) endRound(ended);
   else draw();
+  if (action) {
+    buzz(action); // also for the word that ends the round
+    if (!ended) showFlash(action);
+  }
 }
 
 function draw() {
@@ -487,6 +525,7 @@ function pauseRound() {
   if (!round) return; // the time ran out just before the pause
   cancelAnimationFrame(frame);
   sound.stop();
+  stopFlashAndBuzz();
   $('tilt-hint').hidden = true;
   $('stage').inert = true;
   $('pause-overlay').hidden = false;
@@ -511,6 +550,7 @@ function stopRound() {
   window.removeEventListener('devicemotion', onMotion);
   resetTilt();
   stopWordAnimation();
+  stopFlashAndBuzz();
   wordEl.textContent = '';
   detailEl.textContent = '';
   wake.off();
@@ -525,7 +565,11 @@ function endRound(reason) {
   const { score } = round.state;
   stopRound();
   sound.stop('tick');
-  const isHigh = store.submitScore(score);
+  const deckName = decks.find((deck) => deck.id === roundDeckId).name;
+  const toBeat = store.getBest(roundDeckId, roundSeconds);
+  const oldBestEver = store.getHighScore();
+  const { best, bestEver } = store.submitScore(roundDeckId, roundSeconds, score);
+  const isHigh = best === 'new';
   let message = "Incredible! You're a star! 🌟\nYour amazing score is:";
   if (isHigh) message = 'NEW HIGH SCORE!';
   else if (score === 0) message = 'A valiant effort!\nYour score was:';
@@ -533,19 +577,43 @@ function endRound(reason) {
   else if (score < 20) message = 'Wow, great job!\nYour score:';
   $('result-message').textContent = message;
   $('result-score').textContent = String(score);
-  $('result-note').textContent = "That's every word in this deck!";
-  $('result-note').hidden = reason !== 'words';
+  const notes = [];
+  if (best === 'first') notes.push(`First high score for ${deckName} at ${roundSeconds} seconds.`);
+  else if (!best && toBeat) notes.push(`Score to beat: ${toBeat}`);
+  if (bestEver && oldBestEver) notes.push('Your best ever!');
+  if (reason === 'words') notes.push("That's every word in this deck!");
+  $('result-note').textContent = notes.join('\n');
+  $('recap').replaceChildren(...recap.map(recapItem));
+  $('recap').hidden = !recap.length;
   screens.results.classList.toggle('is-high', isHigh);
   resultsAt = now();
   show('results');
+  $('recap').scrollTop = 0;
   $('result-message').focus({ preventScroll: true });
+}
+
+const MARKS = {
+  correct: ['Correct', 'is-correct'],
+  skip: ['Skipped', 'is-skip'],
+  null: ['Time ran out', 'is-time'],
+};
+
+function recapItem({ word, mark }) {
+  const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
+  const [label, colour] = MARKS[mark];
+  const detail = deckCards.get(roundDeckId).get(word);
+  const item = element('li', 'recap-item', '');
+  item.append(element('span', 'recap-word', word));
+  if (detail) item.append(element('span', 'recap-detail', detail));
+  item.append(element('span', `recap-mark ${colour}`, label));
+  return item;
 }
 
 function goHome() {
   stopRound();
   sound.stop();
   leaveFullscreen();
-  $('high-score').textContent = `High Score: ${store.getHighScore()}`;
+  showHighScores();
   show('home');
   backGuard.disarm();
 }
@@ -590,6 +658,16 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------------------------------------------------------------- home
 
+/** The score for the chosen deck and time. Blank until the deck list is here. */
+function showHighScores() {
+  const { seconds } = store.getSettings();
+  const best = store.getBest(deckSelect.value, seconds);
+  if (decks.length) $('high-score').textContent = best ? `High Score: ${best}` : 'No score yet';
+  const bestEver = store.getHighScore();
+  $('best-ever').textContent = `Best ever: ${bestEver}`;
+  $('best-ever').hidden = !bestEver;
+}
+
 function openDialog(id) {
   const dialog = $(id);
   if (!dialog.open) dialog.showModal();
@@ -616,11 +694,15 @@ $('deck-retry').addEventListener('click', loadDecks);
 deckSelect.addEventListener('change', () => {
   store.saveSettings({ deckId: deckSelect.value });
   updateStart();
+  showHighScores();
 });
 
 for (const radio of document.querySelectorAll('input[name="seconds"]')) {
   radio.checked = Number(radio.value) === store.getSettings().seconds;
-  radio.addEventListener('change', () => store.saveSettings({ seconds: Number(radio.value) }));
+  radio.addEventListener('change', () => {
+    store.saveSettings({ seconds: Number(radio.value) });
+    showHighScores();
+  });
 }
 
 const installButton = $('install');
@@ -637,7 +719,7 @@ installButton.addEventListener('click', () => {
   installPrompt = null;
 });
 
-$('high-score').textContent = `High Score: ${store.getHighScore()}`;
+showHighScores();
 backGuard.sync();
 sound.preload();
 loadDecks();

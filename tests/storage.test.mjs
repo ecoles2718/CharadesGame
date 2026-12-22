@@ -26,17 +26,19 @@ test('everything survives a restart, under one key in the agreed shape', () => {
   const store = createStore(backend);
   store.markSeen('movies', 'Jaws');
   store.markSeen('movies', 'Jaws');
-  store.submitScore(7);
+  store.submitScore('movies', 60, 7);
   store.saveSettings({ deckId: 'movies' });
   store.saveSettings({ seconds: 90 });
   assert.deepEqual([...backend.items.keys()], [KEY]);
   assert.deepEqual(JSON.parse(backend.items.get(KEY)), {
-    version: 1, seen: { movies: ['Jaws'] }, highScore: 7, settings: { deckId: 'movies', seconds: 90 },
+    version: 1, seen: { movies: ['Jaws'] }, highScore: 7, best: { movies: { 60: 7 } },
+    settings: { deckId: 'movies', seconds: 90 },
   });
 
   const reopened = createStore(backend);
   assert.deepEqual(reopened.getSeen('movies'), ['Jaws']);
   assert.equal(reopened.getHighScore(), 7);
+  assert.equal(reopened.getBest('movies', 60), 7);
   assert.deepEqual(reopened.getSettings(), { deckId: 'movies', seconds: 90 });
 });
 
@@ -44,7 +46,7 @@ test('unseen keeps order, and resetSeen clears one deck or all of them', () => {
   const store = createStore(fakeBackend());
   store.markSeen('a', 'two');
   store.markSeen('b', 'one');
-  store.submitScore(3);
+  store.submitScore('a', 60, 3);
   assert.deepEqual(store.unseen('a', ['one', 'two', 'three']), ['one', 'three']);
   store.resetSeen('a');
   assert.deepEqual(store.getSeen('a'), []);
@@ -52,16 +54,92 @@ test('unseen keeps order, and resetSeen clears one deck or all of them', () => {
   store.resetSeen();
   assert.deepEqual(store.getSeen('b'), []);
   assert.equal(store.getHighScore(), 3);
+  assert.equal(store.getBest('a', 60), 3);
 });
 
-test('only a higher score is a new high score', () => {
+const NOTHING = { best: null, bestEver: false };
+
+test('best scores are kept per deck and time, next to the best ever', () => {
   const store = createStore(fakeBackend());
-  assert.equal(store.submitScore(0), false);
-  assert.equal(store.submitScore(5), true);
-  assert.equal(store.submitScore(5), false);
-  assert.equal(store.submitScore(4), false);
-  for (const bad of [NaN, Infinity, '9', null, undefined, -1]) assert.equal(store.submitScore(bad), false);
-  assert.equal(store.getHighScore(), 5);
+  assert.equal(store.getBest('movies', 60), 0);
+  assert.deepEqual(store.submitScore('movies', 60, 0), NOTHING);
+  assert.deepEqual(store.submitScore('movies', 60, 5), { best: 'first', bestEver: true });
+  assert.deepEqual(store.submitScore('movies', 60, 5), NOTHING);
+  assert.deepEqual(store.submitScore('movies', 60, 4), NOTHING);
+  assert.deepEqual(store.submitScore('movies', 60, 6), { best: 'new', bestEver: true });
+  assert.deepEqual(store.submitScore('movies', 30, 2), { best: 'first', bestEver: false });
+  assert.deepEqual(store.submitScore('movies', 30, 3), { best: 'new', bestEver: false });
+  assert.deepEqual(store.submitScore('animals', 60, 9), { best: 'first', bestEver: true });
+  const best = (id) => [30, 60, 90].map((seconds) => store.getBest(id, seconds));
+  assert.deepEqual(best('movies'), [3, 6, 0]);
+  assert.deepEqual(best('animals'), [0, 9, 0]);
+  assert.equal(store.getHighScore(), 9);
+});
+
+test('bad scores, decks and times never throw or make a best', () => {
+  const backend = fakeBackend();
+  const store = createStore(backend);
+  for (const bad of [NaN, Infinity, '9', null, undefined, -1, 1.5]) {
+    assert.deepEqual(store.submitScore('movies', 60, bad), NOTHING);
+  }
+  assert.equal(backend.items.size, 0);
+  // A real score still counts as best ever.
+  assert.deepEqual(store.submitScore(null, 60, 3), { best: null, bestEver: true });
+  for (const seconds of [45, '60', 'toString', undefined]) {
+    assert.deepEqual(store.submitScore('movies', seconds, 3), NOTHING);
+    assert.equal(store.getBest('movies', seconds), 0);
+  }
+  assert.equal(store.getBest(undefined, undefined), 0);
+  assert.equal(store.getHighScore(), 3);
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).best, {});
+});
+
+test('data exactly as the version before best scores wrote it loads intact', () => {
+  const text = '{"version":1,"seen":{"movies":["Jaws","Up"],"characters":["Dobby"]},"highScore":12,'
+    + '"settings":{"deckId":"movies","seconds":90}}';
+  const backend = fakeBackend(text);
+  const check = (store) => {
+    assert.deepEqual(store.getSeen('movies'), ['Jaws', 'Up']);
+    assert.deepEqual(store.getSeen('characters'), ['Dobby']);
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 90 });
+  };
+  const store = createStore(backend);
+  check(store);
+  assert.equal(store.getHighScore(), 12);
+  assert.equal(store.getBest('movies', 90), 0);
+  assert.equal(backend.items.get(KEY), text); // reading changes nothing
+  assert.deepEqual(store.submitScore('movies', 90, 8), { best: 'first', bestEver: false });
+  assert.deepEqual(store.submitScore('movies', 90, 13), { best: 'new', bestEver: true });
+  const reopened = createStore(backend);
+  check(reopened);
+  assert.equal(reopened.getHighScore(), 13);
+  assert.equal(reopened.getBest('movies', 90), 13);
+});
+
+test('corrupt best scores are dropped without losing the rest', () => {
+  const load = (best) => createStore(fakeBackend(
+    `{"version":1,"seen":{"movies":["Jaws"]},"highScore":12,"best":${best},"settings":{"deckId":"movies","seconds":30}}`));
+  const intact = (store) => {
+    assert.deepEqual(store.getSeen('movies'), ['Jaws']);
+    assert.equal(store.getHighScore(), 12);
+    assert.deepEqual(store.getSettings(), { deckId: 'movies', seconds: 30 });
+  };
+  for (const best of ['null', '5', '"x"', '[]', '[[1]]', '{"movies":null}', '{"movies":7}', '{"movies":"7"}',
+    '{"movies":[7]}', '{"movies":{}}', ...['"7"', '-7', '0', '1.5', '1e999', 'null', '{}', '[7]', 'true']
+      .map((n) => `{"movies":{"60":${n}}}`)]) {
+    const store = load(best);
+    intact(store);
+    assert.equal(store.getBest('movies', 60), 0, best);
+    assert.deepEqual(store.submitScore('movies', 60, 4), { best: 'first', bestEver: false }, best);
+    assert.equal(store.getBest('movies', 60), 4);
+    intact(store);
+  }
+  const partly = load('{"movies":{"30":3,"60":"x","45":9},"animals":0,"food":{"90":6}}');
+  intact(partly);
+  assert.equal(partly.getBest('movies', 30), 3);
+  assert.equal(partly.getBest('movies', 60), 0);
+  assert.equal(partly.getBest('movies', 45), 0);
+  assert.equal(partly.getBest('food', 90), 6);
 });
 
 test('invalid settings leave the saved ones alone', () => {
@@ -79,12 +157,16 @@ test('deck ids that are special object names are ordinary keys', () => {
   for (const id of ids) {
     assert.deepEqual(createStore(backend).getSeen(id), []);
     createStore(backend).markSeen(id, id);
+    assert.equal(createStore(backend).getBest(id, 60), 0);
+    assert.equal(createStore(backend).submitScore(id, 60, 4).best, 'first');
   }
   for (const id of ids) {
     assert.deepEqual(createStore(backend).getSeen(id), [id]);
     assert.deepEqual(createStore(backend).unseen(id, [id, 'new']), ['new']);
+    assert.equal(createStore(backend).getBest(id, 60), 4);
   }
   assert.equal({}.seen, undefined);
+  assert.equal({}[60], undefined);
   createStore(backend).resetSeen('__proto__');
   assert.deepEqual(createStore(backend).getSeen('__proto__'), []);
   assert.deepEqual(createStore(backend).getSeen('constructor'), ['constructor']);
@@ -118,8 +200,9 @@ test('blocked or absent storage never throws and still works for the session', (
     assertEmpty(store);
     store.markSeen('movies', 'Jaws');
     store.saveSettings({ seconds: 30 });
-    assert.equal(store.submitScore(2), true);
-    assert.equal(store.submitScore(2), false);
+    assert.deepEqual(store.submitScore('movies', 30, 2), { best: 'first', bestEver: true });
+    assert.deepEqual(store.submitScore('movies', 30, 2), NOTHING);
+    assert.equal(store.getBest('movies', 30), 2);
     assert.deepEqual(store.getSeen('movies'), ['Jaws']);
     assert.equal(store.getSettings().seconds, 30);
     store.resetSeen();
@@ -131,13 +214,15 @@ test('data from a failed write is saved by the next write that works', () => {
   const backend = fakeBackend();
   const { setItem } = backend;
   const store = createStore(backend);
-  store.submitScore(4);
+  store.submitScore('movies', 60, 4);
   backend.setItem = () => { throw new Error('QuotaExceededError'); };
+  store.submitScore('movies', 60, 6);
   store.markSeen('movies', 'Jaws');
   backend.setItem = setItem;
   store.markSeen('movies', 'Up');
   assert.deepEqual(createStore(backend).getSeen('movies'), ['Jaws', 'Up']);
-  assert.equal(createStore(backend).getHighScore(), 4);
+  assert.equal(createStore(backend).getHighScore(), 6);
+  assert.equal(createStore(backend).getBest('movies', 60), 6);
 });
 
 test('returned values are copies', () => {
@@ -197,6 +282,21 @@ test('seen words of the two old character decks become names in "characters"', (
   createStore(backend).saveSettings({}); // writes the migrated data
   assert.deepEqual(Object.keys(JSON.parse(backend.items.get(KEY)).seen), ['characters', 'movies']);
   check();
+});
+
+test('the old decks move over together with scores', () => {
+  const backend = fakeBackend(JSON.stringify({ ...OLD_DATA, best: { characters: { 60: 5 }, movies: { 30: 4 } } }));
+  assert.deepEqual(createStore(backend).submitScore('characters', 60, 6), { best: 'new', bestEver: false });
+  assert.deepEqual(createStore(backend).submitScore('characters', 90, 13), { best: 'first', bestEver: true });
+  const store = createStore(backend);
+  assert.deepEqual(store.getSeen('characters'), MIGRATED);
+  assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 90 });
+  assert.equal(store.getHighScore(), 13);
+  store.resetSeen();
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)), {
+    version: 1, seen: {}, highScore: 13, best: { characters: { 60: 6, 90: 13 }, movies: { 30: 4 } },
+    settings: { deckId: 'characters', seconds: 90 },
+  });
 });
 
 test('old seen words do not come back after a reset', () => {

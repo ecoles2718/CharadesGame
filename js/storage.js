@@ -42,14 +42,29 @@ function mergeOldDecks({ seen, settings }) {
   }
 }
 
-// `seen` is a Map, so that a deck id such as "__proto__" is only a key.
+const cleanScore = (value) => (Number.isSafeInteger(value) && value > 0 ? value : 0);
+
+// Best scores as deck id -> { 30: n, 60: n, 90: n }, with only the times that have a score.
+function cleanBest(raw) {
+  const best = new Map();
+  for (const [id, scores] of Object.entries(isObject(raw) ? raw : {})) {
+    if (!isObject(scores)) continue;
+    const kept = SECONDS.filter((seconds) => cleanScore(scores[seconds]))
+      .map((seconds) => [seconds, scores[seconds]]);
+    if (kept.length) best.set(id, Object.fromEntries(kept));
+  }
+  return best;
+}
+
+// `seen` and `best` are Maps, so that a deck id such as "__proto__" is only a key.
 function clean(raw) {
-  const { seen, highScore, settings } = isObject(raw) ? raw : {};
+  const { seen, highScore, best, settings } = isObject(raw) ? raw : {};
   const data = {
     seen: new Map(Object.entries(isObject(seen) ? seen : {})
       .filter(([, words]) => Array.isArray(words))
       .map(([id, words]) => [id, words.filter((word) => typeof word === 'string')])),
-    highScore: Number.isSafeInteger(highScore) && highScore > 0 ? highScore : 0,
+    highScore: cleanScore(highScore), // best ever, over all decks and times
+    best: cleanBest(best),
     settings: cleanSettings(settings),
   };
   mergeOldDecks(data);
@@ -71,7 +86,8 @@ export function createStore(backend) {
   function save(data) {
     try {
       const seen = Object.fromEntries(data.seen);
-      backend.setItem(KEY, JSON.stringify({ version: 1, ...data, seen }));
+      const best = Object.fromEntries(data.best);
+      backend.setItem(KEY, JSON.stringify({ version: 1, ...data, seen, best }));
       unsaved = null;
     } catch {
       unsaved = data;
@@ -100,12 +116,26 @@ export function createStore(backend) {
       return words.filter((word) => !seen.has(word));
     },
     getHighScore: () => load().highScore,
-    submitScore(n) {
+    getBest: (deckId, seconds) => (SECONDS.includes(seconds) && load().best.get(deckId)?.[seconds]) || 0,
+    // best: 'first' score for this deck and time, 'new' when it beats an earlier one, else null.
+    submitScore(deckId, seconds, n) {
+      const result = { best: null, bestEver: false };
+      if (!cleanScore(n)) return result;
       const data = load();
-      if (!Number.isSafeInteger(n) || n <= data.highScore) return false;
-      data.highScore = n;
-      save(data);
-      return true;
+      if (typeof deckId === 'string' && SECONDS.includes(seconds)) {
+        const scores = data.best.get(deckId) ?? {};
+        const previous = scores[seconds] ?? 0;
+        if (n > previous) {
+          data.best.set(deckId, { ...scores, [seconds]: n });
+          result.best = previous ? 'new' : 'first';
+        }
+      }
+      if (n > data.highScore) {
+        data.highScore = n;
+        result.bestEver = true;
+      }
+      if (result.best || result.bestEver) save(data);
+      return result;
     },
     getSettings: () => ({ ...load().settings }),
     saveSettings(partial) {

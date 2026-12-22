@@ -22,7 +22,8 @@
   <main id="home" class="screen home">
     <header class="home-head">
       <h1><span class="shimmer">Emily's</span> Charades!</h1>
-      <p id="high-score" class="high-score">High Score: 0</p>
+      <p id="high-score" class="high-score">&nbsp;</p>
+      <p id="best-ever" class="best-ever" hidden></p>
     </header>
 
     <div class="home-controls">
@@ -60,6 +61,7 @@
 
   <section id="game" class="screen game" aria-label="Game" hidden>
     <div id="stage" class="stage">
+      <div id="flash" class="flash"></div>
       <button id="skip-zone" class="zone zone-top" type="button" aria-label="Skip"></button>
       <button id="correct-zone" class="zone zone-bottom" type="button" aria-label="Correct"></button>
       <div class="hud">
@@ -87,10 +89,13 @@
   </section>
 
   <section id="results" class="screen results" aria-labelledby="result-message" hidden>
-    <h2 id="result-message" tabindex="-1"></h2>
-    <p id="result-score" class="result-score"></p>
-    <p id="result-note" class="result-note" hidden></p>
-    <button id="again" class="btn green" type="button">Play Again</button>
+    <div class="result-main">
+      <h2 id="result-message" tabindex="-1"></h2>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-note" class="result-note"></p>
+      <button id="again" class="btn green" type="button">Play Again</button>
+    </div>
+    <ol id="recap" class="recap" role="list" tabindex="0" aria-label="Words in this round"></ol>
   </section>
 
   <dialog id="how-dialog" class="dialog" aria-labelledby="how-title">
@@ -116,7 +121,7 @@
   <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
     <h2 id="reset-title">Reset seen words?</h2>
     <div class="dialog-body">
-      <p>Words you have already seen, in all decks, will start coming up again. Your high score is kept.</p>
+      <p>Words you have already seen, in all decks, will start coming up again. Your high scores are kept.</p>
     </div>
     <div class="dialog-actions">
       <button class="btn plain" type="button" data-close>Cancel</button>
