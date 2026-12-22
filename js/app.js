@@ -1,5 +1,6 @@
 // Screens, input, sound and phone features. The rules of a round live in engine.js.
 import { createRound, createTilt, parseDeck, shuffle } from './engine.js';
+import { createMatchUi, hasMatchScreens } from './match-ui.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
 import { createStore } from './storage.js';
 import { putLast } from './words.js';
@@ -19,7 +20,7 @@ const attempt = (fn) => {
 };
 
 const HINT_DELAY_MS = 700;
-const RESULT_GUARD_MS = 700;
+const TAP_GUARD_MS = 700;
 const FLASH_MS = 350;
 
 const storage = attempt(() => window.localStorage) ?? null;
@@ -28,13 +29,19 @@ const ratings = createRatings(storage);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const screens = { home: $('home'), game: $('game'), results: $('results') };
+if (hasMatchScreens()) Object.assign(screens, { turn: $('turn'), winner: $('winner') });
 let view = 'home';
+let shownAt = -Infinity;
 
 function show(name) {
   view = name;
+  shownAt = now();
   for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
   window.scrollTo(0, 0);
 }
+
+// A tap meant for the last word, or a double tap, must not press anything on the screen that just appeared.
+const isMeantTap = () => now() - shownAt > TAP_GUARD_MS;
 
 // ---------------------------------------------------------------- light and dark
 
@@ -115,6 +122,7 @@ function updateStart() {
       : 'The word decks could not be loaded. Check your connection.';
   }
   $('deck-error').hidden = !failed;
+  matchUi?.update(decks.length > 0);
 }
 
 // ---------------------------------------------------------------- film ratings
@@ -284,7 +292,7 @@ function onBack() {
   if (now() - backAt < 500) return; // the same press reported twice
   backAt = now();
   const dialog = document.querySelector('dialog[open]');
-  if (view === 'results' && dialog) dialog.close(); // on browsers where a dialog does not close itself
+  if (view !== 'home' && dialog) dialog.close(); // on browsers where a dialog does not close itself
   else if (view === 'game' && !isPaused()) pauseRound();
   else if (view !== 'home') goHome();
 }
@@ -499,8 +507,9 @@ function updateHint(time) {
 const timerEl = $('timer');
 const scoreEl = $('score');
 let round = null;
-let finishedGame = null; // the one the "Deck finished!" dialog is about
-let game = null; // what the round is played with, see chosenGame()
+let finished = null; // what the "Deck finished!" dialog is about: { game, turn }
+let game = null; // what the round is played with, see gameOf()
+let matchTurn = null; // the turn of the match that the round is, or null for a normal round
 let recap = []; // every word shown: { card, mark, miss }, see MARKS; `miss` is the mark if it is not correct
 const lastRecaps = new Map(); // game key -> recap of its latest round since the app was opened
 let frame = 0;
@@ -509,25 +518,36 @@ let shown = {};
 
 const isPaused = () => Boolean(round?.state.paused);
 
-/** The deck and time chosen on home. High scores are kept under `key`: today the id of the deck. */
-function chosenGame() {
-  const deck = decks.find((item) => item.id === deckSelect.value);
-  return deck && { key: deck.id, name: deck.name, deckId: deck.id, seconds: store.getSettings().seconds };
+/**
+ * What a round is played with, or null if there is no such deck. High scores are kept under `key`.
+ * Today a game always has one deck, and its key is the id of that deck.
+ */
+function gameOf(deckIds, seconds) {
+  const deck = deckIds.length === 1 && decks.find((item) => item.id === deckIds[0]);
+  return deck ? { key: deck.id, name: deck.name, deckIds: [deck.id], seconds } : null;
 }
 
-function cardsLeft({ deckId }) {
-  const unseen = new Set(store.unseen(deckId, namesIn(deckId)));
-  return deckCards.get(deckId).filter((card) => unseen.has(card.name));
+/** The deck and time chosen on home. */
+const chosenGame = () => gameOf([deckSelect.value], store.getSettings().seconds);
+
+const isLoaded = ({ deckIds }) => deckIds.every((id) => deckCards.has(id));
+
+function cardsLeft({ deckIds }) {
+  return deckIds.flatMap((deckId) => {
+    const unseen = new Set(store.unseen(deckId, namesIn(deckId)));
+    return deckCards.get(deckId).filter((card) => unseen.has(card.name));
+  });
 }
 
-function startGame(wanted) {
-  if (!wanted || !deckCards.has(wanted.deckId) || starting || view === 'game') return;
+/** `turn` is given if the round is a turn of the match. */
+function startGame(wanted, turn = null) {
+  if (!wanted || !isLoaded(wanted) || starting || view === 'game') return;
   const cards = cardsLeft(wanted);
   if (cards.length) {
-    beginRound(wanted, cards);
+    beginRound(wanted, turn, cards);
     return;
   }
-  finishedGame = wanted;
+  finished = { game: wanted, turn };
   $('finished-deck').textContent = wanted.name;
   openDialog('finished-dialog');
 }
@@ -540,7 +560,7 @@ function deal(key, cards) {
 }
 
 /** Everything that needs the tap itself happens before the first await. */
-async function beginRound(wanted, cards) {
+async function beginRound(wanted, turn, cards) {
   const start = starting = {};
   sound.unlock();
   const askTilt = window.DeviceMotionEvent?.requestPermission;
@@ -553,8 +573,11 @@ async function beginRound(wanted, cards) {
   starting = null;
 
   game = wanted;
+  matchTurn = turn;
   recap = [];
-  round = createRound({ words: deal(game.key, cards), durationMs: game.seconds * 1000 });
+  let words = deal(game.key, cards);
+  if (matchTurn !== null) words = matchUi.order(words);
+  round = createRound({ words, durationMs: game.seconds * 1000 });
   shown = {};
   resetTilt();
   $('pause-overlay').hidden = true;
@@ -594,6 +617,7 @@ function handle(events) {
     if (event.type === 'word') {
       recap.push({ card: event.word, mark: null, miss: null });
       lastRecaps.set(game.key, recap);
+      if (matchTurn !== null) matchUi.wordShown(event.word.name);
     } else if (event.type === 'correct' || event.type === 'skip') {
       action = event.type;
       Object.assign(recap.at(-1), { mark: action, miss: 'skip' });
@@ -682,23 +706,21 @@ function stopRound() {
 
 // ---------------------------------------------------------------- results
 
-let resultsAt = 0;
 let endReason = null;
 let recordsBefore = null; // the records this round had to beat
-
-// A tap meant for the last word must not press anything as the results appear.
-const isResultsTap = () => view === 'results' && !starting && now() - resultsAt > RESULT_GUARD_MS;
 
 function endRound(reason) {
   endReason = reason;
   recordsBefore = store.getRecords(game.key, game.seconds);
   stopRound();
   sound.stop('tick');
+  $('again').textContent = 'Play Again';
+  if ($('result-board')) $('result-board').hidden = matchTurn === null; // missing only if an old copy of index.html was cached
+  screens.results.classList.toggle('in-match', matchTurn !== null);
   saveAndShowScore();
   $('recap').replaceChildren(...recap.map(recapItem));
   ($('recap-panel') ?? $('recap')).hidden = !recap.length; // no panel only if an old copy of index.html was cached
   announceMark('');
-  resultsAt = now();
   show('results');
   $('recap').scrollTop = 0;
   $('result-message').focus({ preventScroll: true });
@@ -725,6 +747,7 @@ function saveAndShowScore() {
   else if (endReason === 'words') notes.push(left === 1 ? 'Only the word you skipped is left.' : `Only the ${left} words you skipped are left.`);
   $('result-note').textContent = notes.join('\n');
   screens.results.classList.toggle('is-high', isHigh);
+  if (matchTurn !== null) matchUi.showScore(matchTurn, score);
   return score;
 }
 
@@ -752,7 +775,7 @@ function recapItem(entry) {
   };
   showMark();
   row.addEventListener('click', () => {
-    if (!isResultsTap()) return;
+    if (starting || !isMeantTap()) return;
     entry.mark = entry.mark === 'correct' ? entry.miss : 'correct';
     if (entry.mark === 'correct') store.markSeen(deckId, name);
     else store.unmarkSeen(deckId, name);
@@ -770,8 +793,9 @@ function announceMark(text) {
 }
 
 function playAgain() {
-  if (!isResultsTap()) return;
-  if ($('menu')) startGame(game);
+  if (!isMeantTap()) return;
+  if (matchTurn !== null) matchUi.showNext();
+  else if ($('menu')) startGame(game);
   else goHome(); // an old copy of index.html was cached, with no other way to the menu
 }
 
@@ -781,9 +805,32 @@ function goHome() {
   sound.stop();
   leaveFullscreen();
   showHighScores();
+  matchUi?.update(decks.length > 0);
   show('home');
   backGuard.disarm();
 }
+
+// ---------------------------------------------------------------- a match
+
+function deckState(wanted) {
+  if (isLoaded(wanted)) return 'ready';
+  return loadingDecks ? 'loading' : 'failed';
+}
+
+const matchUi = hasMatchScreens() ? createMatchUi(storage, {
+  chosenGame,
+  gameOf,
+  deckState,
+  loadDecks,
+  openDialog,
+  goHome,
+  isMeantTap,
+  startTurn: startGame,
+  show(name) {
+    show(name);
+    backGuard.arm();
+  },
+}) : null;
 
 // ---------------------------------------------------------------- game input
 
@@ -814,7 +861,7 @@ $('resume').addEventListener('click', resumeRound);
 $('quit').addEventListener('click', goHome);
 $('again').addEventListener('click', playAgain);
 $('menu')?.addEventListener('click', () => {
-  if (now() - resultsAt > RESULT_GUARD_MS) goHome();
+  if (isMeantTap()) goHome();
 });
 
 document.addEventListener('visibilitychange', () => {
@@ -855,8 +902,8 @@ $('reset-yes').addEventListener('click', () => {
 });
 $('finished-yes').addEventListener('click', () => {
   $('finished-dialog').close();
-  store.resetSeen(finishedGame.deckId, namesIn(finishedGame.deckId));
-  startGame(finishedGame);
+  for (const deckId of finished.game.deckIds) store.resetSeen(deckId, namesIn(deckId));
+  startGame(finished.game, finished.turn);
 });
 $('deck-retry').addEventListener('click', loadDecks);
 deckSelect.addEventListener('change', () => {

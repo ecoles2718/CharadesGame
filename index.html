@@ -60,7 +60,14 @@
       </div>
 
       <div class="actions">
-        <button id="start" class="btn green start" type="button" disabled>Loading…</button>
+        <button id="continue" class="btn gold continue" type="button" hidden>
+          <span>Continue match</span>
+          <span id="continue-score" class="continue-score"></span>
+        </button>
+        <div class="start-row">
+          <button id="start" class="btn green start" type="button" disabled>Loading…</button>
+          <button id="match" class="btn gold match" type="button" hidden disabled>Match</button>
+        </div>
         <div class="actions-row">
           <button id="reset" class="btn orange" type="button">Reset seen words</button>
           <button id="how" class="btn blue" type="button">How to Play</button>
@@ -116,6 +123,7 @@
       <h2 id="result-message" tabindex="-1"></h2>
       <p id="result-score" class="result-score"></p>
       <p id="result-note" class="result-note"></p>
+      <p id="result-board" class="board" aria-label="Match score" hidden></p>
       <div class="result-actions">
         <button id="again" class="btn green" type="button">Play Again</button>
         <button id="menu" class="btn plain" type="button">Menu</button>
@@ -127,6 +135,68 @@
     </div>
     <p id="recap-status" class="for-screen-readers" role="status"></p>
   </section>
+
+  <section id="turn" class="screen match-screen" aria-labelledby="turn-name" hidden>
+    <p class="turn-top"><strong id="turn-count"></strong> <span id="turn-game"></span></p>
+    <h2 id="turn-name" class="big-name" tabindex="-1"></h2>
+    <p id="turn-board" class="board" aria-label="Match score"></p>
+    <p class="turn-hint">Tap Start, hold the phone to your forehead and guess!</p>
+    <p id="turn-status" class="turn-status" role="status"></p>
+    <div class="match-actions">
+      <button id="turn-start" class="btn green" type="button">Start</button>
+      <button id="turn-menu" class="btn plain" type="button">Menu</button>
+    </div>
+  </section>
+
+  <section id="winner" class="screen match-screen" aria-labelledby="winner-name" hidden>
+    <h2 id="winner-name" class="big-name" tabindex="-1"></h2>
+    <table id="winner-scores" class="winner-scores" aria-label="Score per turn"></table>
+    <div class="match-actions">
+      <button id="rematch" class="btn green" type="button">Rematch</button>
+      <button id="winner-menu" class="btn plain" type="button">Menu</button>
+    </div>
+  </section>
+
+  <dialog id="match-dialog" class="dialog" aria-labelledby="match-title">
+    <h2 id="match-title">Match for two players</h2>
+    <form id="match-form" class="dialog-body match-form" autocomplete="off">
+      <div class="match-names">
+        <div class="field">
+          <label class="field-label" for="name-1">Who starts?</label>
+          <input id="name-1" class="name" type="text" maxlength="20" placeholder="Player 1" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="field-label" for="name-2">Who is next?</label>
+          <input id="name-2" class="name" type="text" maxlength="20" placeholder="Player 2" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend class="field-label">Turns each</legend>
+        <div class="segments of-four">
+          <label><input type="radio" name="turns" value="1"><span>1</span></label>
+          <label><input type="radio" name="turns" value="2"><span>2</span></label>
+          <label><input type="radio" name="turns" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="turns" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+      <p>You play <strong id="match-deck"></strong> with <strong><span id="match-seconds"></span> seconds</strong> a turn.</p>
+    </form>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button class="btn green" type="submit" form="match-form">Start match</button>
+    </div>
+  </dialog>
+
+  <dialog id="new-match-dialog" class="dialog" aria-labelledby="new-match-title">
+    <h2 id="new-match-title">Start a new match?</h2>
+    <div class="dialog-body">
+      <p>The match between <strong id="new-match-names"></strong> (<span id="new-match-score"></span>) is not finished. A new match takes its place.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="new-match-yes" class="btn orange" type="button">New match</button>
+    </div>
+  </dialog>
 
   <dialog id="how-dialog" class="dialog" aria-labelledby="how-title">
     <h2 id="how-title">How to Play</h2>

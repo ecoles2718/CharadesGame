@@ -1,7 +1,7 @@
 // Offline support: network first (so updates show up), cache when offline or slow.
 // Other projects can share this github.io origin, so only touch caches with our prefix.
 const PREFIX = 'emilys-charades-';
-const CACHE = PREFIX + 'v6';
+const CACHE = PREFIX + 'v7';
 const TIMEOUT_MS = 2000;
 
 // Every file the app needs. Add new decks here.
@@ -10,6 +10,8 @@ const FILES = [
   'css/style.css',
   'js/app.js',
   'js/engine.js',
+  'js/match.js',
+  'js/match-ui.js',
   'js/ratings.js',
   'js/storage.js',
   'js/words.js',

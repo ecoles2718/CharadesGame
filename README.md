@@ -27,6 +27,13 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - **Play Again** starts another round with the same deck and time.
 - A high score for each deck and time, plus your best ever score.
 
+**Match for two players**
+
+- Take turns, 1, 2, 3 or 5 each, with your names, a running score and a winner at the end.
+- A word shown in a match does not come up again in it, unless the words run out.
+- Close the game whenever you like: **Continue match** on the main menu picks it up again.
+- **Rematch** plays again with the other player starting.
+
 **Decks**
 
 - 16 decks: Characters, D&D, Harder Science, Movies, Science, TV Shows, Video Game Characters and Video Games,
@@ -43,7 +50,7 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - Installs from a link, works offline, and updates itself when you are online.
 - Dark mode switch on the main menu. Until you use it, the game follows the phone's setting.
 - Remembers your last deck and time.
-- No account and no ads. Scores and seen words stay on your phone, so clearing the browser's data for the game erases them.
+- No account and no ads. Scores, names and seen words stay on your phone, so clearing the browser's data for the game erases them.
 
 ## Install on Android
 
