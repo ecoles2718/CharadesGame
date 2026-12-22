@@ -29,7 +29,7 @@ Words you have seen do not come back until you reset them.
    A line is either `Name` or `Name | small text`, for example
    `Hermione Granger | Harry Potter · Emma Watson`. The first ` | ` splits it: the name is
    what is guessed, and the small text is shown under it. Names must be unique in a deck.
-2. Add an entry to `decks/index.json` (keep it sorted by name):
+2. Add an entry to `decks/index.json` (the menu shows decks in this order):
    `{"id": "animals", "name": "Animals", "file": "animals.txt"}`
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
 

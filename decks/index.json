@@ -6,5 +6,13 @@
   {"id": "science", "name": "Science", "file": "science.txt"},
   {"id": "tv-shows", "name": "TV Shows", "file": "tv-shows.txt"},
   {"id": "video-game-characters", "name": "Video Game Characters", "file": "video-game-characters.txt"},
-  {"id": "video-games", "name": "Video Games", "file": "video-games.txt"}
+  {"id": "video-games", "name": "Video Games", "file": "video-games.txt"},
+  {"id": "claude-characters", "name": "Claude Characters", "file": "claude-characters.txt"},
+  {"id": "claude-dnd", "name": "Claude D&D", "file": "claude-dnd.txt"},
+  {"id": "claude-harder-science", "name": "Claude Harder Science", "file": "claude-harder-science.txt"},
+  {"id": "claude-movies", "name": "Claude Movies", "file": "claude-movies.txt"},
+  {"id": "claude-science", "name": "Claude Science", "file": "claude-science.txt"},
+  {"id": "claude-tv-shows", "name": "Claude TV Shows", "file": "claude-tv-shows.txt"},
+  {"id": "claude-video-game-characters", "name": "Claude Video Game Characters", "file": "claude-video-game-characters.txt"},
+  {"id": "claude-video-games", "name": "Claude Video Games", "file": "claude-video-games.txt"}
 ]

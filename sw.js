@@ -28,6 +28,14 @@ const FILES = [
   'decks/tv-shows.txt',
   'decks/video-game-characters.txt',
   'decks/video-games.txt',
+  'decks/claude-characters.txt',
+  'decks/claude-dnd.txt',
+  'decks/claude-harder-science.txt',
+  'decks/claude-movies.txt',
+  'decks/claude-science.txt',
+  'decks/claude-tv-shows.txt',
+  'decks/claude-video-game-characters.txt',
+  'decks/claude-video-games.txt',
 ];
 
 self.addEventListener('install', (event) => {
