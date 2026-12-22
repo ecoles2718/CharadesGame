@@ -6,9 +6,16 @@
 }
 
 :root {
-  --bg: #F5F5F5;
+  color-scheme: light;
+  --bg: #F5F5F5; /* also in index.html, as the theme colour */
+  --surface: #fff; /* dialogs and lists */
+  --neutral: #DDE3E8; /* grey buttons and lines */
   --text: #34495E;
   --ink: #14212D; /* text on the coloured buttons */
+  --on-neutral: var(--ink);
+  --on-text: #fff; /* on a --text background */
+  --focus: var(--ink);
+  --pause-bg: rgb(52 73 94 / .15);
   --green: #2ECC71;
   --orange: #E67E22;
   --blue: #3498DB;
@@ -18,6 +25,18 @@
   --safe-r: env(safe-area-inset-right, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1C2733;
+  --surface: #273544;
+  --neutral: #405264;
+  --text: #E3EAF0;
+  --on-neutral: var(--text);
+  --on-text: var(--ink);
+  --focus: var(--text);
+  --purple: #C48BDC; /* lighter, because it is used for text */
+  --pause-bg: rgb(127 147 166 / .3);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -39,7 +58,7 @@ body {
 h1, h2, p, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
 button, select { font: inherit; color: inherit; touch-action: manipulation; }
 
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .noscript { padding: 2rem; text-align: center; }
 
@@ -67,10 +86,11 @@ button, select { font: inherit; color: inherit; touch-action: manipulation; }
 .green { background: var(--green); }
 .orange { background: var(--orange); }
 .blue { background: var(--blue); }
-.plain { background: #DDE3E8; }
+.plain { background: var(--neutral); color: var(--on-neutral); }
 
 /* ---------- Home ---------- */
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -122,17 +142,36 @@ select:disabled { opacity: .55; }
   place-items: center;
   min-height: 52px;
   border-radius: 12px;
-  background: #DDE3E8;
-  color: var(--ink);
+  background: var(--neutral);
+  color: var(--on-neutral);
   font-size: 1.125rem;
   font-weight: 700;
 }
-.segments input:checked + span { background: var(--blue); }
-.segments input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.segments input:checked + span { background: var(--blue); color: var(--ink); }
+.segments input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .start { flex: 1; min-height: 88px; font-size: 1.875rem; }
 .actions-row { display: flex; gap: .75rem; }
 .actions-row .btn { flex: 1; min-height: 52px; padding: .4rem .5rem; }
+
+/* In the top right corner when the phone is sideways, below the buttons when it is upright. */
+.theme-switch {
+  position: absolute;
+  top: calc(.5rem + var(--safe-t));
+  right: calc(1.5rem + var(--safe-r));
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.track { display: flex; width: 46px; height: 26px; padding: 3px; border: 2px solid; border-radius: 99px; }
+.track::before { content: ""; width: 16px; border-radius: 50%; background: currentColor; }
+[aria-checked="true"] > .track { justify-content: flex-end; border-color: var(--blue); background: var(--blue); color: var(--ink); }
 
 .deck-error {
   display: flex;
@@ -143,7 +182,7 @@ select:disabled { opacity: .55; }
   padding: .75rem 1rem;
   border: 2px solid var(--orange);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .home-status { text-align: center; font-weight: 600; }
 .home-status:empty { display: none; }
@@ -229,8 +268,7 @@ select:disabled { opacity: .55; }
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: rgb(52 73 94 / .15);
-  color: var(--text);
+  background: var(--pause-bg);
   cursor: pointer;
 }
 
@@ -241,7 +279,7 @@ select:disabled { opacity: .55; }
   padding: .3em .9em;
   border-radius: 99px;
   background: var(--text);
-  color: #fff;
+  color: var(--on-text);
   font-size: .9375rem;
   font-weight: 600;
   pointer-events: none;
@@ -301,7 +339,7 @@ select:disabled { opacity: .55; }
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 18px;
-  background: #fff;
+  background: var(--surface);
   list-style: none;
 }
 .recap-item {
@@ -313,7 +351,7 @@ select:disabled { opacity: .55; }
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.recap-item + .recap-item { border-top: 1px solid #DDE3E8; }
+.recap-item + .recap-item { border-top: 1px solid var(--neutral); }
 .recap-word { font-size: 1.125rem; font-weight: 700; }
 .recap-detail { grid-column: 1; font-size: .875rem; }
 .recap-mark {
@@ -334,7 +372,7 @@ select:disabled { opacity: .55; }
   padding: 1.25rem;
   border: 0;
   border-radius: 18px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
 }
 .dialog[open] { display: flex; flex-direction: column; gap: .75rem; }
@@ -347,7 +385,8 @@ select:disabled { opacity: .55; }
 .dialog dt { padding: .05em .7em; border-radius: 8px; color: var(--ink); font-weight: 700; text-align: center; }
 .is-correct { background: var(--green); }
 .is-skip { background: var(--orange); }
-.is-time { background: #DDE3E8; }
+.is-time { background: var(--neutral); }
+.recap-mark.is-time { color: var(--on-neutral); }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
 .dialog-actions .btn { min-width: 130px; }
 
@@ -357,11 +396,17 @@ select:disabled { opacity: .55; }
   .home-controls { grid-template-columns: 1fr; gap: 2rem; }
   .start { min-height: 110px; }
   .actions-row { flex-wrap: wrap; }
+  .theme-switch { position: static; align-self: center; }
   .hud { padding-bottom: calc(3.25rem + var(--safe-b)); }
   .results { flex-direction: column; }
   .result-main { flex: none; width: 100%; }
   .recap { flex-basis: auto; width: 100%; }
   .tilt-hint { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+}
+
+/* No room for the switch beside its label next to the title. */
+@media (orientation: landscape) and (max-width: 640px) {
+  .theme-switch { flex-direction: column; gap: 0; font-size: .875rem; line-height: 1.3; }
 }
 
 /* ---------- Short landscape phones ---------- */

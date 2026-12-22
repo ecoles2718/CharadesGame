@@ -9,6 +9,23 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Charades">
+  <script>
+    // Light or dark, set before anything is drawn. `saved` is 'light', 'dark' or null to follow the phone.
+    function setTheme(saved) {
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#1C2733' : '#F5F5F5'; // --bg
+      return dark;
+    }
+    (function () {
+      var saved = null;
+      try {
+        var theme = JSON.parse(localStorage.getItem('emilys-charades:v1')).settings.theme;
+        if (theme === 'light' || theme === 'dark') saved = theme;
+      } catch (error) { /* nothing saved, or storage is blocked */ }
+      setTheme(saved);
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -51,6 +68,11 @@
         </div>
       </div>
     </div>
+
+    <button id="theme" class="theme-switch" type="button" role="switch" aria-checked="false">
+      <span>Dark mode</span>
+      <span class="track"></span>
+    </button>
 
     <div id="deck-error" class="deck-error" role="alert" hidden>
       <p id="deck-error-text"></p>

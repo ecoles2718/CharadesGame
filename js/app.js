@@ -32,6 +32,24 @@ function show(name) {
   window.scrollTo(0, 0);
 }
 
+// ---------------------------------------------------------------- light and dark
+
+const themeSwitch = $('theme');
+const phoneIsDark = window.matchMedia('(prefers-color-scheme: dark)');
+let isDark = false;
+
+function showTheme() {
+  isDark = window.setTheme?.(store.getSettings().theme) ?? false; // defined in index.html; missing only if an old copy of it was cached
+  themeSwitch.setAttribute('aria-checked', String(isDark));
+}
+
+themeSwitch.addEventListener('click', () => {
+  store.saveSettings({ theme: isDark ? 'light' : 'dark' });
+  showTheme();
+});
+phoneIsDark.addEventListener?.('change', showTheme);
+showTheme();
+
 // ---------------------------------------------------------------- decks
 
 const deckSelect = $('deck');
@@ -343,23 +361,34 @@ document.fonts?.ready.then(fitWord);
 
 const flashEl = $('flash'); // behind the word, so the next word can be read at once
 const BUZZ = { correct: 80, skip: [40, 60, 40] };
-let flash = null;
+let flashes = [];
 
 function buzz(kind) {
   attempt(() => navigator.vibrate?.(BUZZ[kind]));
 }
 
 function showFlash(kind) {
-  flash?.cancel();
+  stopFlash();
   flashEl.className = `flash is-${kind}`;
-  flash = attempt(() => flashEl.animate(
-    reducedMotion.matches ? { opacity: [0.6, 0.6] } : { opacity: [1, 1, 0] },
-    FLASH_MS,
-  ));
+  attempt(() => {
+    if (isDark) {
+      // Light text can't be read on the bright colour, nor dark text on a half faded one:
+      // the text is dark while the colour is full, and both end at the same moment.
+      const ink = getComputedStyle(flashEl).getPropertyValue('--ink').trim();
+      flashes.push(flashEl.animate({ opacity: [1, 1] }, FLASH_MS), $('stage').animate({ color: [ink, ink] }, FLASH_MS));
+    } else {
+      flashes.push(flashEl.animate(reducedMotion.matches ? { opacity: [0.6, 0.6] } : { opacity: [1, 1, 0] }, FLASH_MS));
+    }
+  });
+}
+
+function stopFlash() {
+  for (const animation of flashes) animation.cancel();
+  flashes = [];
 }
 
 function stopFlashAndBuzz() {
-  flash?.cancel();
+  stopFlash();
   attempt(() => navigator.vibrate?.(0));
 }
 

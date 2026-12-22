@@ -2,14 +2,16 @@
 
 const KEY = 'emilys-charades:v1';
 const SECONDS = [30, 60, 90];
+const THEMES = ['light', 'dark', null]; // null = follow the phone
 
 const isObject = (value) => typeof value === 'object' && value !== null;
 
-function cleanSettings(raw, fallback = { deckId: null, seconds: 60 }) {
-  const { deckId, seconds } = isObject(raw) ? raw : {};
+function cleanSettings(raw, fallback = { deckId: null, seconds: 60, theme: null }) {
+  const { deckId, seconds, theme } = isObject(raw) ? raw : {};
   return {
     deckId: typeof deckId === 'string' || deckId === null ? deckId : fallback.deckId,
     seconds: SECONDS.includes(seconds) ? seconds : fallback.seconds,
+    theme: THEMES.includes(theme) ? theme : fallback.theme,
   };
 }
 
