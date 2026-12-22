@@ -1,9 +1,8 @@
 [
-  {"id": "characters-with-actors", "name": "Characters with Actors", "file": "characters-with-actors.txt"},
+  {"id": "characters", "name": "Characters", "file": "characters.txt"},
   {"id": "dnd", "name": "D&D", "file": "dnd.txt"},
   {"id": "harder-science", "name": "Harder Science", "file": "harder-science.txt"},
   {"id": "movies", "name": "Movies", "file": "movies.txt"},
-  {"id": "movies-new", "name": "Movies New", "file": "movies-new.txt"},
   {"id": "science", "name": "Science", "file": "science.txt"},
   {"id": "tv-shows", "name": "TV Shows", "file": "tv-shows.txt"},
   {"id": "video-game-characters", "name": "Video Game Characters", "file": "video-game-characters.txt"},

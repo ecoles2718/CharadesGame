@@ -4,14 +4,15 @@ const ACTION_GAP_MS = 600;
 const COUNTDOWN = [[0, '3'], [1000, '2'], [2000, '1'], [3000, 'Go!']];
 const LAST_SECONDS = [5, 4, 3, 2, 1];
 
+/** Lines are `Name` or `Name | detail`; the first ` | ` splits them. */
 export function parseDeck(text) {
-  const words = new Map();
+  const cards = new Map();
   for (const line of text.split(/\r\n|\r|\n/)) {
-    const word = line.replace(/\uFEFF/g, '').trim();
-    const key = word.normalize().toLowerCase().replaceAll('’', "'");
-    if (word && !words.has(key)) words.set(key, word);
+    const [, name, detail] = line.replace(/\uFEFF/g, '').trim().match(/^(.*?)(?:(?:^|\s+)\|(?:\s+(.*))?)?$/s);
+    const key = name.normalize().toLowerCase().replaceAll('’', "'");
+    if (name && !cards.has(key)) cards.set(key, { name, detail: detail || null });
   }
-  return [...words.values()];
+  return [...cards.values()];
 }
 
 export function shuffle(words, random = Math.random) {

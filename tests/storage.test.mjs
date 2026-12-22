@@ -148,3 +148,86 @@ test('returned values are copies', () => {
   assert.deepEqual(store.getSeen('movies'), ['Jaws']);
   assert.equal(store.getSettings().seconds, 60);
 });
+
+// --- The decks "characters-with-actors" and "movies-new" became "characters"
+
+const OLD_DATA = {
+  version: 1,
+  seen: {
+    characters: ['Dobby', 'Harry Potter'],
+    'characters-with-actors': [
+      'Harry Potter (Harry Potter, Daniel Radcliffe)',
+      'Spider-Man (Spider-Man, Tom Holland / Tobey Maguire / Andrew Garfield)',
+      'Miles "Tails" Prower (Sonic, Colleen O’Shaughnessey voice)',
+      'Wall-E (Wall-E, Ben Burtt sounds)',
+    ],
+    'movies-new': [
+      'Forrest Gump – Forrest Gump – Tom Hanks',
+      'Tony Stark / Iron Man – Marvel Cinematic Universe – Robert Downey Jr.',
+      'The Joker – The Dark Knight – Heath Ledger; Joker – Joaquin Phoenix',
+      'Master Chief (John-117) – Halo series – Voice by Steve Downes',
+      'Beatrix Kiddo / The Bride – Kill Bill – Uma Thurman',
+      'Red (Ellis Redding) – The Shawshank Redemption – Morgan Freeman',
+      'Nicholas Angel - Hot Fuzz - Simon Pegg',
+      'Obi-Wan Kenobi – Star Wars – Ewan McGregor/Alec Guinness',
+      'Chihiro Ogino – Spirited Away –  Rumi Hiiragi (Japanese), Daveigh Chase (English)',
+    ],
+    movies: ['Jaws', 'Spider-Man (2002)', 'Dune - Part Two'],
+  },
+  highScore: 12,
+  settings: { deckId: 'movies-new', seconds: 90 },
+};
+const MIGRATED = ['Dobby', 'Harry Potter', 'Spider-Man', 'Miles "Tails" Prower', 'Wall-E', 'Forrest Gump',
+  'Iron Man', 'The Joker', 'Master Chief', 'Beatrix Kiddo / The Bride', 'Red (Ellis Redding)', 'Nicholas Angel',
+  'Obi-Wan Kenobi', 'Chihiro Ogino'];
+
+test('seen words of the two old character decks become names in "characters"', () => {
+  const backend = fakeBackend(JSON.stringify(OLD_DATA));
+  const check = () => {
+    const store = createStore(backend);
+    assert.deepEqual(store.getSeen('characters'), MIGRATED);
+    assert.deepEqual(store.getSeen('movies'), OLD_DATA.seen.movies);
+    assert.deepEqual(store.getSeen('movies-new'), []);
+    assert.deepEqual(store.getSeen('characters-with-actors'), []);
+    assert.equal(store.getHighScore(), 12);
+    assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 90 });
+  };
+  check();
+  check();
+  createStore(backend).saveSettings({}); // writes the migrated data
+  assert.deepEqual(Object.keys(JSON.parse(backend.items.get(KEY)).seen), ['characters', 'movies']);
+  check();
+});
+
+test('old seen words do not come back after a reset', () => {
+  for (const deckId of ['characters', undefined]) {
+    const backend = fakeBackend(JSON.stringify(OLD_DATA));
+    createStore(backend).resetSeen(deckId);
+    assert.deepEqual(createStore(backend).getSeen('characters'), []);
+    assert.equal(createStore(backend).getHighScore(), 12);
+  }
+});
+
+test('either old deck id in the settings becomes "characters"', () => {
+  for (const deckId of ['characters-with-actors', 'movies-new']) {
+    const store = createStore(fakeBackend(JSON.stringify({ settings: { deckId, seconds: 30 } })));
+    assert.deepEqual(store.getSettings(), { deckId: 'characters', seconds: 30 });
+    assert.deepEqual(store.getSeen('characters'), []);
+  }
+});
+
+test('damaged data of the old decks does not lose the rest', () => {
+  const store = createStore(fakeBackend(JSON.stringify({
+    seen: {
+      characters: 'x',
+      'characters-with-actors': { 0: 'a' },
+      'movies-new': [null, 7, '', ' ', 'Plain', ['q'], 'Jaws –', 'Dobby – Harry Potter – Toby Jones'],
+      movies: ['Up'],
+    },
+    highScore: 5,
+    settings: { deckId: ['movies-new'] },
+  })));
+  assert.deepEqual(store.getSeen('characters'), ['Plain', 'Jaws –', 'Dobby']);
+  assert.deepEqual(store.getSeen('movies'), ['Up']);
+  assert.equal(store.getHighScore(), 5);
+});

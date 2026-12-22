@@ -48,7 +48,6 @@ Titration curve
 Buffer solution
 pKa
 Ka
-Kw
 Ionic product of water
 Born-Haber cycle
 Lattice enthalpy
@@ -102,7 +101,6 @@ Newton’s rings
 Gravitational potential
 Escape velocity
 Orbital period
-Simple harmonic motion
 Thermal conductivity
 Black-body radiation
 Stefan–Boltzmann law

@@ -26,9 +26,15 @@ Words you have seen do not come back until you reset them.
 ## Add a deck
 
 1. Put a UTF-8 text file in `decks/`, one word or phrase per line, for example `decks/animals.txt`.
+   A line is either `Name` or `Name | small text`, for example
+   `Hermione Granger | Harry Potter · Emma Watson`. The first ` | ` splits it: the name is
+   what is guessed, and the small text is shown under it. Names must be unique in a deck.
 2. Add an entry to `decks/index.json` (keep it sorted by name):
    `{"id": "animals", "name": "Animals", "file": "animals.txt"}`
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
+
+To change the words in a deck, edit its file. Words you have seen are remembered by name,
+so a renamed word counts as new.
 
 ## Run it on a computer
 

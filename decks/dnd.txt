@@ -49,7 +49,6 @@ Ray of Frost
 Sacred Flame
 Shatter
 Spider Climb
-Counterspell
 Absorb Elements
 Arcane Eye
 Blight
@@ -81,7 +80,6 @@ Gaseous Form
 Glyph of Warding
 Goodberry
 Haste
-Hex
 Hold Monster
 Ice Knife
 Insect Plague
@@ -105,11 +103,7 @@ Scorching Ray
 See Invisibility
 Sending
 Shadow Step
-Shield of Faith
 Silent Image
-Sleep
-Spider Climb
-Spiritual Weapon
 Stinking Cloud
 Stoneskin
 Storm Sphere
@@ -178,7 +172,6 @@ Battleaxe
 Warhammer
 Crossbow
 Longbow
-Shield
 Chain Mail
 Plate Armor
 Leather Armor
@@ -197,7 +190,6 @@ Charisma
 Advantage
 Disadvantage
 Hit Dice
-Darkvision
 Fey Ancestry
 Sneak Attack
 Second Wind
@@ -227,9 +219,7 @@ Hexblade
 Pact of the Chain
 Pact of the Blade
 Pact of the Tome
-Eldritch Blast
 Devil’s Sight
-Misty Step
 Dark One’s Blessing
 Armor of Agathys
 Hellish Rebuke
@@ -249,8 +239,6 @@ Mage Slayer
 Crossbow Expert
 Healer
 Skulker
-Alert
-Sentinel
 Champion
 Battle Master
 Eldritch Knight
@@ -270,11 +258,6 @@ Circle of Shepherd
 Favored Enemy
 Natural Explorer
 Favored Terrain
-Hexblade
-Pact of the Chain
-Pact of the Blade
-Pact of the Tome
-Invocation
 Pact Magic
 Eldritch Smite
 Mask of Many Faces
@@ -284,7 +267,6 @@ Great Old One Patron
 Archfey Patron
 Undying Patron
 Celestial Patron
-Hexblade Patron
 Sword Coast
 Waterdeep
 Baldur’s Gate
@@ -306,11 +288,7 @@ Red Wizards
 The Harpers
 The Lords’ Alliance
 The Order of the Gauntlet
-The Black Network
 The Cult of the Dragon
-Beholders
-Mind Flayers
-Liches
 Dragons
 Demogorgon
 Tarrasque
@@ -342,11 +320,6 @@ Lycanthrope
 Lich
 Beholder
 Mind Flayer
-Gelatinous Cube
-Displacer Beast
-Mimic
-Owlbear
-Rust Monster
 Treant
 Elemental
 Angel
@@ -364,7 +337,6 @@ Greyhawk
 Eberron
 Ravenloft
 Myconids
-Illithid
 Kuo-toa
 Merfolk
 Sahuagin
@@ -401,7 +373,6 @@ Pathfinder
 Dungeon Master
 Initiative Tracker
 Character Sheet
-Hit Dice
 Experience Points
 Level Up
 Multiclass
@@ -419,44 +390,18 @@ Hit Point Maximum
 Saving Throw DC
 Attack Roll
 Damage Roll
-Critical Hit
-Critical Fail
 Opportunity Attack
 Reaction
 Bonus Action
 Action
 Movement
-Stealth Check
-Perception Check
-Investigation Check
-Arcana Check
-History Check
-Insight Check
-Medicine Check
-Nature Check
-Religion Check
-Survival Check
-Deception Check
-Intimidation Check
-Performance Check
-Persuasion Check
-Sleight of Hand Check
-Athletics Check
-Acrobatics Check
 Initiative Bonus
-Proficiency Bonus
-Darkvision
 Blindsight
 Tremorsense
 Truesight
-Advantage
-Disadvantage
-Concentration
 Spell Save DC
 Spell Attack Bonus
-Hit Points
 Temporary Hit Points
-Saving Throws
 Conditions
 Exhaustion
 Poisoned
@@ -472,12 +417,10 @@ Invisible
 Restrained
 Unconscious
 Death Saving Throw
-Death Save
 Critical Success
 Critical Failure
 Roleplaying
 Backstory
-Alignment
 Lawful Good
 Neutral Good
 Chaotic Good
@@ -515,7 +458,6 @@ Boots
 Belt
 Gloves
 Helm
-Shield
 Weapon
 Armor
 Melee Weapon
@@ -533,36 +475,11 @@ Finesse Weapon
 Reach Weapon
 Special Weapon
 Improvised Weapon
-Sneak Attack
 Cunning Action
-Second Wind
-Action Surge
-Indomitable
-Unarmored Defense
-Ki Points
-Divine Smite
-Channel Divinity
 Wild Shape
-Rage
-Lay on Hands
-Evasion
-Uncanny Dodge
 Mages’ Initiate
 Arcane Recovery
-Dark One’s Blessing
-Pact Magic
-Eldritch Invocation
-Fiend Patron
-Archfey Patron
-Great Old One Patron
-Undying Patron
-Celestial Patron
-Hexblade Patron
 Swarmkeeper Ranger
-Gloom Stalker Ranger
-Horizon Walker Ranger
-Monster Slayer Ranger
-Beast Master Ranger
 Path of the Totem Warrior
 Path of the Ancestral Guardian
 Path of the Battlerager
@@ -571,23 +488,3 @@ Path of the Kensei
 Path of the Sun Soul
 Path of the Storm Herald
 Path of the Zealot
-Circle of the Moon Druid
-Circle of the Land Druid
-Circle of Dreams Druid
-Circle of Spores Druid
-Circle of Shepherd Druid
-School of Abjuration Wizard
-School of Conjuration Wizard
-School of Divination Wizard
-School of Enchantment Wizard
-School of Evocation Wizard
-School of Illusion Wizard
-School of Necromancy Wizard
-School of Transmutation Wizard
-Arcane Trickster Rogue
-Assassin Rogue
-Swashbuckler Rogue
-Thief Rogue
-Champion Fighter
-Battle Master Fighter
-Eld

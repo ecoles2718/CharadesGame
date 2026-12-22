@@ -23,14 +23,11 @@ Bastion
 Symmetra
 Ana
 Sigma
-Echo
 Ramattra
 Sojourn
 Kiriko
 Junker Queen
 Lifeweaver
-Ramattra
-
 Ahri
 Lux
 Garen
@@ -43,7 +40,6 @@ Teemo
 Lee Sin
 Miss Fortune
 Darius
-Ashe
 Riven
 Katarina
 Warwick
@@ -86,7 +82,6 @@ Malphite
 Shen
 Sona
 Heimerdinger
-
 Spider-Man
 Iron Man
 Captain America
@@ -135,7 +130,6 @@ Kingpin
 Carnage
 Green Goblin
 Mystique
-
 Thrall
 Jaina Proudmoore
 Arthas Menethil
@@ -156,7 +150,6 @@ Valeera Sanguinar
 Lor'themar Theron
 Anub'arak
 Chen Stormstout
-Gul’dan
 Cairne Bloodhoof
 Velen
 Turalyon
@@ -170,17 +163,11 @@ Deathwing
 Ner'zhul
 Teron'khan
 Mannoroth
-Lor’themar Theron
 Broxigar
 Ragnaros
 Nozdormu
 Archimonde
 Zul'jin
-Vol’jin
 Mekkatorque
-Valeera
 Nazgrel
-Anub'arak
 High Overlord Saurfang
-Kel'Thuzad
-Gul'dan

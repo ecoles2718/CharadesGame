@@ -36,7 +36,7 @@ function show(name) {
 const deckSelect = $('deck');
 const startButton = $('start');
 let decks = [];
-const deckWords = new Map(); // deck id -> string[]
+const deckCards = new Map(); // deck id -> Map of name -> detail or null
 let loadingDecks = false;
 
 async function fetchOk(url) {
@@ -55,10 +55,10 @@ async function loadDecks() {
       decks = index.filter((deck) => deck && deck.id && deck.name && deck.file);
       fillDeckSelect();
     }
-    await Promise.all(decks.filter((deck) => !deckWords.has(deck.id)).map(async (deck) => {
+    await Promise.all(decks.filter((deck) => !deckCards.has(deck.id)).map(async (deck) => {
       try {
-        const words = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
-        if (words.length) deckWords.set(deck.id, words);
+        const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
+        if (cards.length) deckCards.set(deck.id, new Map(cards.map((card) => [card.name, card.detail])));
         updateStart();
       } catch { /* updateStart() below reports a deck that is still missing */ }
     }));
@@ -76,7 +76,7 @@ function fillDeckSelect() {
 }
 
 function updateStart() {
-  const ready = decks.length > 0 && deckWords.has(deckSelect.value);
+  const ready = decks.length > 0 && deckCards.has(deckSelect.value);
   const failed = !ready && !loadingDecks;
   startButton.disabled = !ready;
   startButton.textContent = ready || failed ? 'Start Game' : 'Loading…';
@@ -270,18 +270,20 @@ const backGuard = (() => {
 // ---------------------------------------------------------------- the big word
 
 const wordBox = $('word-box');
+const cardEl = $('card'); // the word and the small text under it, sized and moved as one
 const wordEl = $('word');
+const detailEl = $('detail');
 let wordAnimations = [];
 let ghost = null;
 
-/** Largest font size at which the whole text fits in the box. */
+/** Largest font size at which the word and its detail both fit in the box. */
 function fitWord() {
   const width = wordBox.clientWidth;
   const height = wordBox.clientHeight;
   if (!width || !height || !wordEl.textContent) return;
   const fits = (size) => {
-    wordEl.style.fontSize = `${size}px`;
-    return wordEl.scrollWidth <= width && wordEl.offsetHeight <= height;
+    cardEl.style.fontSize = `${size}px`;
+    return cardEl.scrollWidth <= width && cardEl.offsetHeight <= height;
   };
   const largest = () => {
     let low = 8;
@@ -294,13 +296,13 @@ function fitWord() {
     }
     return low;
   };
-  wordEl.classList.remove('break');
+  cardEl.classList.remove('break');
   let size = largest();
   if (size < 14) { // one enormous word: allow it to wrap anywhere
-    wordEl.classList.add('break');
+    cardEl.classList.add('break');
     size = largest() || 8;
   }
-  wordEl.style.fontSize = `${size}px`;
+  cardEl.style.fontSize = `${size}px`;
 }
 
 function stopWordAnimation() {
@@ -310,24 +312,25 @@ function stopWordAnimation() {
   ghost = null;
 }
 
-/** The real element holds the new word at once; only a copy of the old one slides away. */
-function showWord(text, slide) {
+/** The real card holds the new word at once; only a copy of the old one slides away. */
+function showWord(text, detail, slide) {
   stopWordAnimation();
-  const animate = slide && !reducedMotion.matches && typeof wordEl.animate === 'function';
+  const animate = slide && !reducedMotion.matches && typeof cardEl.animate === 'function';
   if (animate) {
-    ghost = wordEl.cloneNode(true);
-    ghost.removeAttribute('id');
+    ghost = cardEl.cloneNode(true);
+    for (const el of [ghost, ...ghost.children]) el.removeAttribute('id');
     ghost.setAttribute('aria-hidden', 'true');
     wordBox.append(ghost);
   }
   wordEl.textContent = text;
+  detailEl.textContent = (detail ?? '').replace(/ ([·/]) /g, '\u00A0$1 '); // no line starts with a separator
   fitWord();
   if (!animate) return;
   const timing = { duration: 260, easing: 'ease-out' };
   const leaving = ghost;
   const out = leaving.animate([{ transform: 'none' }, { transform: 'translateX(100vw)' }], { ...timing, fill: 'forwards' });
   out.onfinish = () => leaving.remove();
-  wordAnimations = [out, wordEl.animate([{ transform: 'translateX(-100vw)' }, { transform: 'none' }], timing)];
+  wordAnimations = [out, cardEl.animate([{ transform: 'translateX(-100vw)' }, { transform: 'none' }], timing)];
 }
 
 if ('ResizeObserver' in window) new ResizeObserver(fitWord).observe(wordBox);
@@ -378,9 +381,9 @@ const isPaused = () => Boolean(round?.state.paused);
 
 function startGame() {
   const deck = decks.find((item) => item.id === deckSelect.value);
-  const words = deck && deckWords.get(deck.id);
-  if (!words || starting || view !== 'home') return;
-  const unseen = store.unseen(deck.id, words);
+  const cards = deck && deckCards.get(deck.id);
+  if (!cards || starting || view !== 'home') return;
+  const unseen = store.unseen(deck.id, [...cards.keys()]);
   if (!unseen.length) {
     $('finished-deck').textContent = deck.name;
     openDialog('finished-dialog');
@@ -460,7 +463,7 @@ function draw() {
   const key = counting ? `countdown ${text}` : `word ${state.wordIndex}`;
   if (text && shown.key !== key) {
     shown.key = key;
-    showWord(text, !counting);
+    showWord(text, counting ? null : deckCards.get(roundDeckId).get(text), !counting);
   }
   if (shown.seconds !== state.secondsLeft) {
     shown.seconds = state.secondsLeft;
@@ -509,6 +512,7 @@ function stopRound() {
   resetTilt();
   stopWordAnimation();
   wordEl.textContent = '';
+  detailEl.textContent = '';
   wake.off();
   $('tilt-hint').hidden = true;
   $('pause-overlay').hidden = true;

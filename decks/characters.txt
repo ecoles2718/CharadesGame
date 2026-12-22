@@ -1,0 +1,340 @@
+Harry Potter | Harry Potter · Daniel Radcliffe
+Frodo Baggins | The Lord of the Rings · Elijah Wood
+Luke Skywalker | Star Wars · Mark Hamill
+Darth Vader | Star Wars · James Earl Jones / David Prowse
+Iron Man | Marvel · Robert Downey Jr.
+Captain America | Marvel · Chris Evans
+Thor | Marvel · Chris Hemsworth
+Loki | Marvel · Tom Hiddleston
+Black Widow | Marvel · Scarlett Johansson
+Spider-Man | Spider-Man · Tom Holland / Tobey Maguire / Andrew Garfield
+Batman | The Dark Knight · Christian Bale
+The Joker | Batman · Heath Ledger / Joaquin Phoenix
+Wonder Woman | Wonder Woman · Gal Gadot
+Superman | Man of Steel · Henry Cavill
+Katniss Everdeen | The Hunger Games · Jennifer Lawrence
+Peeta Mellark | The Hunger Games · Josh Hutcherson
+Hermione Granger | Harry Potter · Emma Watson
+Ron Weasley | Harry Potter · Rupert Grint
+Severus Snape | Harry Potter · Alan Rickman
+Albus Dumbledore | Harry Potter · Richard Harris / Michael Gambon / Jude Law
+Gandalf | The Lord of the Rings · Ian McKellen
+Aragorn | The Lord of the Rings · Viggo Mortensen
+Legolas | The Lord of the Rings · Orlando Bloom
+Gollum | The Lord of the Rings · Andy Serkis
+Bilbo Baggins | The Hobbit · Martin Freeman / Ian Holm
+Jon Snow | Game of Thrones · Kit Harington
+Daenerys Targaryen | Game of Thrones · Emilia Clarke
+Tyrion Lannister | Game of Thrones · Peter Dinklage
+Walter White | Breaking Bad · Bryan Cranston
+Jesse Pinkman | Breaking Bad · Aaron Paul
+Michael Scott | The Office · Steve Carell
+Dwight Schrute | The Office · Rainn Wilson
+Eleven | Stranger Things · Millie Bobby Brown
+Jim Hopper | Stranger Things · David Harbour
+Geralt of Rivia | The Witcher · Henry Cavill / Doug Cockle
+Yennefer of Vengerberg | The Witcher · Anya Chalotra
+Joel | The Last of Us · Pedro Pascal / Troy Baker
+Ellie | The Last of Us · Bella Ramsey / Ashley Johnson
+Nathan Drake | Uncharted · Nolan North / Tom Holland
+Lara Croft | Tomb Raider · Angelina Jolie / Alicia Vikander
+Kratos | God of War · Christopher Judge / Terrence C. Carson
+Atreus | God of War · Sunny Suljic
+Mario | Super Mario · Charles Martinet
+Luigi | Super Mario · Charles Martinet
+Link | The Legend of Zelda
+Zelda | The Legend of Zelda
+Master Chief | Halo · Steve Downes
+Cortana | Halo · Jen Taylor
+Solid Snake | Metal Gear Solid · David Hayter
+Samus Aran | Metroid · Jennifer Hale
+Ash Ketchum | Pokémon · Veronica Taylor / Sarah Natochenny
+Pikachu | Pokémon · Ikue Ōtani
+Sonic the Hedgehog | Sonic · Ben Schwartz / Roger Craig Smith
+Miles "Tails" Prower | Sonic · Colleen O’Shaughnessey
+Sherlock Holmes | Sherlock · Benedict Cumberbatch
+Dr. John Watson | Sherlock · Martin Freeman
+James Bond | James Bond · Sean Connery / Pierce Brosnan / Daniel Craig
+Indiana Jones | Indiana Jones · Harrison Ford
+Han Solo | Star Wars · Harrison Ford
+Rey | Star Wars · Daisy Ridley
+Kylo Ren | Star Wars · Adam Driver
+Buzz Lightyear | Toy Story · Tim Allen / Chris Evans
+Woody | Toy Story · Tom Hanks
+Shrek | Shrek · Mike Myers
+Donkey | Shrek · Eddie Murphy
+Simba | The Lion King · Matthew Broderick / JD McCrary / Donald Glover
+Scar | The Lion King · Jeremy Irons / Chiwetel Ejiofor
+Mufasa | The Lion King · James Earl Jones
+Elsa | Frozen · Idina Menzel
+Anna | Frozen · Kristen Bell
+Olaf | Frozen · Josh Gad
+Moana | Moana · Auliʻi Cravalho
+Maui | Moana · Dwayne Johnson
+Merida | Brave · Kelly Macdonald
+Rapunzel | Tangled · Mandy Moore
+Ralph | Wreck-It Ralph · John C. Reilly
+Vanellope | Wreck-It Ralph · Sarah Silverman
+Lightning McQueen | Cars · Owen Wilson
+Mater | Cars · Larry the Cable Guy
+Miguel Rivera | Coco · Anthony Gonzalez
+Joe Gardner | Soul · Jamie Foxx
+Remy | Ratatouille · Patton Oswalt
+Wall-E | Wall-E · Ben Burtt
+EVE | Wall-E · Elissa Knight
+Baymax | Big Hero 6 · Scott Adsit
+Hiro Hamada | Big Hero 6 · Ryan Potter
+Po | Kung Fu Panda · Jack Black
+Tigress | Kung Fu Panda · Angelina Jolie
+Hiccup | How to Train Your Dragon · Jay Baruchel
+Toothless | How to Train Your Dragon
+Gru | Despicable Me · Steve Carell
+Minions | Despicable Me · Pierre Coffin
+Ellen Ripley | Alien · Sigourney Weaver
+Forrest Gump | Forrest Gump · Tom Hanks
+Marion Ravenwood | Indiana Jones · Karen Allen
+Norman Bates | Psycho · Anthony Perkins
+Rick Blaine | Casablanca · Humphrey Bogart
+Jack Sparrow | Pirates of the Caribbean · Johnny Depp
+Vito Corleone | The Godfather · Marlon Brando
+Tony Soprano | The Sopranos · James Gandolfini
+Buffy Summers | Buffy the Vampire Slayer · Sarah Michelle Gellar
+Rick Grimes | The Walking Dead · Andrew Lincoln
+Don Draper | Mad Men · Jon Hamm
+Carrie Bradshaw | Sex and the City · Sarah Jessica Parker
+Liz Lemon | 30 Rock · Tina Fey
+Dexter Morgan | Dexter · Michael C. Hall
+Jessica Jones | Jessica Jones · Krysten Ritter
+Commander Shepard | Mass Effect · Jennifer Hale / Mark Meer
+Arthur Morgan | Red Dead Redemption 2 · Roger Clark
+Aloy | Horizon Zero Dawn · Ashly Burch
+Furiosa | Mad Max: Fury Road · Charlize Theron
+Maximus Decimus Meridius | Gladiator · Russell Crowe
+Beatrix Kiddo / The Bride | Kill Bill · Uma Thurman
+Amélie Poulain | Amélie · Audrey Tautou
+Elizabeth Swann | Pirates of the Caribbean · Keira Knightley
+The Bride of Frankenstein | Bride of Frankenstein · Elsa Lanchester
+Napoleon Dynamite | Napoleon Dynamite · Jon Heder
+Erin Brockovich | Erin Brockovich · Julia Roberts
+Paddington Bear | Paddington · Ben Whishaw
+Scott Pilgrim | Scott Pilgrim vs. the World · Michael Cera
+Tyler Durden | Fight Club · Brad Pitt
+Andy Dufresne | The Shawshank Redemption · Tim Robbins
+Red (Ellis Redding) | The Shawshank Redemption · Morgan Freeman
+Miranda Priestly | The Devil Wears Prada · Meryl Streep
+Juno MacGuff | Juno · Elliot Page
+Marla Singer | Fight Club · Helena Bonham Carter
+Chihiro Ogino | Spirited Away · Rumi Hiiragi / Daveigh Chase
+Norma Desmond | Sunset Boulevard · Gloria Swanson
+Kuzco | The Emperor’s New Groove · David Spade
+Rick Sanchez | Rick and Morty · Justin Roiland
+Morty Smith | Rick and Morty · Justin Roiland
+Kim Wexler | Better Call Saul · Rhea Seehorn
+Joe Goldberg | You · Penn Badgley
+Frank Underwood | House of Cards · Kevin Spacey
+Villanelle | Killing Eve · Jodie Comer
+Beth Harmon | The Queen’s Gambit · Anya Taylor-Joy
+Fleabag | Fleabag · Phoebe Waller-Bridge
+Lucifer Morningstar | Lucifer · Tom Ellis
+Dr. Gregory House | House M.D. · Hugh Laurie
+BoJack Horseman | BoJack Horseman · Will Arnett
+Trevor Philips | Grand Theft Auto V · Steven Ogg
+Michael De Santa | Grand Theft Auto V · Ned Luke
+Booker DeWitt | BioShock Infinite · Troy Baker
+Tiny Tina | Borderlands · Ashly Burch
+Rango | Rango · Johnny Depp
+Coraline Jones | Coraline · Dakota Fanning
+Howl | Howl’s Moving Castle · Christian Bale
+Newt Scamander | Fantastic Beasts · Eddie Redmayne
+Sweeney Todd | Sweeney Todd · Johnny Depp
+Edward Scissorhands | Edward Scissorhands · Johnny Depp
+Willy Wonka | Charlie and the Chocolate Factory · Johnny Depp / Gene Wilder
+Dr. Emmett Brown | Back to the Future · Christopher Lloyd
+Clarice Starling | The Silence of the Lambs · Jodie Foster
+Hannibal Lecter | The Silence of the Lambs · Anthony Hopkins
+Morpheus | The Matrix · Laurence Fishburne
+Sheldon Cooper | The Big Bang Theory · Jim Parsons
+Wednesday Addams | Wednesday · Jenna Ortega
+Abby | The Last of Us Part II · Laura Bailey
+Genie | Aladdin · Robin Williams
+Dory | Finding Nemo · Ellen DeGeneres
+Mike Wazowski | Monsters, Inc. · Billy Crystal
+Sulley | Monsters, Inc. · John Goodman
+Shifu | Kung Fu Panda · Dustin Hoffman
+Peter Griffin | Family Guy · Seth MacFarlane
+SpongeBob SquarePants | SpongeBob SquarePants · Tom Kenny
+Mr. Krabs | SpongeBob SquarePants · Clancy Brown
+Candace Flynn | Phineas and Ferb · Ashley Tisdale
+Astarion | Baldur’s Gate 3 · Neil Newbon
+Lae'zel | Baldur’s Gate 3 · Devora Wilde
+Shadowheart | Baldur’s Gate 3 · Jennifer English
+Gale | Baldur’s Gate 3 · Tim Downie
+Cassidy | Overwatch · Matthew Mercer
+Fiona | Shrek · Cameron Diaz
+Mary Jane Watson | Spider-Man · Kirsten Dunst
+Illidan Stormrage | World of Warcraft · Liam O’Brien
+Puss in Boots | Puss in Boots: The Last Wish · Antonio Banderas
+Trinity | The Matrix · Carrie-Anne Moss
+Murph | Interstellar · Jessica Chastain
+Cooper | Interstellar · Matthew McConaughey
+Saul Goodman | Better Call Saul · Bob Odenkirk
+Billy Butcher | The Boys · Karl Urban
+Rhaenyra Targaryen | House of the Dragon · Emma D’Arcy
+Daemon Targaryen | House of the Dragon · Matt Smith
+Lisbeth Salander | The Girl with the Dragon Tattoo · Rooney Mara
+Mikael Blomkvist | The Girl with the Dragon Tattoo · Daniel Craig
+The Protagonist | Tenet · John David Washington
+Benoit Blanc | Knives Out · Daniel Craig
+M | Skyfall · Judi Dench
+Detective Loki | Prisoners · Jake Gyllenhaal
+MacReady | The Thing · Kurt Russell
+Ash | Alien · Ian Holm
+Sarah Connor | The Terminator · Linda Hamilton
+Vincent Vega | Pulp Fiction · John Travolta
+Frank Abagnale Jr. | Catch Me If You Can · Leonardo DiCaprio
+Paul Allen | American Psycho · Jared Leto
+Daniel Plainview | There Will Be Blood · Daniel Day-Lewis
+Eli Sunday | There Will Be Blood · Paul Dano
+Danny Torrance | Doctor Sleep · Ewan McGregor
+Danny Ocean | Ocean’s Eleven · George Clooney
+Effie Trinket | The Hunger Games · Elizabeth Banks
+Jenny | Forrest Gump · Robin Wright
+Harry Osborn | Spider-Man · James Franco
+Harvey Dent / Two-Face | The Dark Knight · Aaron Eckhart
+Alice | Resident Evil · Milla Jovovich
+King Leonidas | 300 · Gerard Butler
+Jake Sully | Avatar · Sam Worthington
+Bridget Jones | Bridget Jones’s Diary · Renée Zellweger
+John Coffey | The Green Mile · Michael Clarke Duncan
+Freddy Krueger | A Nightmare on Elm Street · Robert Englund
+O-Ren Ishii | Kill Bill: Vol. 1 · Lucy Liu
+Chris Kyle | American Sniper · Bradley Cooper
+Captain Miller | Saving Private Ryan · Tom Hanks
+Private Jackson | Saving Private Ryan · Barry Pepper
+Fletcher | Whiplash · J.K. Simmons
+Cole | The Sixth Sense · Haley Joel Osment
+Maria | The Sound of Music · Julie Andrews
+Edna Mode | The Incredibles · Brad Bird
+Jinx | Arcane · Ella Purnell
+Vi | Arcane · Hailee Steinfeld
+John Blackthorne | Shogun · Cosmo Jarvis
+Toranaga | Shogun · Hiroyuki Sanada
+Elliot Alderson | Mr. Robot · Rami Malek
+Rose Tyler | Doctor Who · Billie Piper
+Amy Pond | Doctor Who · Karen Gillan
+Donna Noble | Doctor Who · Catherine Tate
+Elphaba | Wicked · Cynthia Erivo
+Galinda | Wicked · Ariana Grande
+Sam Witwicky | Transformers · Shia LaBeouf
+Samwise Gamgee | The Lord of the Rings · Sean Astin
+Gimli | The Lord of the Rings · John Rhys-Davies
+Boromir | The Lord of the Rings · Sean Bean
+Galadriel | The Lord of the Rings · Cate Blanchett
+Elrond | The Lord of the Rings · Hugo Weaving
+Arwen | The Lord of the Rings · Liv Tyler
+Saruman | The Lord of the Rings · Christopher Lee
+Meriadoc 'Merry' Brandybuck | The Lord of the Rings · Dominic Monaghan
+Peregrin 'Pippin' Took | The Lord of the Rings · Billy Boyd
+Thorin Oakenshield | The Hobbit · Richard Armitage
+Thranduil | The Hobbit · Lee Pace
+Bard the Bowman | The Hobbit · Luke Evans
+Pennywise | It · Tim Curry / Bill Skarsgård
+Smaug | The Hobbit · Benedict Cumberbatch
+Anakin Skywalker | Star Wars · Hayden Christensen
+Padmé Amidala | Star Wars · Natalie Portman
+Obi-Wan Kenobi | Star Wars · Ewan McGregor / Alec Guinness
+Qui-Gon Jinn | Star Wars · Liam Neeson
+Count Dooku | Star Wars · Christopher Lee
+Sheev Palpatine / Darth Sidious | Star Wars · Ian McDiarmid
+C-3PO | Star Wars · Anthony Daniels
+R2-D2 | Star Wars · Kenny Baker
+Yoda | Star Wars · Frank Oz
+Finn | Star Wars · John Boyega
+Cassian Andor | Star Wars · Diego Luna
+Galen Erso | Star Wars · Mads Mikkelsen
+Jean Valjean | Les Misérables · Hugh Jackman
+Javert | Les Misérables · Russell Crowe
+Fantine | Les Misérables · Anne Hathaway
+Cosette | Les Misérables · Amanda Seyfried
+Rubeus Hagrid | Harry Potter · Robbie Coltrane
+Sirius Black | Harry Potter · Gary Oldman
+Remus Lupin | Harry Potter · David Thewlis
+Minerva McGonagall | Harry Potter · Maggie Smith
+Dolores Umbridge | Harry Potter · Imelda Staunton
+Dobby | Harry Potter · Toby Jones
+Gilderoy Lockhart | Harry Potter · Kenneth Branagh
+Nearly Headless Nick | Harry Potter · John Cleese
+Oskar Schindler | Schindler's List · Liam Neeson
+Wanda Maximoff / Scarlet Witch | Marvel · Elizabeth Olsen
+Vision | Marvel · Paul Bettany
+Heimdall | Marvel · Idris Elba
+Ego | Marvel · Kurt Russell
+Regan MacNeil | The Exorcist · Linda Blair
+Carrie | Carrie · Sissy Spacek
+Annie Wilkes | Misery · Kathy Bates
+Fairy Godmother | Shrek 2 · Jennifer Saunders
+Lord Farquaad | Shrek · John Lithgow
+Eggsy | Kingsman · Taron Egerton
+Trevor Belmont | Castlevania · Richard Armitage
+Saint Germain | Castlevania · Bill Nighy
+Hector | Castlevania · Theo James
+Godbrand | Castlevania · Peter Stormare
+Sam Porter Bridges | Death Stranding · Norman Reedus
+Fragile | Death Stranding · Léa Seydoux
+Clifford Unger | Death Stranding · Mads Mikkelsen
+Reinhardt | Overwatch · Darin De Paul
+Jack Harkness | Doctor Who · John Barrowman
+Anton Chigurh | No Country for Old Men · Javier Bardem
+The Goblin King | Labyrinth · David Bowie
+Kevin McCallister | Home Alone · Macaulay Culkin
+William Wallace | Braveheart · Mel Gibson
+Baby | Baby Driver · Ansel Elgort
+Mia Wallace | Pulp Fiction · Uma Thurman
+James T. Kirk | Star Trek · William Shatner / Chris Pine
+Spock | Star Trek · Leonard Nimoy / Zachary Quinto
+Van Helsing | Van Helsing · Hugh Jackman
+Charlie Bucket | Charlie and the Chocolate Factory · Freddie Highmore
+Calvin Candie | Django Unchained · Leonardo DiCaprio
+Lester Burnham | American Beauty · Kevin Spacey
+Marty McFly | Back to the Future · Michael J. Fox
+Phil Connors | Groundhog Day · Bill Murray
+Jordan Belfort | The Wolf of Wall Street · Leonardo DiCaprio
+Mark Zuckerberg | The Social Network · Jesse Eisenberg
+Lee Chandler | Manchester by the Sea · Casey Affleck
+Dana Scully | The X-Files · Gillian Anderson
+Edward Cullen | Twilight · Robert Pattinson
+Nicholas Angel | Hot Fuzz · Simon Pegg
+Danny Butterman | Hot Fuzz · Nick Frost
+Brienne of Tarth | Game of Thrones · Gwendoline Christie
+Oberyn Martell | Game of Thrones · Pedro Pascal
+Margaery Tyrell | Game of Thrones · Natalie Dormer
+Tywin Lannister | Game of Thrones · Charles Dance
+Skyler White | Breaking Bad · Anna Gunn
+Gustavo Fring | Breaking Bad · Giancarlo Esposito
+Mike Ehrmantraut | Breaking Bad · Jonathan Banks
+Hank Schrader | Breaking Bad · Dean Norris
+Rick Dalton | Once Upon a Time in Hollywood · Leonardo DiCaprio
+Cliff Booth | Once Upon a Time in Hollywood · Brad Pitt
+Sharon Tate | Once Upon a Time in Hollywood · Margot Robbie
+Lou Bloom | Nightcrawler · Jake Gyllenhaal
+Steve Jobs | Steve Jobs · Michael Fassbender
+Walter Mitty | The Secret Life of Walter Mitty · Ben Stiller
+Claire Underwood | House of Cards · Robin Wright
+Kilgrave | Jessica Jones · David Tennant
+Matt Murdock / Daredevil | Daredevil · Charlie Cox
+Cersei Lannister | Game of Thrones · Lena Headey
+Amon Goeth | Schindler’s List · Ralph Fiennes
+King Kong | King Kong · Andy Serkis
+Alfred Pennyworth | The Dark Knight · Michael Caine
+Hans Landa | Inglourious Basterds · Christoph Waltz
+Black Panther | Marvel · Chadwick Boseman
+Jigsaw / John Kramer | Saw · Tobin Bell
+Patrick Bateman | American Psycho · Christian Bale
+Mystique | X-Men · Jennifer Lawrence / Rebecca Romijn
+Thanos | Marvel · Josh Brolin
+Dr. King Schultz | Django Unchained · Christoph Waltz
+Paul Atreides | Dune · Timothée Chalamet
+Lady Jessica | Dune · Rebecca Ferguson
+Baron Harkonnen | Dune · Stellan Skarsgård
+Duncan Idaho | Dune · Jason Momoa
+Stilgar | Dune · Javier Bardem

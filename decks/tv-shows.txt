@@ -61,7 +61,6 @@ Black Sails
 Buffy the Vampire Slayer
 Gilmore Girls
 Freaks and Geeks
-Stranger Things
 The Leftovers
 This Is Us
 The Sopranos
@@ -76,7 +75,6 @@ The Flash
 Arrow
 Agents of S.H.I.E.L.D.
 Smallville
-Mad Men
 Broadchurch
 Mr. Robot
 Person of Interest
@@ -90,7 +88,6 @@ Fleabag
 Killing Eve
 The Americans
 Boardwalk Empire
-Westworld
 The Newsroom
 The OA
 Legion
@@ -102,7 +99,3 @@ Luke Cage
 Iron Fist
 The Punisher
 Gotham
-The Wire
-Breaking Bad
-The Crown
-Friends

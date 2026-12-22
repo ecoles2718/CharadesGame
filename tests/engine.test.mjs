@@ -23,8 +23,19 @@ function playing(options) {
 
 test('parseDeck cleans lines and drops repeats, keeping the first', () => {
   const text = '\uFEFFJaws\r\n  Up \n\n \t\nJAWS\nSchindler’s List\rschindler\'s list\nup\nToy Story';
-  assert.deepEqual(parseDeck(text), ['Jaws', 'Up', 'Schindler’s List', 'Toy Story']);
+  assert.deepEqual(parseDeck(text).map((card) => card.name), ['Jaws', 'Up', 'Schindler’s List', 'Toy Story']);
   assert.deepEqual(parseDeck(''), []);
+});
+
+test('parseDeck splits each line at the first " | " into a name and a detail', () => {
+  const card = (name, detail = null) => [{ name, detail }];
+  assert.deepEqual(parseDeck('\uFEFF Dobby  |  Harry Potter · Toby Jones \r\n'), card('Dobby', 'Harry Potter · Toby Jones'));
+  assert.deepEqual(parseDeck('A | b | c'), card('A', 'b | c'));
+  for (const line of ['A', 'A |', 'A | ', 'A |  \t']) assert.deepEqual(parseDeck(line), card('A'));
+  assert.deepEqual(parseDeck('A|B'), card('A|B'));
+  assert.deepEqual(parseDeck('| no name\n|\n | '), []);
+  assert.deepEqual(parseDeck('Lae\'zel | one\nLAE’ZEL | two\nlae\'zel'), card("Lae'zel", 'one'));
+  assert.deepEqual(parseDeck('a\u2028b'), card('a\u2028b'));
 });
 
 test('shuffle returns a new array with the same words, each order equally likely', () => {
@@ -42,7 +53,7 @@ test('shuffle returns a new array with the same words, each order equally likely
 });
 
 test('a parsed, shuffled deck never shows a word twice in a round', () => {
-  const round = playing({ words: shuffle(parseDeck('a\nb\nA\nc\nb \nd')) });
+  const round = playing({ words: shuffle(parseDeck('a\nb\nA\nc\nb \nd').map((card) => card.name)) });
   const shown = [round.state.word];
   for (let t = PLAY + 1000; round.state.phase === 'play'; t += 1000) {
     shown.push(...round.skip(t).filter((e) => e.type === 'word').map((e) => e.word));

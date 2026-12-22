@@ -1,7 +1,7 @@
 // Offline support: network first (so updates show up), cache when offline or slow.
 // Other projects can share this github.io origin, so only touch caches with our prefix.
 const PREFIX = 'emilys-charades-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const TIMEOUT_MS = 2000;
 
 // Every file the app needs. Add new decks here.
@@ -20,11 +20,10 @@ const FILES = [
   'sounds/tick.mp3',
   'fonts/Montserrat-Regular.ttf',
   'decks/index.json',
-  'decks/characters-with-actors.txt',
+  'decks/characters.txt',
   'decks/dnd.txt',
   'decks/harder-science.txt',
   'decks/movies.txt',
-  'decks/movies-new.txt',
   'decks/science.txt',
   'decks/tv-shows.txt',
   'decks/video-game-characters.txt',
