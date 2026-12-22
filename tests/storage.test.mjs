@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStore } from '../js/storage.js';
+import { createStore, recordsAfter } from '../js/storage.js';
 
 const KEY = 'emilys-charades:v1';
 
@@ -365,4 +365,105 @@ test('the theme works for the session when storage is blocked', () => {
   const store = createStore(null);
   store.saveSettings({ theme: 'dark' });
   assert.equal(store.getSettings().theme, 'dark');
+});
+
+// --- Correcting a round
+
+test('the records after a round depend only on those before it and the score', () => {
+  const before = { best: 5, bestEver: 8 };
+  assert.deepEqual(recordsAfter(before, 9), { best: 9, bestEver: 9 });
+  assert.deepEqual(recordsAfter(before, 6), { best: 6, bestEver: 8 });
+  assert.deepEqual(recordsAfter(before, 5), before);
+  assert.deepEqual(recordsAfter(before, 0), before);
+  assert.deepEqual(recordsAfter({ best: 0, bestEver: 0 }, 0), { best: 0, bestEver: 0 });
+  assert.deepEqual(before, { best: 5, bestEver: 8 });
+});
+
+test('a corrected round leaves exactly what a round that ended that way leaves', () => {
+  const starts = [undefined, '{"version":1,"seen":{},"highScore":3,"settings":{}}',
+    '{"version":1,"seen":{"movies":["Jaws"]},"highScore":4,"best":{"movies":{"60":2}},"settings":{"seconds":30}}',
+    '{"version":1,"seen":{},"highScore":9,"best":{"movies":{"30":9,"60":4},"dnd":{"60":3}},"settings":{}}'];
+  for (const start of starts) {
+    const corrected = createStore(fakeBackend(start));
+    const before = corrected.getRecords('movies', 60);
+    for (const score of [3, 4, 5, 4, 3, 2, 1, 0, 1, 12, 0, 10, 0, 5, 5, 2, 9, 0]) {
+      const result = corrected.submitScore('movies', 60, score, before);
+      const fresh = createStore(fakeBackend(start));
+      assert.deepEqual(result, fresh.submitScore('movies', 60, score), `${start} ${score}`);
+      for (const id of ['movies', 'dnd']) {
+        for (const seconds of [30, 60, 90]) {
+          assert.deepEqual(corrected.getRecords(id, seconds), fresh.getRecords(id, seconds), `${start} ${score}`);
+        }
+      }
+    }
+  }
+});
+
+test('a first score corrected to 0 leaves no entry behind', () => {
+  const backend = fakeBackend();
+  const store = createStore(backend);
+  const before = store.getRecords('movies', 60);
+  store.submitScore('movies', 60, 1);
+  assert.deepEqual(store.submitScore('movies', 60, 0, before), NOTHING);
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).best, {});
+  assert.equal(store.getHighScore(), 0);
+
+  store.submitScore('movies', 30, 2);
+  const at60 = store.getRecords('movies', 60);
+  store.submitScore('movies', 60, 5);
+  store.submitScore('movies', 60, 0, at60);
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).best, { movies: { 30: 2 } });
+  assert.equal(store.getHighScore(), 2);
+});
+
+test('corrections work for the session when storage is blocked', () => {
+  const store = createStore(null);
+  store.submitScore('movies', 60, 3);
+  const before = store.getRecords('movies', 60);
+  assert.equal(store.submitScore('movies', 60, 4, before).best, 'new');
+  assert.deepEqual(store.submitScore('movies', 60, 2, before), NOTHING);
+  assert.deepEqual(store.getRecords('movies', 60), { best: 3, bestEver: 3 });
+  store.markSeen('movies', 'Jaws');
+  store.unmarkSeen('movies', 'Jaws');
+  assert.deepEqual(store.getSeen('movies'), []);
+});
+
+// --- Seen words, taken back and shared by a pair of decks
+
+test('unmarkSeen takes back one word, and an unknown one is ignored', () => {
+  const backend = fakeBackend();
+  const store = createStore(backend);
+  store.markSeen('movies', 'Jaws');
+  store.markSeen('movies', 'Up');
+  store.unmarkSeen('movies', 'Jaws');
+  store.unmarkSeen('movies', 'Alien');
+  store.unmarkSeen('dnd', 'Jaws');
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, { movies: ['Up'] });
+  store.unmarkSeen('movies', 'Up');
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, {});
+});
+
+test('a word seen in one deck of a pair counts in the other, but not in any third deck', () => {
+  const backend = fakeBackend();
+  const store = createStore(backend);
+  store.markSeen('movies', 'Ocean’s Eleven');
+  store.markSeen('claude-movies', 'GHOST');
+  const words = ["Ocean's Eleven", 'Ghost', 'Jaws'];
+  assert.deepEqual(store.unseen('movies', words), ['Jaws']);
+  assert.deepEqual(store.unseen('claude-movies', words), ['Jaws']);
+  for (const id of ['dnd', 'claude-dnd']) assert.deepEqual(store.unseen(id, words), words);
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, { movies: ['Ocean’s Eleven'], 'claude-movies': ['GHOST'] });
+});
+
+test('resetting a finished deck frees all its words and leaves the other words of its partner', () => {
+  const store = createStore(fakeBackend());
+  const small = ['Jaws', 'Ghost'];
+  store.markSeen('movies', 'Jaws');
+  for (const word of ['ghost', 'Alien', 'Up']) store.markSeen('claude-movies', word);
+  store.markSeen('dnd', 'Ghost');
+  assert.deepEqual(store.unseen('movies', small), []);
+  store.resetSeen('movies', small);
+  assert.deepEqual(store.unseen('movies', small), small);
+  assert.deepEqual(store.getSeen('claude-movies'), ['Alien', 'Up']);
+  assert.deepEqual(store.getSeen('dnd'), ['Ghost']);
 });

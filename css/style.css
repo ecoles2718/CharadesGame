@@ -15,6 +15,7 @@
   --on-neutral: var(--ink);
   --on-text: #fff; /* on a --text background */
   --focus: var(--ink);
+  --row-touched: #EDF1F4; /* a row of a list under the finger */
   --pause-bg: rgb(52 73 94 / .15);
   --green: #2ECC71;
   --orange: #E67E22;
@@ -35,12 +36,14 @@
   --on-neutral: var(--text);
   --on-text: var(--ink);
   --focus: var(--text);
+  --row-touched: #314254;
   --purple: #C48BDC; /* lighter, because it is used for text */
   --pause-bg: rgb(127 147 166 / .3);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.for-screen-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 html, body {
   margin: 0;
@@ -341,7 +344,7 @@ select:disabled { opacity: .55; }
   max-height: 100%;
   text-align: center;
 }
-.results h2 { font-size: clamp(1.5rem, 8vmin, 2.25rem); line-height: 1.25; font-weight: 500; white-space: pre-line; outline: none; }
+.results h2 { font-size: clamp(1.5rem, 8vmin, 2.25rem); line-height: 1.25; font-weight: 500; white-space: pre-line; text-wrap: balance; outline: none; }
 .result-score { min-width: 2em; padding: 0 .35em; border-radius: .25em; font-size: clamp(3.5rem, 20vmin, 6rem); line-height: 1.2; font-weight: 800; }
 .results.is-high h2 { font-weight: 800; }
 .results.is-high .result-score { background: var(--gold); color: var(--ink); animation: celebrate .7s ease-out; }
@@ -350,13 +353,22 @@ select:disabled { opacity: .55; }
 }
 .result-note { overflow-y: auto; font-weight: 600; line-height: 1.3; white-space: pre-line; text-wrap: balance; } /* gives way first when short of height */
 .result-note:empty { display: none; }
-.results .btn { width: min(100%, 420px); min-height: 72px; font-size: 1.625rem; }
+.result-actions { display: flex; gap: .75rem; width: 100%; }
+.results .btn { min-height: 72px; }
+#again { flex: 1; padding: .5rem; font-size: 1.625rem; white-space: nowrap; }
+#menu { flex: none; font-size: 1.125rem; }
 
-.recap {
+.recap-panel {
   flex: 0 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
   min-width: 0;
   max-height: 100%;
-  padding: .25rem 1rem;
+}
+.recap-hint { font-size: .875rem; line-height: 1.25; text-align: center; }
+.recap {
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 18px;
@@ -365,14 +377,23 @@ select:disabled { opacity: .55; }
 }
 .recap-item {
   display: grid;
+  width: 100%;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: .75rem;
-  padding: .5rem 0;
+  min-height: 48px;
+  padding: .5rem 1rem;
+  border: 0;
+  background: none;
   line-height: 1.25;
+  text-align: left;
   overflow-wrap: anywhere;
+  cursor: pointer;
 }
-.recap-item + .recap-item { border-top: 1px solid var(--neutral); }
+.recap li + li { border-top: 1px solid var(--neutral); }
+.recap-item:focus-visible { outline-offset: -3px; border-radius: 18px; }
+@media (hover: hover) { .recap-item:hover { background: var(--row-touched); } }
+.recap-item:active { background: var(--row-touched); }
 .recap-word { font-size: 1.125rem; font-weight: 700; }
 .recap-detail { grid-column: 1; font-size: .875rem; }
 .recap .rating { margin: .15rem .5rem .1rem 0; padding: .1em .55em; font-size: .8125rem; vertical-align: middle; } /* long names go on under it */
@@ -383,8 +404,11 @@ select:disabled { opacity: .55; }
   color: var(--ink);
   font-size: .875rem;
   font-weight: 700;
+  text-align: center;
   white-space: nowrap;
+  min-width: 5.75em; /* the same for "Correct" and "Skipped", so a change moves nothing */
 }
+.recap-mark.was-time { min-width: 8em; }
 
 /* ---------- Dialogs ---------- */
 .dialog {
@@ -421,8 +445,9 @@ select:disabled { opacity: .55; }
   .theme-switch { position: static; align-self: center; }
   .hud { padding-bottom: calc(3.25rem + var(--safe-b)); }
   .results { flex-direction: column; }
-  .result-main { flex: none; width: 100%; }
-  .recap { flex-basis: auto; width: 100%; }
+  /* Shares of the height that do not depend on the text, so a changed mark never moves the list. */
+  .result-main { flex: 0 0 48%; justify-content: center; width: 100%; }
+  .recap-panel { flex: 1 1 0; width: 100%; min-height: 0; }
   .tilt-hint { left: 50%; transform: translateX(-50%); white-space: nowrap; }
 }
 
@@ -440,11 +465,22 @@ select:disabled { opacity: .55; }
   .results h2 { font-size: 1.375rem; }
   .result-score { font-size: 4rem; }
   .results .btn { min-height: 60px; }
+  #again { font-size: 1.375rem; }
   .timer, .score { font-size: 1.5rem; }
   .dialog { width: min(760px, calc(100% - 1.5rem - var(--safe-l) - var(--safe-r))); padding: .75rem 1.25rem; }
   .dialog[open] { gap: .5rem; }
   .dialog-body { font-size: .9375rem; }
   .dialog dl { margin: .5rem 0; }
+}
+
+@media (orientation: landscape) and (max-width: 640px) {
+  .results h2 { font-size: 1.125rem; }
+  .result-score { font-size: 3.25rem; }
+  .result-note { font-size: .8125rem; line-height: 1.25; }
+  .result-actions { gap: .5rem; }
+  .results .btn { min-height: 52px; }
+  #again { font-size: 1.25rem; }
+  #menu { padding: .5rem .75rem; font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

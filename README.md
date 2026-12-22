@@ -23,14 +23,18 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 **After a round**
 
 - Your score, and a recap of every word marked Correct, Skipped or Time ran out.
+- Tap a word in the recap to fix a wrong mark. The score and high scores follow at once.
+- **Play Again** starts another round with the same deck and time.
 - A high score for each deck and time, plus your best ever score.
 
 **Decks**
 
 - 16 decks: Characters, D&D, Harder Science, Movies, Science, TV Shows, Video Game Characters and Video Games,
   each with a bigger "Claude" version.
-- Words you have seen do not come back, even after closing the game, until you reset them. When you finish a
+- Words marked Correct do not come back, even after closing the game, until you reset them. When you finish a
   deck, the game offers to reset just that one.
+- Skipped words, and the one showing when the time runs out, come up again in a later round.
+- A word guessed in a deck does not come up in its matching one either, such as Movies and Claude Movies.
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
 - Decks are plain text files, so you can [add your own](#add-a-deck).
 
@@ -67,7 +71,8 @@ Open it once while you are online, so it can save everything for offline play.
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
 
 To change the words in a deck, edit its file. Words you have seen are remembered by name,
-so a renamed word counts as new.
+so a renamed word counts as new. A deck with the id `claude-animals` matches `animals`: a word seen in one
+counts as seen in the other.
 
 ## Film ratings in Claude Movies
 

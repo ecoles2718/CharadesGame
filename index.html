@@ -116,9 +116,16 @@
       <h2 id="result-message" tabindex="-1"></h2>
       <p id="result-score" class="result-score"></p>
       <p id="result-note" class="result-note"></p>
-      <button id="again" class="btn green" type="button">Play Again</button>
+      <div class="result-actions">
+        <button id="again" class="btn green" type="button">Play Again</button>
+        <button id="menu" class="btn plain" type="button">Menu</button>
+      </div>
     </div>
-    <ol id="recap" class="recap" role="list" tabindex="0" aria-label="Words in this round"></ol>
+    <div id="recap-panel" class="recap-panel">
+      <p class="recap-hint">Wrong mark? Tap a word to change it.</p>
+      <ol id="recap" class="recap" role="list" aria-label="Words in this round"></ol>
+    </div>
+    <p id="recap-status" class="for-screen-readers" role="status"></p>
   </section>
 
   <dialog id="how-dialog" class="dialog" aria-labelledby="how-title">

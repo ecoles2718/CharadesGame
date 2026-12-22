@@ -1,4 +1,5 @@
 // Game rules with no DOM, clock or timers: the caller passes the time in (ms).
+import { wordKey } from './words.js';
 
 const ACTION_GAP_MS = 600;
 const COUNTDOWN = [[0, '3'], [1000, '2'], [2000, '1'], [3000, 'Go!']];
@@ -9,7 +10,7 @@ export function parseDeck(text) {
   const cards = new Map();
   for (const line of text.split(/\r\n|\r|\n/)) {
     const [, name, detail] = line.replace(/\uFEFF/g, '').trim().match(/^(.*?)(?:(?:^|\s+)\|(?:\s+(.*))?)?$/s);
-    const key = name.normalize().toLowerCase().replaceAll('’', "'");
+    const key = wordKey(name);
     if (name && !cards.has(key)) cards.set(key, { name, detail: detail || null });
   }
   return [...cards.values()];
@@ -24,6 +25,7 @@ export function shuffle(words, random = Math.random) {
   return result;
 }
 
+/** `words` can be anything, such as cards: the round only counts them and hands them back. */
 export function createRound({ words, durationMs, countdownMs = 3500 }) {
   const deck = [...words];
   let phase = 'idle';

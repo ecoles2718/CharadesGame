@@ -2,6 +2,7 @@
 import { createRound, createTilt, parseDeck, shuffle } from './engine.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
 import { createStore } from './storage.js';
+import { putLast } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const now = () => performance.now();
@@ -58,8 +59,10 @@ showTheme();
 const deckSelect = $('deck');
 const startButton = $('start');
 let decks = [];
-const deckCards = new Map(); // deck id -> Map of name -> detail or null
+const deckCards = new Map(); // deck id -> its cards: { name, detail or null, deckId }
 let loadingDecks = false;
+
+const namesIn = (deckId) => deckCards.get(deckId).map((card) => card.name);
 
 async function fetchOk(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout?.(15000) });
@@ -80,7 +83,7 @@ async function loadDecks() {
     await Promise.all(decks.filter((deck) => !deckCards.has(deck.id)).map(async (deck) => {
       try {
         const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
-        if (cards.length) deckCards.set(deck.id, new Map(cards.map((card) => [card.name, card.detail])));
+        if (cards.length) deckCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id })));
         updateStart();
         if (deck.id === RATED_DECK) useRatingsLink();
       } catch { /* updateStart() below reports a deck that is still missing */ }
@@ -139,7 +142,7 @@ function takeRatingsLink(state) {
 
 function useRatingsLink() {
   if (!ratingsLink) return;
-  const loaded = ratings.useLink(ratingsLink, [...deckCards.get(RATED_DECK).keys()]);
+  const loaded = ratings.useLink(ratingsLink, namesIn(RATED_DECK));
   ratingsLink = null;
   $('home-status').textContent = loaded
     ? 'Film ratings loaded for Claude Movies.'
@@ -280,7 +283,9 @@ let backAt = -Infinity;
 function onBack() {
   if (now() - backAt < 500) return; // the same press reported twice
   backAt = now();
-  if (view === 'game' && !isPaused()) pauseRound();
+  const dialog = document.querySelector('dialog[open]');
+  if (view === 'results' && dialog) dialog.close(); // on browsers where a dialog does not close itself
+  else if (view === 'game' && !isPaused()) pauseRound();
   else if (view !== 'home') goHome();
 }
 
@@ -494,32 +499,49 @@ function updateHint(time) {
 const timerEl = $('timer');
 const scoreEl = $('score');
 let round = null;
-let roundDeckId = null;
-let roundSeconds = 0;
-let recap = []; // every word shown: { word, mark: 'correct', 'skip' or null }
+let finishedGame = null; // the one the "Deck finished!" dialog is about
+let game = null; // what the round is played with, see chosenGame()
+let recap = []; // every word shown: { card, mark, miss }, see MARKS; `miss` is the mark if it is not correct
+const lastRecaps = new Map(); // game key -> recap of its latest round since the app was opened
 let frame = 0;
-let starting = false;
+let starting = null; // an object of its own for each start, while the phone asks about the tilt sensor
 let shown = {};
 
 const isPaused = () => Boolean(round?.state.paused);
 
-function startGame() {
+/** The deck and time chosen on home. High scores are kept under `key`: today the id of the deck. */
+function chosenGame() {
   const deck = decks.find((item) => item.id === deckSelect.value);
-  const cards = deck && deckCards.get(deck.id);
-  if (!cards || starting || view !== 'home') return;
-  const unseen = store.unseen(deck.id, [...cards.keys()]);
-  if (!unseen.length) {
-    $('finished-deck').textContent = deck.name;
-    openDialog('finished-dialog');
+  return deck && { key: deck.id, name: deck.name, deckId: deck.id, seconds: store.getSettings().seconds };
+}
+
+function cardsLeft({ deckId }) {
+  const unseen = new Set(store.unseen(deckId, namesIn(deckId)));
+  return deckCards.get(deckId).filter((card) => unseen.has(card.name));
+}
+
+function startGame(wanted) {
+  if (!wanted || !deckCards.has(wanted.deckId) || starting || view === 'game') return;
+  const cards = cardsLeft(wanted);
+  if (cards.length) {
+    beginRound(wanted, cards);
     return;
   }
-  beginRound(deck.id, unseen);
+  finishedGame = wanted;
+  $('finished-deck').textContent = wanted.name;
+  openDialog('finished-dialog');
+}
+
+/** Words shown but not guessed in the latest round come up last, not straight away again. */
+function deal(key, cards) {
+  const missed = new Set((lastRecaps.get(key) ?? []).filter((entry) => entry.mark !== 'correct')
+    .map((entry) => entry.card));
+  return putLast(shuffle(cards), (card) => missed.has(card));
 }
 
 /** Everything that needs the tap itself happens before the first await. */
-async function beginRound(deckId, words) {
-  starting = true;
-  const { seconds } = store.getSettings();
+async function beginRound(wanted, cards) {
+  const start = starting = {};
   sound.unlock();
   const askTilt = window.DeviceMotionEvent?.requestPermission;
   const permission = typeof askTilt === 'function'
@@ -527,12 +549,12 @@ async function beginRound(deckId, words) {
     : null;
   enterFullscreen();
   if (permission) await permission.catch(ignore);
-  starting = false;
+  if (starting !== start) return; // gone to the menu in the meantime
+  starting = null;
 
-  roundDeckId = deckId;
-  roundSeconds = seconds;
+  game = wanted;
   recap = [];
-  round = createRound({ words: shuffle(words), durationMs: seconds * 1000 });
+  round = createRound({ words: deal(game.key, cards), durationMs: game.seconds * 1000 });
   shown = {};
   resetTilt();
   $('pause-overlay').hidden = true;
@@ -570,11 +592,12 @@ function handle(events) {
   let action = null;
   for (const event of events) {
     if (event.type === 'word') {
-      store.markSeen(roundDeckId, event.word);
-      recap.push({ word: event.word, mark: null });
+      recap.push({ card: event.word, mark: null, miss: null });
+      lastRecaps.set(game.key, recap);
     } else if (event.type === 'correct' || event.type === 'skip') {
       action = event.type;
-      recap.at(-1).mark = action;
+      Object.assign(recap.at(-1), { mark: action, miss: 'skip' });
+      if (action === 'correct') store.markSeen(event.word.deckId, event.word.name);
       sound.play(action === 'correct' ? 'correct' : 'pass');
       if (action === 'correct') bumpScore();
     } else if (event.type === 'tick') {
@@ -593,12 +616,13 @@ function handle(events) {
 function draw() {
   const state = round.state;
   const counting = state.phase === 'countdown';
-  const text = counting ? state.countdownLabel : state.word;
+  const card = state.word;
+  const text = counting ? state.countdownLabel : card?.name;
   const key = counting ? `countdown ${text}` : `word ${state.wordIndex}`;
   if (text && shown.key !== key) {
     shown.key = key;
     if (counting) showWord(text, null, null, false);
-    else showWord(text, deckCards.get(roundDeckId).get(text), ratings.get(roundDeckId, text), true);
+    else showWord(text, card.detail, ratings.get(card.deckId, text), true);
   }
   if (shown.seconds !== state.secondsLeft) {
     shown.seconds = state.secondsLeft;
@@ -656,16 +680,34 @@ function stopRound() {
   $('stage').inert = false;
 }
 
+// ---------------------------------------------------------------- results
+
 let resultsAt = 0;
+let endReason = null;
+let recordsBefore = null; // the records this round had to beat
+
+// A tap meant for the last word must not press anything as the results appear.
+const isResultsTap = () => view === 'results' && !starting && now() - resultsAt > RESULT_GUARD_MS;
 
 function endRound(reason) {
-  const { score } = round.state;
+  endReason = reason;
+  recordsBefore = store.getRecords(game.key, game.seconds);
   stopRound();
   sound.stop('tick');
-  const deckName = decks.find((deck) => deck.id === roundDeckId).name;
-  const toBeat = store.getBest(roundDeckId, roundSeconds);
-  const oldBestEver = store.getHighScore();
-  const { best, bestEver } = store.submitScore(roundDeckId, roundSeconds, score);
+  saveAndShowScore();
+  $('recap').replaceChildren(...recap.map(recapItem));
+  ($('recap-panel') ?? $('recap')).hidden = !recap.length; // no panel only if an old copy of index.html was cached
+  announceMark('');
+  resultsAt = now();
+  show('results');
+  $('recap').scrollTop = 0;
+  $('result-message').focus({ preventScroll: true });
+}
+
+/** Works out the whole result from the marks, so it can run again after each change of a mark. */
+function saveAndShowScore() {
+  const score = recap.filter((entry) => entry.mark === 'correct').length;
+  const { best, bestEver } = store.submitScore(game.key, game.seconds, score, recordsBefore);
   const isHigh = best === 'new';
   let message = "Incredible! You're a star! 🌟\nYour amazing score is:";
   if (isHigh) message = 'NEW HIGH SCORE!';
@@ -675,18 +717,15 @@ function endRound(reason) {
   $('result-message').textContent = message;
   $('result-score').textContent = String(score);
   const notes = [];
-  if (best === 'first') notes.push(`First high score for ${deckName} at ${roundSeconds} seconds.`);
-  else if (!best && toBeat) notes.push(`Score to beat: ${toBeat}`);
-  if (bestEver && oldBestEver) notes.push('Your best ever!');
-  if (reason === 'words') notes.push("That's every word in this deck!");
+  if (best === 'first') notes.push(`First high score for ${game.name} at ${game.seconds} seconds.`);
+  else if (!best && recordsBefore.best) notes.push(`Score to beat: ${recordsBefore.best}`);
+  if (bestEver && recordsBefore.bestEver) notes.push('Your best ever!');
+  const left = cardsLeft(game).length;
+  if (!left) notes.push("That's every word in this deck!");
+  else if (endReason === 'words') notes.push(left === 1 ? 'Only the word you skipped is left.' : `Only the ${left} words you skipped are left.`);
   $('result-note').textContent = notes.join('\n');
-  $('recap').replaceChildren(...recap.map(recapItem));
-  $('recap').hidden = !recap.length;
   screens.results.classList.toggle('is-high', isHigh);
-  resultsAt = now();
-  show('results');
-  $('recap').scrollTop = 0;
-  $('result-message').focus({ preventScroll: true });
+  return score;
 }
 
 const MARKS = {
@@ -695,19 +734,49 @@ const MARKS = {
   null: ['Time ran out', 'is-time'],
 };
 
-function recapItem({ word, mark }) {
-  const [label, colour] = MARKS[mark];
-  const detail = deckCards.get(roundDeckId).get(word);
-  const item = element('li', 'recap-item', '');
-  item.append(element('span', 'recap-word', word));
-  const rating = ratings.get(roundDeckId, word);
-  if (detail || rating) item.append(element('span', 'recap-detail', detail ?? ''));
-  if (rating) item.lastChild.prepend(ratingPill(rating));
-  item.append(element('span', `recap-mark ${colour}`, label));
+function recapItem(entry) {
+  const { name, detail, deckId } = entry.card;
+  const row = element('button', 'recap-item', '');
+  row.type = 'button';
+  row.append(element('span', 'recap-word', name));
+  const rating = ratings.get(deckId, name);
+  if (detail || rating) row.append(element('span', 'recap-detail', detail ?? ''));
+  if (rating) row.lastChild.prepend(ratingPill(rating));
+  const markEl = element('span', '', '');
+  row.append(markEl);
+  const showMark = () => {
+    const [label, colour] = MARKS[entry.mark];
+    markEl.textContent = label;
+    markEl.className = `recap-mark ${colour}${entry.miss ? '' : ' was-time'}`;
+    return label;
+  };
+  showMark();
+  row.addEventListener('click', () => {
+    if (!isResultsTap()) return;
+    entry.mark = entry.mark === 'correct' ? entry.miss : 'correct';
+    if (entry.mark === 'correct') store.markSeen(deckId, name);
+    else store.unmarkSeen(deckId, name);
+    const label = showMark();
+    announceMark(`${name}: ${label}. Score: ${saveAndShowScore()}`);
+  });
+  const item = element('li', '', '');
+  item.append(row);
   return item;
 }
 
+function announceMark(text) {
+  const status = $('recap-status');
+  if (status) status.textContent = text; // missing only if an old copy of index.html was cached
+}
+
+function playAgain() {
+  if (!isResultsTap()) return;
+  if ($('menu')) startGame(game);
+  else goHome(); // an old copy of index.html was cached, with no other way to the menu
+}
+
 function goHome() {
+  starting = null;
   stopRound();
   sound.stop();
   leaveFullscreen();
@@ -743,8 +812,8 @@ window.addEventListener('keydown', (event) => {
 $('pause').addEventListener('click', pauseRound);
 $('resume').addEventListener('click', resumeRound);
 $('quit').addEventListener('click', goHome);
-$('again').addEventListener('click', () => {
-  // A tap meant for the last word must not press this button as it appears.
+$('again').addEventListener('click', playAgain);
+$('menu')?.addEventListener('click', () => {
   if (now() - resultsAt > RESULT_GUARD_MS) goHome();
 });
 
@@ -776,7 +845,7 @@ for (const button of document.querySelectorAll('[data-close]')) {
   button.addEventListener('click', () => button.closest('dialog').close());
 }
 
-startButton.addEventListener('click', startGame);
+startButton.addEventListener('click', () => startGame(chosenGame()));
 $('how').addEventListener('click', () => openDialog('how-dialog'));
 $('reset').addEventListener('click', () => openDialog('reset-dialog'));
 $('reset-yes').addEventListener('click', () => {
@@ -786,8 +855,8 @@ $('reset-yes').addEventListener('click', () => {
 });
 $('finished-yes').addEventListener('click', () => {
   $('finished-dialog').close();
-  store.resetSeen(deckSelect.value);
-  startGame();
+  store.resetSeen(finishedGame.deckId, namesIn(finishedGame.deckId));
+  startGame(finishedGame);
 });
 $('deck-retry').addEventListener('click', loadDecks);
 deckSelect.addEventListener('change', () => {

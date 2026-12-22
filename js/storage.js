@@ -1,4 +1,5 @@
 // Saved progress. Bad or missing data reads as empty, and nothing here throws.
+import { partnerOf, wordKey } from './words.js';
 
 const KEY = 'emilys-charades:v1';
 const SECONDS = [30, 60, 90];
@@ -73,6 +74,27 @@ function clean(raw) {
   return data;
 }
 
+/**
+ * The records after a round that ended with score `n`, worked out only from the records before it,
+ * so the score of a round can be corrected any number of times. Both are { best, bestEver }, 0 = none.
+ */
+export function recordsAfter(before, n) {
+  const score = cleanScore(n);
+  return { best: Math.max(before.best, score), bestEver: Math.max(before.bestEver, score) };
+}
+
+const readRecords = (data, deckId, seconds) => ({
+  best: (SECONDS.includes(seconds) && data.best.get(deckId)?.[seconds]) || 0,
+  bestEver: data.highScore,
+});
+
+function writeBest(data, deckId, seconds, best) {
+  const scores = { ...data.best.get(deckId), [seconds]: best };
+  if (!best) delete scores[seconds];
+  if (Object.keys(scores).length) data.best.set(deckId, scores);
+  else data.best.delete(deckId);
+}
+
 export function createStore(backend) {
   let unsaved = null; // latest data while writes are failing, so this session still works
 
@@ -96,6 +118,14 @@ export function createStore(backend) {
     }
   }
 
+  function removeSeen(data, deckId, words) {
+    if (!data.seen.has(deckId)) return;
+    const keys = new Set(words.map(wordKey));
+    const left = data.seen.get(deckId).filter((word) => !keys.has(wordKey(word)));
+    if (left.length) data.seen.set(deckId, left);
+    else data.seen.delete(deckId);
+  }
+
   const getSeen = (deckId) => [...(load().seen.get(deckId) ?? [])];
 
   return {
@@ -107,37 +137,49 @@ export function createStore(backend) {
       data.seen.set(deckId, [...words, word]);
       save(data);
     },
-    resetSeen(deckId) {
+    /** Takes back markSeen. */
+    unmarkSeen(deckId, word) {
       const data = load();
-      if (deckId === undefined) data.seen.clear();
-      else data.seen.delete(deckId);
+      removeSeen(data, deckId, [word]);
       save(data);
     },
+    /** All decks, or one: then `words`, the words of that deck, are freed in its partner too. */
+    resetSeen(deckId, words = []) {
+      const data = load();
+      if (deckId === undefined) data.seen.clear();
+      else {
+        data.seen.delete(deckId);
+        removeSeen(data, partnerOf(deckId), words);
+      }
+      save(data);
+    },
+    /** The words seen neither in this deck nor in its partner. */
     unseen(deckId, words) {
-      const seen = new Set(getSeen(deckId));
-      return words.filter((word) => !seen.has(word));
+      const { seen } = load();
+      const keys = new Set([deckId, partnerOf(deckId)].flatMap((id) => seen.get(id) ?? []).map(wordKey));
+      return words.filter((word) => !keys.has(wordKey(word)));
     },
     getHighScore: () => load().highScore,
-    getBest: (deckId, seconds) => (SECONDS.includes(seconds) && load().best.get(deckId)?.[seconds]) || 0,
+    getBest: (deckId, seconds) => readRecords(load(), deckId, seconds).best,
+    /** What a round can beat: the best for its deck and time, and the best ever. */
+    getRecords: (deckId, seconds) => readRecords(load(), deckId, seconds),
     // best: 'first' score for this deck and time, 'new' when it beats an earlier one, else null.
-    submitScore(deckId, seconds, n) {
-      const result = { best: null, bestEver: false };
-      if (!cleanScore(n)) return result;
+    // To correct the score of a round, pass the records from before that round again.
+    submitScore(deckId, seconds, n, before) {
       const data = load();
-      if (typeof deckId === 'string' && SECONDS.includes(seconds)) {
-        const scores = data.best.get(deckId) ?? {};
-        const previous = scores[seconds] ?? 0;
-        if (n > previous) {
-          data.best.set(deckId, { ...scores, [seconds]: n });
-          result.best = previous ? 'new' : 'first';
-        }
+      const now = readRecords(data, deckId, seconds);
+      const old = before ?? now;
+      const after = recordsAfter(old, n);
+      const hasBest = typeof deckId === 'string' && SECONDS.includes(seconds);
+      if (!hasBest) after.best = old.best;
+      if (after.best !== now.best || after.bestEver !== now.bestEver) {
+        if (hasBest) writeBest(data, deckId, seconds, after.best);
+        data.highScore = after.bestEver;
+        save(data);
       }
-      if (n > data.highScore) {
-        data.highScore = n;
-        result.bestEver = true;
-      }
-      if (result.best || result.bestEver) save(data);
-      return result;
+      let best = null;
+      if (after.best > old.best) best = old.best ? 'new' : 'first';
+      return { best, bestEver: after.bestEver > old.bestEver };
     },
     getSettings: () => ({ ...load().settings }),
     saveSettings(partial) {
