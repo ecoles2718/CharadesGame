@@ -1,0 +1,265 @@
+Severance | medium
+Normal People | medium
+Firefly | medium hard
+The West Wing | medium hard
+The Handmaid's Tale | easy medium
+Chernobyl | easy medium
+The Rings of Power | medium
+Home and Away | easy
+Daredevil | medium hard
+Lucifer | medium
+Bridgerton | easy medium
+Heartstopper | medium hard
+The Wire | medium hard
+Red Dwarf | easy medium
+Dad's Army | easy
+Jeopardy! | easy medium
+Deadwood | hard
+Mindhunter | medium hard
+Band of Brothers | medium hard
+The Prisoner | hard
+Taskmaster | easy
+House of the Dragon | easy
+Yellowjackets | medium hard
+Game of Thrones | easy
+The Flintstones | easy
+M*A*S*H | easy medium
+Gilmore Girls | medium hard
+Lupin | medium hard
+The Flash | medium
+Peep Show | medium hard
+Big Little Lies | hard
+Law & Order | medium
+Spaced | medium hard
+Desperate Housewives | medium hard
+Freaks and Geeks | hard
+The Dukes of Hazzard | medium hard
+Euphoria | medium
+Loki | medium
+Blackadder | easy medium
+Criminal Minds | medium
+Dexter | medium
+I Love Lucy | easy medium
+Adventure Time | medium hard
+MacGyver | easy medium
+Supernatural | easy medium
+The Good Wife | hard
+Wednesday | easy medium
+Beavis and Butt-Head | medium hard
+SpongeBob SquarePants | easy
+The Newsroom | hard
+Tiger King | medium
+CSI: Crime Scene Investigation | easy medium
+Pokémon | easy
+Little House on the Prairie | easy medium
+For All Mankind | hard
+The Bear | medium
+The White Lotus | medium hard
+Westworld | medium
+Fringe | hard
+The Marvelous Mrs. Maisel | medium hard
+Archer | medium
+Dallas | easy medium
+Stranger Things | easy
+The Simpsons | easy
+Outlander | medium hard
+South Park | easy
+Thunderbirds | easy
+The Vampire Diaries | medium
+Planet Earth | easy medium
+Everybody Loves Raymond | medium
+Poirot | easy medium
+The Walking Dead | easy
+Dawson's Creek | medium hard
+The Traitors | easy
+Line of Duty | medium
+The Crown | easy
+Little Britain | easy medium
+Grey's Anatomy | easy medium
+The OA | hard
+Sesame Street | easy
+Narcos | medium
+Derry Girls | medium
+How to Get Away with Murder | medium hard
+Mr. Bean | easy
+Community | medium hard
+Sex and the City | easy
+Buffy the Vampire Slayer | easy medium
+Sherlock | easy medium
+Luke Cage | medium hard
+13 Reasons Why | medium hard
+Magnum, P.I. | medium hard
+True Blood | medium hard
+The Fresh Prince of Bel-Air | easy
+The Golden Girls | easy medium
+Twin Peaks | medium
+Fawlty Towers | easy
+Coronation Street | easy
+Atlanta | hard
+Arrow | medium
+Mare of Easttown | hard
+Once Upon a Time | medium
+Friends | easy
+Top Gear | easy
+Glee | easy medium
+The Addams Family | easy
+The IT Crowd | easy medium
+Sabrina, the Teenage Witch | easy medium
+Breaking Bad | easy
+Six Feet Under | medium hard
+Jessica Jones | medium
+Hacks | hard
+Gossip Girl | medium
+Survivor | medium
+Starsky & Hutch | medium
+Charlie's Angels | easy medium
+Baywatch | easy
+The Mighty Boosh | medium hard
+The Morning Show | medium hard
+Knight Rider | easy medium
+The Boys | medium
+Lost in Space | medium hard
+Gavin & Stacey | easy
+Beverly Hills, 90210 | medium hard
+Broadchurch | medium
+Adolescence | medium
+Modern Family | easy medium
+Andor | medium hard
+Parks and Recreation | medium
+Mr. Robot | medium hard
+Abbott Elementary | medium hard
+It's Always Sunny in Philadelphia | medium
+Father Ted | easy medium
+MasterChef | easy
+Arcane | medium hard
+Yellowstone | medium
+Family Guy | easy
+Dark | medium hard
+Vikings | medium
+Quantum Leap | medium
+The Umbrella Academy | medium
+Married... with Children | medium
+Battlestar Galactica | medium hard
+The Apprentice | easy
+Ozark | medium
+Ted Lasso | easy medium
+WandaVision | medium
+The Office | easy
+Gotham | medium
+The Queen's Gambit | medium
+Person of Interest | medium hard
+The Twilight Zone | easy medium
+Heroes | medium
+The Americans | hard
+The Inbetweeners | easy medium
+Absolutely Fabulous | easy medium
+Sharp Objects | hard
+Smallville | medium
+The Muppet Show | easy
+Teletubbies | easy
+Doctor Who | easy
+Luther | medium hard
+Queer Eye | medium hard
+Full House | easy
+Succession | medium
+The Incredible Hulk | easy medium
+Only Fools and Horses | easy
+Skins | medium hard
+The Young Ones | medium hard
+Big Brother | easy
+Black Mirror | easy medium
+ER | easy medium
+24 | easy medium
+Downton Abbey | easy
+Sex Education | medium
+The Good Place | medium
+The Great British Bake Off | easy
+The O.C. | medium
+Neighbours | easy
+How I Met Your Mother | easy medium
+Happy Days | easy medium
+Dead to Me | hard
+Reacher | medium
+The Punisher | medium hard
+Prison Break | medium
+Pretty Little Liars | medium
+Money Heist | medium
+Bob's Burgers | medium
+Lost | easy
+This Is Us | medium
+NCIS | easy medium
+Happy Valley | medium hard
+The Sopranos | easy medium
+Silicon Valley | medium hard
+The Last of Us | easy medium
+Watchmen | medium hard
+Futurama | medium
+Peacemaker | medium hard
+Boardwalk Empire | medium hard
+Monty Python's Flying Circus | medium
+Love Island | easy
+Riverdale | medium
+Call the Midwife | medium
+Sons of Anarchy | medium hard
+House | easy medium
+The Brady Bunch | easy medium
+King of the Hill | medium hard
+Scooby-Doo, Where Are You! | easy
+Fargo | medium hard
+Star Trek | easy
+30 Rock | medium
+Who Wants to Be a Millionaire? | easy
+Squid Game | easy
+RuPaul's Drag Race | medium
+Miami Vice | medium hard
+EastEnders | easy
+That '70s Show | medium hard
+Orange Is the New Black | medium hard
+Homeland | medium
+Wonder Woman | easy medium
+The Vicar of Dibley | easy medium
+Veep | medium hard
+Killing Eve | medium
+Frasier | medium
+BoJack Horseman | medium hard
+New Girl | medium
+Arrested Development | medium hard
+Bluey | easy
+Schitt's Creek | medium
+Suits | medium
+Midsomer Murders | easy medium
+Curb Your Enthusiasm | medium hard
+Better Call Saul | medium
+The Witcher | easy medium
+The Mandalorian | easy medium
+Only Murders in the Building | medium hard
+American Dad! | medium hard
+Cheers | easy medium
+The Jetsons | medium
+Malcolm in the Middle | medium
+Columbo | medium hard
+Murder, She Wrote | medium
+Black Sails | hard
+Avatar: The Last Airbender | easy medium
+Brooklyn Nine-Nine | medium
+Two and a Half Men | medium
+The Thick of It | hard
+House of Cards | medium hard
+Fallout | medium
+Scrubs | medium
+The Big Bang Theory | easy
+The Leftovers | hard
+Rick and Morty | easy medium
+Shogun | medium hard
+Slow Horses | medium hard
+Mad Men | easy medium
+Seinfeld | easy medium
+Baby Reindeer | medium hard
+Peaky Blinders | easy medium
+Xena: Warrior Princess | medium hard
+The Expanse | hard
+The X-Files | easy medium
+True Detective | medium hard
+Black Books | hard
+Fleabag | medium
+The A-Team | easy medium

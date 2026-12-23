@@ -26,6 +26,14 @@
       setTheme(saved);
     })();
   </script>
+  <script>
+    // A new version that takes over before app.js has started: some files can be of the version before it.
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!window.hasStarted) location.reload();
+      });
+    }
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -38,7 +46,7 @@
 
   <main id="home" class="screen home">
     <header class="home-head">
-      <h1><span class="shimmer">Emily's</span> Charades!</h1>
+      <h1 id="home-title" tabindex="-1"><span class="shimmer">Emily's</span> Charades!</h1>
       <p id="high-score" class="high-score">&nbsp;</p>
       <p id="best-ever" class="best-ever" hidden></p>
     </header>

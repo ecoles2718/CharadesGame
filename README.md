@@ -38,9 +38,10 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 
 **Decks**
 
-- 41 decks, in groups in the menu:
+- 65 decks, in groups in the menu:
   - **Your originals** and **Claude versions**: Characters, D&D, Harder Science, Movies, Science, TV Shows,
     Video Game Characters and Video Games, each with a bigger "Claude" version.
+  - **Claude: Easy**, **Medium** and **Hard**: every Claude deck split by difficulty. Some words are in two of them.
   - **Pictures**: Movie Scenes, Video Game Scenes, Emoji Movies, Book Covers, Silly Scenes, Flags and Famous Art.
   - **New ways to play**: Act It Out, Do It Like..., Don't Say It, Sounds Only, Hum It and Movie Quotes.
   - **New topics**: Animals, Food & Drink, Music Stars, Famous People, Animated Films, Myths & Monsters,
@@ -50,8 +51,10 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
   deck, the game offers to reset just that one.
 - **Mix decks**, at the end of the deck list, plays two or more decks as one. Each deck comes up equally often,
   a word that is in several decks comes up once, and each mix has its own high scores.
+- In a mix, each card says which deck it is from and, if the decks are played differently, how to play it.
 - Skipped words, and the one showing when the time runs out, come up again in a later round.
-- A word guessed in a deck does not come up in its matching one either, such as Movies and Claude Movies.
+- A word guessed in a deck does not come up in its matching ones either, such as Movies, Claude Movies and
+  Claude Movies (Easy).
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
 - **Edit decks** on the main menu: make your own decks, and add or remove words in any deck. Removed words can be put back.
   These changes stay on that phone only.
@@ -61,7 +64,7 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 
 **The app**
 
-- Installs from a link, works offline, and updates itself when you are online. The pictures (about 11 MB) are
+- Installs from a link, works offline, and updates itself when you are online, but never during a round. The pictures (about 11 MB) are
   fetched in the background after the first visit; with data saving on, only when they are played.
 - Dark mode switch on the main menu. Until you use it, the game follows the phone's setting.
 - Remembers your last deck and time.
@@ -95,12 +98,24 @@ This adds a deck for everyone. For one on your phone only, use **Edit decks** in
    start with `own-`.
    - `group` is the heading that the deck is under in the menu. A new name makes a new group.
    - `how` is optional: how to play this deck, in one sentence of at most 90 characters.
+   - `tag` is optional: the same in two to five words, for the cards in a mix.
+   - `level` is optional, see below.
    - `pictures` is optional: a folder in `pictures/`, see below.
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
+4. Run `node tools/update-version.mjs`.
+
+**Run that tool after every change to the game**, and commit what it writes: phones only fetch a new version when
+`sw.js` has a new hash in it. It needs only Node, and the tests fail if you forget it.
 
 To change the words in a deck, edit its file. Words you have seen are remembered by name,
-so a renamed word counts as new. A deck with the id `claude-animals` matches `animals`: a word seen in one
-counts as seen in the other.
+so a renamed word counts as new. The decks `animals`, `claude-animals` and `claude-animals-easy`, `-medium` and `-hard`
+are a family: a word seen in one counts as seen in all of them.
+
+### Easy, medium and hard
+
+A deck with `"file": "claude-movies.txt", "level": "easy"` has some of the words in that file. Which ones is in
+`decks/levels/claude-movies.txt`, with a line for every word of the deck in the same order, such as `Jaws | easy`,
+or `Alien | easy medium` for a word that is in two levels. After changing a word in a Claude deck, change it there too.
 
 ### Pictures for a deck
 
@@ -109,7 +124,7 @@ is the one on the card in lower case, without accents and apostrophes, and with 
 a letter or a number: `Côte d'Ivoire` is `cote-divoire.webp`.
 
 - Use WebP files of at most 960 × 640 pixels and 90 KB; 15 to 40 KB is usual.
-- After every change in `pictures/`, run `node tools/make-list.mjs` (it needs only Node). It writes
+- After every change in `pictures/`, run `node tools/update-version.mjs` too. It also writes
   `pictures/list.json`, by which phones notice which pictures are new or changed, and fetch only those.
   Pictures do not go in `FILES` in `sw.js`.
 - The tests check that every card has its picture and that the list is up to date.
@@ -149,3 +164,9 @@ Then open <http://localhost:8000/>.
 ## Run the tests
 
     node --test
+
+and, in a real browser, if you have [Playwright](https://playwright.dev) installed:
+
+    node tests/browser/smoke.mjs
+
+GitHub runs both on every push and pull request.

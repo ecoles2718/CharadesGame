@@ -5,7 +5,7 @@ import {
   BACKUP_KEY, DECKS_KEY, LIMITS, addWord, cleanText, createDeckStore, deleteDeck, isOwnDeck, matches, newDeck, putBack,
   removeWord, renameDeck, searchText, wordsOf,
 } from '../js/decks.js';
-import { partnerOf } from '../js/words.js';
+import { familyOf } from '../js/words.js';
 
 const card = (name, detail = null) => ({ name, detail });
 const FILE = [card('Jaws', 'Directed by S'), card('Up'), card('Amélie', 'France')];
@@ -113,8 +113,8 @@ test('own decks: made, renamed and deleted, with an id that stays and fits no ot
   assert.equal(ids.size, 200);
   for (const id of ids) {
     assert.ok(isOwnDeck(id), id);
-    assert.ok(id !== 'mix' && !builtIn.some((deck) => deck.id === id || partnerOf(deck.id) === id));
-    assert.ok(!ids.has(partnerOf(id)));
+    assert.ok(id !== 'mix' && !builtIn.some((deck) => deck.id === id || familyOf(deck.id).includes(id)));
+    assert.equal(familyOf(id).filter((other) => ids.has(other)).length, 1);
   }
   assert.ok(builtIn.every((deck) => !isOwnDeck(deck.id)));
   const [id] = ids;

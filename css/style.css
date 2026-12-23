@@ -103,7 +103,7 @@ button, select, input { font: inherit; color: inherit; touch-action: manipulatio
   margin: 0 auto;
 }
 .home-head { text-align: center; }
-h1 { font-size: clamp(2rem, 9vmin, 3.5rem); line-height: 1.15; font-weight: 800; }
+h1 { font-size: clamp(2rem, 9vmin, 3.5rem); line-height: 1.15; font-weight: 800; outline: none; }
 .high-score { margin-top: .25rem; font-size: 1.25rem; }
 .best-ever { font-size: .9375rem; }
 
@@ -255,8 +255,31 @@ select:disabled { opacity: .55; }
 .timer { border-radius: 99px; }
 .timer.low { background: var(--orange); color: var(--ink); font-weight: 700; }
 
+/* What a card in a mix asks for: in the corner beside the timer, or above the text of a card with a picture. */
+.card-label {
+  --room: calc(50vw - 7rem - var(--safe-l)); /* half the screen without the timer */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+}
+.hud-top > .card-label {
+  position: absolute;
+  top: calc(.5rem + var(--safe-t));
+  left: calc(1.25rem + var(--safe-l));
+  max-width: var(--room);
+  height: 52px;
+  text-align: left;
+}
+/* card-view.js sets --length, the number of characters. */
+.card-rule { font-size: clamp(1rem, var(--room) / (var(--length, 12) * .64), 1.5rem); font-weight: 700; text-wrap: balance; }
+.card-deck { overflow: hidden; font-size: .8125rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.card-deck:only-child { font-size: .9375rem; white-space: normal; }
+.card-text .card-label { --room: 168px; margin-bottom: .4rem; overflow-wrap: anywhere; }
+.card-text .card-deck { white-space: normal; }
+
 .word-box { position: relative; min-width: 0; min-height: 0; }
-.card { /* app.js sets its font size to the largest that fits */
+.card { /* card-view.js sets its font size to the largest that fits */
   position: absolute;
   left: 0;
   right: 0;
@@ -295,7 +318,7 @@ select:disabled { opacity: .55; }
 .rating svg { width: .95em; height: .95em; }
 .rating small { font-size: .65em; font-weight: 600; }
 
-/* A card with a picture: app.js places the picture and the text. The picture can use the whole height, */
+/* A card with a picture: card-view.js places the picture and the text. The picture can use the whole height, */
 .with-picture { grid-template-columns: minmax(0, 1fr); padding-left: calc(.6rem + var(--safe-l)); padding-right: calc(.6rem + var(--safe-r)); }
 .with-picture .word-box { grid-area: 1 / 1 / -1 / -1; }
 .with-picture .hud-top { grid-area: 1 / 1; }
@@ -725,6 +748,7 @@ select:disabled { opacity: .55; }
   .actions-row { flex-wrap: wrap; }
   .theme-switch { position: static; align-self: center; }
   .hud { padding-bottom: calc(3.25rem + var(--safe-b)); }
+  .hud-top > .card-label { --room: 80vw; position: static; order: 1; height: auto; margin-top: .4rem; text-align: center; }
   .results { flex-direction: column; }
   /* Shares of the height that do not depend on the text, so a changed mark never moves the list. */
   .result-main { flex: 0 0 48%; justify-content: center; width: 100%; }

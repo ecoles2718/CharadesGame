@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupDecks, howOf } from '../js/groups.js';
+import { NORMAL_TAG, groupDecks, howOf, labelsOf } from '../js/groups.js';
 
 const deck = (id, group, how) => ({ id, group, how });
 const shape = (decks) => groupDecks(decks).map(({ name, decks: list }) => `${name}: ${list.map(({ id }) => id).join()}`);
@@ -21,4 +21,19 @@ test('several decks have a rule of play only if it is the same for all', () => {
   assert.equal(howOf([deck('a', 'One', 'Hum it.'), deck('b')]), '', 'one has none');
   assert.equal(howOf([deck('a')]), '');
   assert.equal(howOf([]), '');
+});
+
+test('in a mix, every card says its deck, and how to play it if that is not the same for all', () => {
+  const hum = { id: 'hum', name: 'Hum It', how: 'Hum the tune. No lyrics!', tag: 'Hum only' };
+  const act = { id: 'act', name: 'Act It', how: 'Just act.' };
+  const plain = { id: 'plain', name: 'Animals' };
+  const other = { id: 'other', name: 'Jobs' };
+  assert.deepEqual([...labelsOf([hum, act, plain])], [
+    ['hum', { name: 'Hum It', rule: 'Hum only' }],
+    ['act', { name: 'Act It', rule: 'Just act.' }],
+    ['plain', { name: 'Animals', rule: NORMAL_TAG }],
+  ]);
+  assert.deepEqual([...labelsOf([plain, other])], [['plain', { name: 'Animals', rule: '' }], ['other', { name: 'Jobs', rule: '' }]]);
+  assert.equal(labelsOf([hum, { ...hum, id: 'hum2' }]).get('hum2').rule, '');
+  assert.equal(labelsOf([hum]).size, 0, 'one deck: its rule is on the menu');
 });

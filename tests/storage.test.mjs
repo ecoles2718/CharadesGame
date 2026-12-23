@@ -428,7 +428,7 @@ test('corrections work for the session when storage is blocked', () => {
   assert.deepEqual(store.getSeen('movies'), []);
 });
 
-// --- Seen words, taken back and shared by a pair of decks
+// --- Seen words, taken back and shared by a family of decks
 
 test('unmarkSeen takes back one word, and an unknown one is ignored', () => {
   const backend = fakeBackend();
@@ -443,28 +443,36 @@ test('unmarkSeen takes back one word, and an unknown one is ignored', () => {
   assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, {});
 });
 
-test('a word seen in one deck of a pair counts in the other, but not in any third deck', () => {
+test('a word seen in one deck of a family counts in all of it, but not in any other deck', () => {
   const backend = fakeBackend();
   const store = createStore(backend);
   store.markSeen('movies', 'Ocean’s Eleven');
   store.markSeen('claude-movies', 'GHOST');
-  const words = ["Ocean's Eleven", 'Ghost', 'Jaws'];
-  assert.deepEqual(store.unseen('movies', words), ['Jaws']);
-  assert.deepEqual(store.unseen('claude-movies', words), ['Jaws']);
-  for (const id of ['dnd', 'claude-dnd']) assert.deepEqual(store.unseen(id, words), words);
-  assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, { movies: ['Ocean’s Eleven'], 'claude-movies': ['GHOST'] });
+  store.markSeen('claude-movies-hard', 'Alien');
+  const words = ["Ocean's Eleven", 'Ghost', 'Alien', 'Jaws'];
+  for (const id of ['movies', 'claude-movies', 'claude-movies-easy', 'claude-movies-medium', 'claude-movies-hard']) {
+    assert.deepEqual(store.unseen(id, words), ['Jaws'], id);
+  }
+  for (const id of ['dnd', 'claude-dnd', 'claude-dnd-easy']) assert.deepEqual(store.unseen(id, words), words);
+  assert.deepEqual(JSON.parse(backend.items.get(KEY)).seen, {
+    movies: ['Ocean’s Eleven'], 'claude-movies': ['GHOST'], 'claude-movies-hard': ['Alien'],
+  }, 'saved under the deck that was played');
 });
 
-test('resetting a finished deck frees all its words and leaves the other words of its partner', () => {
+test('resetting a finished deck frees all its words and leaves the other words of its family', () => {
   const store = createStore(fakeBackend());
   const small = ['Jaws', 'Ghost'];
   store.markSeen('movies', 'Jaws');
   for (const word of ['ghost', 'Alien', 'Up']) store.markSeen('claude-movies', word);
+  for (const word of ['GHOST', 'Heat']) store.markSeen('claude-movies-easy', word);
   store.markSeen('dnd', 'Ghost');
   assert.deepEqual(store.unseen('movies', small), []);
   store.resetSeen('movies', small);
   assert.deepEqual(store.unseen('movies', small), small);
   assert.deepEqual(store.getSeen('claude-movies'), ['Alien', 'Up']);
+  assert.deepEqual(store.getSeen('claude-movies-easy'), ['Heat']);
+  store.resetSeen('claude-movies-easy', ['Heat', 'Up']);
+  assert.deepEqual(store.getSeen('claude-movies'), ['Alien']);
   assert.deepEqual(store.getSeen('dnd'), ['Ghost']);
 });
 

@@ -2,12 +2,10 @@
 import {
   LIMITS, addWord, deleteDeck, isOwnDeck, matches, newDeck, putBack, removeWord, renameDeck, searchText, wordsOf,
 } from './decks.js';
+import { $, element, now } from './dom.js';
 import { OWN_GROUP, groupDecks } from './groups.js';
 import { PROBLEMS, createPhotoUi, hasPhotoParts } from './photo-ui.js';
 
-const $ = (id) => document.getElementById(id);
-const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
-const now = () => performance.now();
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 const byName = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 
@@ -425,6 +423,8 @@ export function createDeckUi(store, app) {
   return {
     open,
     back,
+    /** True while something typed or a photo would be lost if the app was closed. */
+    isBusy: () => Boolean($('word-name').value || $('word-detail').value || photoUi?.chosen() || photoUi?.isWorking()),
     /** Shows changes from elsewhere: decks that have loaded, or another window. */
     refresh() {
       if ($('edit').hidden) return;

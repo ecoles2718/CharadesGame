@@ -1,9 +1,7 @@
 // Adding photos to words: choosing and shrinking them, and the dialog that shows one. The rules live in photos.js.
+import { $, element, keepData } from './dom.js';
 import { MAX_SIDE } from './photos.js';
 import { shrunkSize } from './pictures.js';
-
-const $ = (id) => document.getElementById(id);
-const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
 
 const QUALITY = 0.85;
 const CAMERA = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -18,9 +16,12 @@ export const PROBLEMS = {
 
 const toBlob = (canvas, type) => new Promise((resolve) => { canvas.toBlob(resolve, type, QUALITY); });
 
+let working = 0; // photos being made smaller
+
 /** A smaller copy, the right way up and without the place and time that a camera adds. Null if it is no picture. */
 async function shrink(file) {
   const url = URL.createObjectURL(file);
+  working++;
   try {
     const image = new Image();
     image.src = url;
@@ -39,6 +40,7 @@ async function shrink(file) {
   } catch {
     return null;
   } finally {
+    working--;
     URL.revokeObjectURL(url);
   }
 }
@@ -52,7 +54,6 @@ export function createPhotoUi({ photos, say, openDialog }) {
   const formButton = $('word-photo');
   let onPick = null;
   let onDialog = null; // { change, remove } for the photo in the dialog
-  let hasAsked = false;
 
   function pick(isMany, callback) {
     onPick = callback;
@@ -79,15 +80,10 @@ export function createPhotoUi({ photos, say, openDialog }) {
   }
   $('photo-dialog').addEventListener('close', () => $('photo-large').removeAttribute('src'));
 
-  /** Saves a photo and tells the browser that what is stored here matters. Gives the problem, or null. */
+  /** Gives the problem, or null. */
   async function save(deckId, name, photo) {
     const problem = await photos.save(deckId, name, photo);
-    if (!problem && !hasAsked) {
-      hasAsked = true;
-      try {
-        await navigator.storage?.persist?.();
-      } catch { /* refused: it is still saved */ }
-    }
+    if (!problem) keepData();
     return problem;
   }
 
@@ -214,6 +210,8 @@ export function createPhotoUi({ photos, say, openDialog }) {
     /** The photo chosen for the new word, or null. */
     chosen: () => current?.photo ?? null,
     isBusy: () => isBusy,
+    /** True while a photo is being made ready to be saved. */
+    isWorking: () => working > 0,
     /** The word was added: on to the next photo, if more were chosen. */
     used: next,
     reset,

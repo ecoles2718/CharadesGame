@@ -104,3 +104,28 @@ test('photos leave the saved decks as they were, so every version of the game ca
   assert.equal(map.get(DECKS_KEY), before);
   assert.deepEqual([...map.keys()], [DECKS_KEY], 'no backup was needed');
 });
+
+test('a photo that is removed while the list is loading is gone from the list too', async () => {
+  const backend = memory();
+  const photos = createPhotoStore(backend);
+  await photos.save('own-a', 'dog', photo('dog'));
+  await photos.save('own-a', 'cat', photo('cat'));
+  const { keys } = backend;
+  backend.keys = async () => {
+    const found = await keys();
+    await new Promise((resolve) => { setTimeout(resolve, 5); });
+    return found;
+  };
+  const loading = photos.load();
+  await Promise.resolve();
+  assert.ok(photos.isBusy());
+  const taken = photos.take('own-a', 'dog');
+  await loading;
+  assert.ok(!photos.has('own-a', 'dog'));
+  assert.ok(photos.has('own-a', 'cat'));
+  assert.equal(await (await taken).text(), 'dog');
+  assert.ok(!photos.isBusy());
+  await photos.save('own-a', 'dog', await taken);
+  await photos.load();
+  assert.ok(photos.has('own-a', 'dog'), 'and back after an undo');
+});

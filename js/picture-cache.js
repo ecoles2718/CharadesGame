@@ -32,7 +32,7 @@ export function planFill(list, cachedUrls, base) {
   return { missing, gone };
 }
 
-/** The first 10 hex digits of the SHA-256, as in tools/make-list.mjs. */
+/** The first 10 hex digits of the SHA-256, as in tools/update-version.mjs. */
 export async function shortHash(data) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
   return [...digest.slice(0, 5)].map((byte) => byte.toString(16).padStart(2, '0')).join('');

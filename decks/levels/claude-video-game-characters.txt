@@ -1,0 +1,400 @@
+Ashe | medium
+Blade | easy medium
+Roadhog | medium
+Talon | hard
+Geralt of Rivia | easy
+Captain Falcon | medium
+Nick Fury | easy
+Baine Bloodhoof | hard
+Ambessa | hard
+Sona | hard
+Gnar | hard
+Bayonetta | medium
+Torbjörn | medium
+Blanka | easy medium
+Genji | easy medium
+Groot | easy
+Loki | easy
+Garen | medium
+Sam Fisher | medium
+Chun-Li | easy
+Sub-Zero | easy medium
+Master Chief | easy
+Luke Cage | medium
+Pyramid Head | medium
+Kazuma Kiryu | medium hard
+Akali | hard
+Kitty Pryde | medium
+Ekko | medium
+Elektra | easy medium
+Silver Surfer | easy medium
+Wong | medium
+C’Thun | hard
+Xayah | hard
+John Marston | medium
+Doctor Doom | easy medium
+Muradin Bronzebeard | hard
+Vi | medium
+Shuri | easy medium
+Lilith | hard
+Gul’dan | hard
+Turalyon | hard
+Soldier: 76 | medium hard
+Spider-Man | easy
+Miss Fortune | medium
+Sett | hard
+Ornn | hard
+Kratos | easy
+Karlach | hard
+Caitlyn | medium
+Iron Fist | medium
+Durotan | hard
+Duke Nukem | medium
+Namor | medium
+Widowmaker | medium
+Emma Frost | medium
+Nozdormu | hard
+Mauga | hard
+Xal’atath | hard
+Lae’zel | medium hard
+Jill Valentine | easy medium
+Jigglypuff | easy
+Twisted Fate | hard
+Viego | hard
+Nebula | easy medium
+Freddy Fazbear | easy medium
+Garrosh Hellscream | medium hard
+Rocket Raccoon | easy medium
+Lifeweaver | hard
+Hornet | medium hard
+Vayne | hard
+Shang-Chi | medium
+Nova | hard
+Sandman | easy medium
+Cairne Bloodhoof | hard
+Junkrat | medium
+Hulk | easy
+Brann Bronzebeard | hard
+Lara Croft | easy
+Mewtwo | easy
+Black Widow | easy
+Johnny Silverhand | medium
+Rogue | easy medium
+Aloy | easy medium
+Psylocke | medium
+Quicksilver | easy medium
+Valeera Sanguinar | hard
+Draven | hard
+Alucard | medium
+Mercy | easy medium
+Orisa | medium
+Spider-Gwen | hard
+Kel’Thuzad | medium hard
+Niko Bellic | medium
+Handsome Jack | medium hard
+N’Zoth | hard
+Yone | hard
+Anduin Wrynn | hard
+Ysera | hard
+Ragnaros | medium hard
+Kael’thas Sunstrider | hard
+Darius | medium hard
+Ana | medium
+Rammus | hard
+Heimdall | medium
+Iceman | easy medium
+Zul’jin | hard
+Gelbin Mekkatorque | hard
+Red Skull | medium
+Isabelle | easy medium
+Winter Soldier | easy medium
+Master Yi | medium hard
+Sombra | medium
+Kai’Sa | medium hard
+Queen Azshara | hard
+Dante | medium
+Jhin | hard
+Sylvanas Windrunner | medium
+Moon Knight | medium
+Valkyrie | hard
+Anub’arak | hard
+Azir | hard
+Evelynn | hard
+Princess Zelda | easy
+Agent 47 | medium
+Lulu | hard
+Ahri | medium hard
+Maiev Shadowsong | hard
+Black Cat | medium
+Daredevil | easy
+Vol’jin | hard
+Riven | hard
+Tom Nook | easy medium
+Wheatley | easy medium
+Rumble | medium hard
+Leon S. Kennedy | easy medium
+Creeper | easy
+Captain Marvel | easy
+Donkey Kong | easy
+Aatrox | hard
+Camille | hard
+Magneto | easy
+Winston | medium hard
+Medivh | hard
+Cenarius | hard
+Gambit | medium
+Zed | medium hard
+Warwick | hard
+Jeff the Land Shark | hard
+Rengar | hard
+Ezio Auditore | easy medium
+Jean Grey | medium
+Snorlax | easy
+Jax | hard
+Waluigi | easy medium
+Lor’themar Theron | hard
+Katarina | medium hard
+Graves | hard
+Deathwing | hard
+Sans | medium
+Ms. Marvel | medium hard
+Sargeras | hard
+Raiden | medium
+Kindred | hard
+Hela | easy medium
+Ada Wong | medium
+Scarlet Witch | easy medium
+Chen Stormstout | hard
+Joel | medium
+Wolverine | easy
+Gordon Freeman | easy medium
+Hanzo | easy medium
+Captain America | easy
+Mantis | easy medium
+Samus Aran | easy medium
+Pikachu | easy
+War Machine | easy medium
+Grommash Hellscream | hard
+Venture | medium hard
+Symmetra | medium
+Swain | hard
+Astarion | medium
+Aurelion Sol | hard
+Magni Bronzebeard | hard
+Solaire of Astora | medium hard
+Goro Majima | hard
+Kirby | easy
+Leona | medium hard
+Edwin VanCleef | hard
+Cyclops | easy medium
+Kled | hard
+Samira | hard
+Lady Dimitrescu | medium
+Enderman | easy
+Cortana | easy medium
+Invisible Woman | easy medium
+Heihachi Mishima | hard
+Doomfist | medium
+Yrel | medium hard
+Vault Boy | easy medium
+Malphite | medium hard
+Johnny Cage | easy medium
+Doctor Strange | easy
+Hazard | hard
+Leeroy Jenkins | medium
+Tracer | medium
+Commander Shepard | medium
+Yennefer | medium
+Nathan Drake | easy medium
+Volibear | medium hard
+Mei | medium
+Uther the Lightbringer | medium hard
+Gangplank | hard
+Lee Sin | hard
+Zarya | medium
+Malenia | medium hard
+Moira | hard
+Apocalypse | medium
+Drax | easy medium
+Sephiroth | easy medium
+Junker Queen | medium hard
+Scorpion | easy medium
+Singed | hard
+Viktor | hard
+Jayce | hard
+Thanos | easy
+Doctor Octopus | easy medium
+Ganondorf | easy medium
+Odin | hard
+Human Torch | easy medium
+Sora | hard
+Arthas Menethil | medium
+Zoe | hard
+Pharah | easy medium
+Juggernaut | easy medium
+Kingpin | easy medium
+Gamora | easy medium
+GLaDOS | easy medium
+Iron Man | easy
+M.O.D.O.K. | medium
+Mystique | easy medium
+Trevor Philips | medium
+Rakan | hard
+Hawkeye | easy
+Professor X | easy
+Shen | hard
+Deadpool | easy
+Tryndamere | hard
+Knuckles | easy medium
+Reinhardt | medium
+Kayn | medium hard
+Senna | hard
+Cloud Strife | easy medium
+Falcon | medium
+Archimonde | hard
+Marcus Fenix | hard
+D.Va | medium
+Braum | medium
+Sonic | easy
+Ner’zhul | hard
+Nunu & Willump | medium hard
+Sigma | hard
+Dr. Eggman | medium
+Nasus | hard
+Cable | hard
+Jessica Jones | medium
+Agatha Harkness | medium hard
+Khadgar | hard
+Jubilee | medium hard
+Irelia | hard
+Venom | easy
+Rhino | easy medium
+Mega Man | easy medium
+Yuumi | medium hard
+Atreus | medium
+Link | easy
+The Thing | easy
+Liu Kang | hard
+Twitch | hard
+Seraphine | hard
+Pac-Man | easy
+Cho’Gath | hard
+Arthur Morgan | medium
+Genn Greymane | hard
+Blitzcrank | hard
+Fiddlesticks | hard
+She-Hulk | easy medium
+Varian Wrynn | medium hard
+Zenyatta | medium hard
+Miles Morales | easy medium
+Mister Fantastic | easy medium
+Ant-Man | easy
+Thrall | medium hard
+Nightcrawler | easy medium
+Guile | medium
+Cassidy | medium hard
+Bolvar Fordragon | hard
+Black Panther | easy
+Thresh | medium
+Tifa Lockhart | medium
+Tyrande Whisperwind | hard
+Bowser | easy
+Shadowheart | medium
+Squirrel Girl | medium hard
+Carnage | medium
+Garrus Vakarian | hard
+Mario | easy
+Solid Snake | easy medium
+Freja | hard
+Bastion | medium hard
+Killmonger | medium
+Velen | hard
+Steve | easy
+M. Bison | medium
+Mordekaiser | hard
+Sarah Kerrigan | medium
+Mannoroth | hard
+Claptrap | medium
+Cuphead | easy medium
+Charizard | easy
+Punisher | easy medium
+Jaina Proudmoore | medium hard
+Green Goblin | easy
+Rexxar | hard
+Varok Saurfang | hard
+Jin Sakai | hard
+Luigi | easy
+Echo | hard
+Soraka | hard
+Headcrab | hard
+Morgana | hard
+Storm | easy medium
+Vision | easy medium
+Illidan Stormrage | medium
+Ryu | easy medium
+Malfurion Stormrage | hard
+Colossus | easy medium
+Wasp | medium
+Orgrim Doomhammer | hard
+Kil’jaeden | hard
+Annie | hard
+Tails | easy
+Albert Wesker | hard
+Chromie | hard
+Wrecking Ball | medium hard
+Lady Vashj | hard
+Yasuo | medium
+Sabretooth | medium
+Heimerdinger | medium hard
+Ellie | medium
+Big Daddy | medium hard
+Toad | easy
+Teemo | medium
+Ziggs | medium hard
+Doom Slayer | easy medium
+Nefarian | hard
+Beast | easy medium
+Gazlowe | hard
+Syndra | hard
+Alleria Windrunner | hard
+Nidalee | hard
+Aerith Gainsborough | medium hard
+Ghost Rider | easy medium
+Lucian | hard
+Onyxia | hard
+Ramattra | hard
+Amumu | medium hard
+Kiriko | medium hard
+Mysterio | easy medium
+Wario | easy
+Princess Peach | easy
+Baptiste | hard
+Phoenix Wright | medium hard
+Crash Bandicoot | easy
+Spyro | easy
+Tristana | hard
+Aphelios | hard
+Hogger | hard
+Lúcio | hard
+Howard the Duck | medium hard
+Yogg-Saron | hard
+Ezreal | medium hard
+Bard | hard
+Illari | hard
+Yelena Belova | hard
+Thor | easy
+Lux | medium
+Brigitte | medium hard
+Veigar | medium hard
+Alexstrasza | hard
+Reaper | medium
+Yoshi | easy
+Ultron | easy medium
+Jinx | medium
+Tirion Fordring | medium hard
+Juno | medium hard
+Sojourn | hard
+Ciri | medium
+Galactus | medium
+Pyke | medium hard
+Star-Lord | medium

@@ -1,0 +1,421 @@
+The Graduate | medium
+Sinners | medium
+Misery | medium
+The Green Mile | easy medium
+Poor Things | medium
+Moulin Rouge! | medium
+Wicked | easy
+Another Earth | hard
+Rocky | easy
+Schindler's List | medium
+Big | easy medium
+Moon | medium
+City of God | medium
+Drive My Car | hard
+Lawrence of Arabia | easy medium
+The Truman Show | easy
+John Wick | medium
+The Social Network | medium
+The Green Knight | medium hard
+Chungking Express | hard
+Us | medium
+The Grand Budapest Hotel | medium
+Bohemian Rhapsody | easy
+The Matrix | easy
+Force Majeure | hard
+It's a Wonderful Life | easy medium
+The Descent | medium hard
+The Platform | hard
+Tangerine | hard
+Planet of the Apes | easy
+The Notebook | easy medium
+Call Me by Your Name | medium
+Battle Royale | medium hard
+1917 | medium
+The Wind Rises | hard
+Psycho | easy
+Shaolin Soccer | hard
+Shoplifters | hard
+Night of the Living Dead | medium
+A Clockwork Orange | medium
+Scarface | easy medium
+Good Bye, Lenin! | hard
+Braveheart | easy
+A Ghost Story | hard
+The Pianist | medium hard
+Weathering with You | hard
+Back to the Future | easy
+The Lighthouse | medium hard
+Monty Python and the Holy Grail | medium
+Thelma & Louise | easy medium
+Home Alone | easy
+I Saw the Devil | hard
+The Prestige | medium
+Spotlight | medium
+The Good, the Bad and the Ugly | easy medium
+The Shining | easy
+La Dolce Vita | hard
+Titane | hard
+The King's Speech | medium
+Nightcrawler | medium
+Another Round | hard
+Talk to Me | hard
+Decision to Leave | hard
+Shrek | easy
+Gone with the Wind | easy
+Beetlejuice | medium
+The Aviator | easy medium
+Breathless | hard
+Tokyo Godfathers | hard
+Requiem for a Dream | medium hard
+Amélie | medium
+The Wicker Man | medium hard
+Apocalypse Now | easy medium
+The Incredibles | easy
+The Fellowship of the Ring | easy
+Superbad | medium
+Men in Black | easy
+The Whale | medium
+Anatomy of a Fall | hard
+Mary Poppins | easy
+The Birds | easy medium
+Blade Runner | easy medium
+The Breakfast Club | medium
+The 400 Blows | hard
+Princess Mononoke | medium hard
+Past Lives | hard
+Life of Pi | medium
+12 Angry Men | medium
+The Silence of the Lambs | easy medium
+Ben-Hur | medium
+The Jungle Book | easy medium
+Memories of Murder | hard
+Mamma Mia! | easy
+Zodiac | medium
+Halloween | medium
+Argo | medium
+Black Panther | easy
+The Handmaiden | medium hard
+Coco | easy
+Coraline | easy medium
+Belle | hard
+Labyrinth | medium
+The Big Short | medium
+Little Miss Sunshine | easy medium
+Raiders of the Lost Ark | easy
+The Others | medium hard
+Rear Window | medium
+Wild Tales | hard
+Coherence | hard
+Ferris Bueller's Day Off | easy medium
+Portrait of a Lady on Fire | hard
+Gremlins | easy medium
+School of Rock | easy medium
+Roma | hard
+Ratatouille | easy
+Your Name | medium
+The Big Lebowski | medium
+Hereditary | medium
+Drive | medium
+Goodfellas | easy medium
+The Cabin in the Woods | medium hard
+Memento | medium
+Top Gun: Maverick | easy
+Casablanca | easy medium
+Cast Away | easy
+Whiplash | easy medium
+Inside Out | easy
+Charlie and the Chocolate Factory | easy
+Shutter Island | easy medium
+The Killing of a Sacred Deer | hard
+His House | hard
+Ong-Bak | hard
+The Girl with the Dragon Tattoo | medium
+The Favourite | medium hard
+Blade Runner 2049 | medium
+Perfect Blue | hard
+The Greatest Showman | easy
+The Martian | easy medium
+Beasts of No Nation | hard
+Jaws | easy
+The Seventh Seal | hard
+Arrival | medium
+Deadpool | easy
+Nope | medium
+All Quiet on the Western Front | medium
+Predator | medium
+Little Women | easy
+The Blair Witch Project | medium
+The Texas Chain Saw Massacre | medium
+Citizen Kane | medium
+Grave of the Fireflies | medium hard
+Pretty Woman | easy
+Midsommar | medium
+Get Out | easy medium
+The Shawshank Redemption | easy medium
+Children of Men | medium hard
+Being John Malkovich | medium hard
+Oppenheimer | easy
+Guardians of the Galaxy | easy
+WALL-E | easy
+Bird Box | medium
+Spider-Man | easy
+Frozen | easy
+Lost in Translation | medium hard
+Titanic | easy
+The Orphanage | hard
+The Secret in Their Eyes | hard
+The Hangover | easy
+The Royal Tenenbaums | medium
+Akira | medium hard
+Millennium Actress | hard
+Pulp Fiction | easy
+The Italian Job | medium
+Fight Club | easy medium
+Scott Pilgrim vs. the World | medium
+Metropolis | medium hard
+Kiki's Delivery Service | medium
+The Evil Dead | medium hard
+West Side Story | medium
+Okja | hard
+2001: A Space Odyssey | medium hard
+Tokyo Story | hard
+The Godfather | easy
+Parasite | medium
+Clueless | medium
+Groundhog Day | easy
+The Thing | medium
+To Kill a Mockingbird | easy medium
+Spirited Away | easy
+Independence Day | easy
+Suspiria | hard
+Django Unchained | medium
+Scream | easy
+Shaun of the Dead | medium
+Kung Fu Hustle | medium
+Flow | hard
+Fargo | medium
+Mulholland Drive | medium hard
+Rashomon | hard
+Dunkirk | medium
+Burning | hard
+Godzilla Minus One | medium
+Ghostbusters | easy
+Breakfast at Tiffany's | easy medium
+When Harry Met Sally... | easy medium
+The Empire Strikes Back | easy
+Sunset Boulevard | medium hard
+Dr. Strangelove | medium hard
+Summer Wars | hard
+Jurassic Park | easy
+Aftersun | hard
+Paprika | hard
+The Departed | medium
+Lady Bird | medium
+The Curious Case of Benjamin Button | medium
+Bridget Jones's Diary | easy medium
+Isle of Dogs | medium hard
+The Lion King | easy
+No Country for Old Men | medium
+Eternal Sunshine of the Spotless Mind | medium
+First Blood | easy medium
+Downfall | medium hard
+Joker | easy
+Grease | easy
+The Nightmare Before Christmas | medium
+Singin' in the Rain | easy medium
+District 9 | medium hard
+Moonlight | medium hard
+The Goonies | easy
+Child's Play | easy medium
+The Lobster | medium hard
+Love Actually | easy
+A Beautiful Mind | easy medium
+Once Upon a Time in Hollywood | medium
+The Mummy | easy
+House of Flying Daggers | medium
+The Babadook | medium hard
+North by Northwest | medium
+The Fall | medium hard
+Inglourious Basterds | easy medium
+Trollhunter | hard
+There Will Be Blood | medium hard
+Her | medium
+Sing Street | hard
+Life of Brian | easy medium
+The Secret Life of Walter Mitty | medium
+The Girl Who Leapt Through Time | hard
+Dogtooth | hard
+Moana | easy medium
+A Separation | hard
+Dune | easy
+Life Is Beautiful | medium hard
+Toy Story | easy
+Waltz with Bashir | hard
+Ex Machina | medium
+Carrie | easy
+Chinatown | medium hard
+Gravity | medium
+Eyes Wide Shut | medium
+Persepolis | hard
+Interstellar | medium
+Cinema Paradiso | medium
+Suzume | medium hard
+The Iron Giant | medium
+Black Swan | medium
+Under the Skin | hard
+RRR | medium hard
+Seven Samurai | medium hard
+The Revenant | medium
+The Princess Bride | easy medium
+The Lives of Others | hard
+Donnie Darko | medium
+Bridesmaids | medium
+Rain Man | medium
+Everything Everywhere All at Once | medium
+The Witch | medium hard
+The Sound of Music | easy
+Trainspotting | medium
+The Exorcist | easy
+Ponyo | medium hard
+The Ring | medium
+One Flew Over the Cuckoo's Nest | medium
+V for Vendetta | medium
+A Quiet Place | easy medium
+Gladiator | easy
+The Raid | medium hard
+Borat | medium
+Rosemary's Baby | medium hard
+Reservoir Dogs | medium
+The Usual Suspects | medium
+Fantastic Mr. Fox | medium
+Butch Cassidy and the Sundance Kid | medium hard
+Alien | easy
+Pirates of the Caribbean | easy
+The Host | hard
+The Return of the King | easy
+O Brother, Where Art Thou? | medium
+Slumdog Millionaire | easy medium
+Gone Girl | easy medium
+Die Hard | easy
+The Dark Knight | easy
+American Beauty | medium
+Howl's Moving Castle | easy medium
+M3GAN | medium hard
+Let the Right One In | hard
+The Zone of Interest | hard
+A Nightmare on Elm Street | medium
+3 Idiots | hard
+The Menu | medium
+The Hunger Games | easy
+M | hard
+Skyfall | easy
+The Florida Project | hard
+Saving Private Ryan | easy
+Crouching Tiger, Hidden Dragon | medium
+Solaris | hard
+Finding Nemo | easy
+Candyman | medium hard
+Four Lions | hard
+Knives Out | easy
+Some Like It Hot | medium
+My Neighbour Totoro | medium
+The Worst Person in the World | medium hard
+Barbie | easy
+Billy Elliot | medium
+Speed | easy medium
+Saint Maud | hard
+The Red Turtle | hard
+Saw | easy
+Edward Scissorhands | easy medium
+Who Framed Roger Rabbit | easy medium
+Kill Bill | easy medium
+Se7en | medium
+Brokeback Mountain | medium
+Ghost | easy
+Dead Poets Society | medium
+How to Train Your Dragon | easy
+The Great Escape | easy medium
+La Haine | hard
+The Substance | medium hard
+Triangle of Sadness | hard
+The Terminator | easy
+Elf | easy
+Twelve Monkeys | medium hard
+In Bruges | medium hard
+It Follows | medium hard
+Train to Busan | medium
+The Fifth Element | medium
+Snowpiercer | medium hard
+Run Lola Run | hard
+The Boy and the Heron | medium hard
+What We Do in the Shadows | medium
+Avatar | easy
+E.T. the Extra-Terrestrial | easy
+Bicycle Thieves | hard
+The Sixth Sense | easy medium
+Notting Hill | easy medium
+Eraserhead | hard
+RoboCop | easy medium
+The Theory of Everything | medium
+Full Metal Jacket | medium
+Les Misérables | easy
+Airplane! | easy medium
+Short Term 12 | hard
+American Psycho | medium
+Anchorman | medium
+Come and See | hard
+Wolf Children | hard
+The Imitation Game | medium
+King Kong | easy
+Good Will Hunting | easy medium
+This Is England | hard
+A Silent Voice | hard
+Mad Max: Fury Road | easy medium
+The Elephant Man | medium hard
+Juno | easy medium
+Nosferatu | medium hard
+Withnail and I | medium
+Inception | easy
+The Devil Wears Prada | easy
+La La Land | easy
+Up | easy
+The Artist | medium hard
+A New Hope | easy
+Napoleon Dynamite | medium
+The Tale of the Princess Kaguya | hard
+Catch Me If You Can | easy medium
+The Triplets of Belleville | hard
+Poltergeist | medium
+The Wizard of Oz | easy
+The Banshees of Inisherin | medium hard
+Paterson | hard
+Beauty and the Beast | easy
+Taxi Driver | medium
+Raging Bull | medium hard
+The Pursuit of Happyness | easy medium
+Forrest Gump | easy
+Hot Fuzz | easy medium
+The Way Way Back | hard
+28 Days Later | medium
+Dumb and Dumber | easy
+The Last Duel | hard
+Oldboy | medium hard
+Shiva Baby | hard
+Paranormal Activity | easy medium
+It | easy
+The Devil All the Time | medium hard
+In the Mood for Love | hard
+The Intouchables | medium
+Dirty Dancing | easy
+Me and Earl and the Dying Girl | hard
+Paddington | easy
+Ghost in the Shell | medium hard
+Stalker | hard
+Mean Girls | easy
+The Hunt | hard
+Song of the Sea | hard
+The Rocky Horror Picture Show | medium
+The Fly | medium hard
+The Wolf of Wall Street | easy medium
+Pan's Labyrinth | medium

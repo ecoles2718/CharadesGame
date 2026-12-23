@@ -1,9 +1,7 @@
 // The dialog in which the decks of a mix are chosen. The rules live in mix.js.
+import { $, element } from './dom.js';
 import { groupDecks } from './groups.js';
 import { MIN_DECKS, cleanMix } from './mix.js';
-
-const $ = (id) => document.getElementById(id);
-const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
 
 /** False if an old copy of index.html was cached: then only one deck at a time can be played. */
 export const hasMixDialog = () => Boolean($('mix-dialog') && $('edit-mix'));

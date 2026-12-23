@@ -1,18 +1,22 @@
-// Offline support: network first (so updates show up), cache when offline or slow.
+// Offline support. Each version of the app is stored as a whole and served from there, online too, so that files of
+// two versions never run together. A new version is stored in the background, and js/updates.js switches to it.
 // Other projects can share this github.io origin, so only touch caches with our prefix.
 const PREFIX = 'emilys-charades-';
-const CACHE = PREFIX + 'v10';
+// Ends with a hash of all FILES. Phones only get a new version if it changes: run tools/update-version.mjs.
+const CACHE = PREFIX + 'v11-b595ae3e2f';
 // The pictures of the decks. They stay when the app is updated, and js/picture-cache.js keeps them up to date.
 const PICTURES = PREFIX + 'pictures';
 const TIMEOUT_MS = 2000;
 
-// Every file the app needs, except the pictures. Add new decks here.
+// Every file the app needs, except the pictures. Add new decks here. Everything else comes from the network.
 const FILES = [
   './',
   'css/style.css',
   'js/app.js',
+  'js/card-view.js',
   'js/deck-ui.js',
   'js/decks.js',
+  'js/dom.js',
   'js/engine.js',
   'js/groups.js',
   'js/match.js',
@@ -25,7 +29,10 @@ const FILES = [
   'js/picture-loader.js',
   'js/pictures.js',
   'js/ratings.js',
+  'js/results-ui.js',
+  'js/sound.js',
   'js/storage.js',
+  'js/updates.js',
   'js/words.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
@@ -52,6 +59,14 @@ const FILES = [
   'decks/claude-tv-shows.txt',
   'decks/claude-video-game-characters.txt',
   'decks/claude-video-games.txt',
+  'decks/levels/claude-characters.txt',
+  'decks/levels/claude-dnd.txt',
+  'decks/levels/claude-harder-science.txt',
+  'decks/levels/claude-movies.txt',
+  'decks/levels/claude-science.txt',
+  'decks/levels/claude-tv-shows.txt',
+  'decks/levels/claude-video-game-characters.txt',
+  'decks/levels/claude-video-games.txt',
   'decks/movie-scenes.txt',
   'decks/game-scenes.txt',
   'decks/emoji-movies.txt',
@@ -80,25 +95,36 @@ const FILES = [
   'pictures/list.json',
 ];
 
+/** The first 10 hex digits of the SHA-256. */
+async function shortHash(data) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return [...digest.slice(0, 5)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    await Promise.all(FILES.map(async (file) => {
+    const files = await Promise.all(FILES.map(async (file) => {
       const response = await fetch(file, { cache: 'reload' });
       if (!response.ok) throw new Error(`${file}: ${response.status}`);
-      await cache.put(file, response);
+      return { file, response, hash: await shortHash(await response.clone().arrayBuffer()) };
     }));
+    // Just after an update the server can still give some of the old files, and a wifi with a login page gives that
+    // for all of them. Then this fails, the version before it stays, and it is tried again later.
+    const all = files.map(({ file, hash }) => `${file} ${hash}\n`).join(''); // the same in tools/update-version.mjs
+    if (!CACHE.endsWith(await shortHash(new TextEncoder().encode(all)))) throw new Error('These files are not of one version');
+    const cache = await caches.open(CACHE);
+    await Promise.all(files.map(({ file, response }) => cache.put(file, response)));
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    await self.clients.claim(); // first, as the worker before this one still needs its cache
     const names = await caches.keys();
     await Promise.all(names
       .filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== PICTURES)
       .map((name) => caches.delete(name)));
-    await self.clients.claim();
   })());
 });
 
@@ -117,33 +143,21 @@ self.addEventListener('fetch', (event) => {
   url.search = '';
   url.hash = '';
   if (url.pathname === scope.pathname + 'index.html') url.pathname = scope.pathname;
-  const key = url.href;
-
-  // A range request (media playback) is answered by slicing the whole file.
   const range = request.headers.get('range');
-  const network = fetch(range ? request.url : request, { cache: 'no-cache' });
-
-  // Keep the cache current, even if this answer arrives after we gave up waiting.
-  event.waitUntil(network.then(async (response) => {
-    if (response.status !== 200 || response.redirected) return;
-    const copy = response.clone();
-    const cache = await caches.open(CACHE);
-    await cache.put(key, copy);
-  }).catch(() => {}));
-
-  const answer = respond(request, key, network);
+  const answer = respond(request, url.href);
+  // A range request (media playback) is answered by slicing the whole file.
   event.respondWith(range ? answer.then((response) => slice(response, range)) : answer);
 });
 
-async function respond(request, key, network) {
+/** What was stored when this version was installed. Other files come from the network. */
+async function respond(request, key) {
   const cache = await caches.open(CACHE);
-  let cached = await cache.match(key, { ignoreVary: true });
-  if (!cached && request.mode === 'navigate') {
-    cached = await cache.match(self.registration.scope, { ignoreVary: true });
-  }
-  if (!cached) return network;
-
-  return firstOf(network, cached);
+  const cached = await cache.match(key, { ignoreVary: true });
+  if (cached) return cached;
+  if (request.mode !== 'navigate') return fetch(request);
+  const response = await fetch(request).catch(() => null);
+  if (response?.ok || response?.type === 'opaqueredirect') return response;
+  return await cache.match(self.registration.scope, { ignoreVary: true }) ?? response ?? Response.error();
 }
 
 /** The answer of the network, or what is in the cache if that takes too long or fails. */
@@ -152,8 +166,7 @@ async function firstOf(network, cached) {
   const timeout = new Promise((resolve) => { timer = setTimeout(resolve, TIMEOUT_MS); });
   const response = await Promise.race([network.catch(() => null), timeout]);
   clearTimeout(timer);
-  if (response && (response.ok || response.type === 'opaqueredirect')) return response;
-  return cached;
+  return response?.ok ? response : cached;
 }
 
 /** A picture is cached for good: its address has its hash in it, `?v=...`, so a changed one is another address. */
@@ -171,10 +184,8 @@ async function picture(request, keepAlive) {
 /** Only if it is the right one: just after an update, the server can still give the picture from before it. */
 async function keepPicture(cache, address, response) {
   const wanted = new URL(address).searchParams.get('v');
-  if (response.status !== 200 || !wanted) return;
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer()));
-  const text = [...hash].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  if (text.startsWith(wanted)) await cache.put(address, response);
+  if (response.status !== 200) return;
+  if (await shortHash(await response.clone().arrayBuffer()) === wanted) await cache.put(address, response);
 }
 
 async function slice(response, range) {

@@ -1,6 +1,6 @@
 // Saved progress. Bad or missing data reads as empty, and nothing here throws.
 import { MIX, cleanMix, isMixWith } from './mix.js';
-import { partnerOf, wordKey } from './words.js';
+import { familyOf, wordKey } from './words.js';
 
 const KEY = 'emilys-charades:v1';
 export const SECONDS = [30, 60, 90];
@@ -145,13 +145,13 @@ export function createStore(backend) {
       removeSeen(data, deckId, [word]);
       save(data);
     },
-    /** All decks, or one: then `words`, the words of that deck, are freed in its partner too. */
+    /** All decks, or one: then `words`, the words of that deck, are freed in its whole family. */
     resetSeen(deckId, words = []) {
       const data = load();
       if (deckId === undefined) data.seen.clear();
       else {
         data.seen.delete(deckId);
-        removeSeen(data, partnerOf(deckId), words);
+        for (const id of familyOf(deckId)) removeSeen(data, id, words);
       }
       save(data);
     },
@@ -165,10 +165,10 @@ export function createStore(backend) {
       if (settings.deckId === deckId || (settings.deckId === MIX && !settings.mix)) settings.deckId = null;
       save(data);
     },
-    /** The words seen neither in this deck nor in its partner. */
+    /** The words not seen in any deck of the family. */
     unseen(deckId, words) {
       const { seen } = load();
-      const keys = new Set([deckId, partnerOf(deckId)].flatMap((id) => seen.get(id) ?? []).map(wordKey));
+      const keys = new Set(familyOf(deckId).flatMap((id) => seen.get(id) ?? []).map(wordKey));
       return words.filter((word) => !keys.has(wordKey(word)));
     },
     getHighScore: () => load().highScore,

@@ -1,7 +1,11 @@
-// Film ratings for one deck. They are private: a link brings them to the phone and they stay there,
+// Film ratings for Claude Movies. They are private: a link brings them to the phone and they stay there,
 // so no rating is ever in this repo. Bad or missing data reads as none, and nothing here throws.
+import { LEVELS } from './words.js';
 
+/** The deck that a link is made for. */
 export const RATED_DECK = 'claude-movies';
+/** The decks that show them: that one, and the same films by level. */
+const SHOWN_IN = [RATED_DECK, ...LEVELS.map((level) => `${RATED_DECK}-${level}`)];
 
 const KEY = 'emilys-charades:ratings';
 const PREFIX = '#ratings=';
@@ -69,7 +73,7 @@ export function createRatings(backend) {
       }
       return true;
     },
-    has: (deckId) => deckId === RATED_DECK && load().ratings.size > 0,
-    get: (deckId, name) => (deckId === RATED_DECK && load().ratings.get(name)) || null,
+    has: (deckId) => SHOWN_IN.includes(deckId) && load().ratings.size > 0,
+    get: (deckId, name) => (SHOWN_IN.includes(deckId) && load().ratings.get(name)) || null,
   };
 }

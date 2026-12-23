@@ -1,0 +1,247 @@
+Quark | easy
+Schrödinger’s cat | easy
+Benzene | easy
+Krebs cycle | easy
+Lepton | medium hard
+Hadron | medium hard
+Friedel-Crafts reaction | hard
+Baryon | medium hard
+Action potential | easy medium
+Meson | hard
+Special relativity | easy
+Higgs boson | easy
+Enantiomers | medium hard
+Standard Model | easy medium
+Glycolysis | easy medium
+Quantum tunnelling | easy medium
+Chandrasekhar limit | hard
+Photoelectric effect | easy medium
+DNA replication | easy
+Wave-particle duality | easy medium
+Nucleophilic substitution | medium hard
+De Broglie wavelength | hard
+Angular momentum | easy medium
+Heisenberg uncertainty principle | easy medium
+Oxidative phosphorylation | medium hard
+Schrödinger’s equation | medium hard
+Time dilation | easy
+Energy levels | easy
+Tautomerism | hard
+Ionisation energy | easy medium
+Polymerase chain reaction | easy medium
+Electrophilic addition | hard
+Lorentz force | medium hard
+Radical substitution | hard
+Sodium-potassium pump | easy medium
+Aromatic compounds | medium hard
+Hertzsprung-Russell diagram | hard
+Chiral centre | hard
+ATP synthase | medium hard
+Racemic mixture | hard
+Simple harmonic motion | easy medium
+Optical isomerism | medium hard
+Gel electrophoresis | easy medium
+Markovnikov’s rule | hard
+General relativity | easy
+Zaitsev’s rule | hard
+Transcription | easy medium
+Carbonyl group | hard
+Length contraction | medium hard
+Carboxylic acid | medium hard
+Translation | easy
+Esterification | medium hard
+Schwarzschild radius | medium hard
+Hydrolysis | easy
+Messenger RNA | easy medium
+Acylation | hard
+Gravitational waves | easy
+Amide | medium hard
+Transfer RNA | medium hard
+Peptide bond | medium hard
+Bernoulli’s principle | medium
+Primary structure (protein) | medium hard
+Electron transport chain | medium hard
+Beta-pleated sheet | hard
+Antimatter | easy
+Alpha helix | medium hard
+Calvin cycle | medium hard
+NMR spectroscopy | medium hard
+Maxwell’s equations | medium hard
+Mass spectrometry | easy
+Light-dependent reaction | hard
+IR spectroscopy | hard
+Hawking radiation | easy medium
+Chemical shift | hard
+Restriction enzyme | medium
+Spin-spin splitting | hard
+Centripetal force | easy
+Rf value | hard
+Apoptosis | easy medium
+Titration curve | medium
+Coriolis effect | easy medium
+Buffer solution | medium
+Operon | hard
+pKa | hard
+Brownian motion | medium
+Ionic product of water | hard
+Western blot | hard
+Born-Haber cycle | hard
+Neutrino | easy
+Lattice enthalpy | hard
+Golgi apparatus | easy
+Enthalpy of hydration | hard
+Positron | easy medium
+Gibbs free energy | medium
+Endoplasmic reticulum | easy medium
+Electrode potential | hard
+Muon | medium
+Standard hydrogen electrode | hard
+Lysosome | medium
+Redox titration | hard
+Gluon | medium hard
+Complex ion | hard
+Ligand exchange | hard
+Boson | medium
+Chelation | hard
+Endosymbiotic theory | medium hard
+Catalytic cycle | hard
+Fermion | medium hard
+Vanadium catalyst | hard
+Synaptic cleft | easy medium
+Ziegler–Natta catalyst | hard
+Pauli exclusion principle | medium hard
+Faraday’s laws of electrolysis | hard
+Myelin sheath | easy medium
+Mass defect | medium hard
+Hund’s rule | hard
+Binding energy | medium hard
+Saltatory conduction | hard
+Nuclear decay series | hard
+Electron orbital | easy medium
+Alpha decay | easy medium
+Sliding filament theory | medium
+Beta-minus decay | medium
+Hydrogen bond | easy
+Beta-plus decay | hard
+Loop of Henle | medium
+Gamma emission | medium
+Van der Waals forces | easy medium
+Mass-energy equivalence | easy
+Bowman’s capsule | hard
+Photon energy | medium
+VSEPR theory | medium
+Planck’s constant | easy
+Islets of Langerhans | medium
+Magnetic flux density | hard
+Electronegativity | easy medium
+Magnetic flux | hard
+Purkinje fibres | hard
+Flux linkage | hard
+Hybridisation | medium hard
+Faraday’s Law of induction | medium hard
+Sinoatrial node | medium hard
+Lenz’s Law | medium hard
+Sigma and pi bonds | medium hard
+Damped oscillations | medium
+Bohr effect | hard
+Resonance | easy
+Delocalised electrons | medium
+Capacitance | easy medium
+T lymphocyte | easy
+Time constant | hard
+Arrhenius equation | hard
+RC circuit | hard
+Major histocompatibility complex | hard
+Kirchhoff’s laws | medium hard
+Rate-determining step | medium hard
+Potential divider | hard
+Hardy-Weinberg principle | hard
+Superposition of waves | easy medium
+Reaction kinetics | medium
+Stationary wave | medium
+Genetic drift | easy
+First harmonic | hard
+Hess’s Law | medium hard
+Diffraction grating | easy medium
+Founder effect | medium
+Young’s double-slit experiment | medium hard
+Enzyme inhibitor | medium
+Polarisation | easy medium
+Grignard reagent | medium hard
+Refractive index | easy medium
+Epigenetics | easy medium
+Critical angle | easy medium
+Elimination reaction | medium
+Newton’s rings | hard
+DNA methylation | medium hard
+Gravitational potential | hard
+Zwitterion | hard
+Escape velocity | easy
+Telomere | easy medium
+Orbital period | easy
+Condensation polymer | medium
+Thermal conductivity | medium
+Okazaki fragments | medium hard
+Black-body radiation | easy medium
+Diazonium salt | hard
+Stefan–Boltzmann law | hard
+DNA helicase | medium
+Wien’s displacement law | hard
+Aldol condensation | hard
+Ideal gas equation | medium
+Prion | easy medium
+Maxwell–Boltzmann distribution | hard
+SN2 reaction | hard
+Boltzmann constant | hard
+Retrovirus | easy medium
+Carnot cycle | hard
+Reverse transcriptase | medium
+Exponential decay | easy medium
+Inductor | medium
+Bacteriophage | easy medium
+Thermodynamics | easy
+Crossing over | medium
+Parallax | medium
+Carbocation | hard
+Cherenkov radiation | medium hard
+Free radical | easy
+Compton scattering | hard
+Nucleophile | medium
+Pair production | hard
+Electrophile | medium
+Annihilation | medium
+Fine-structure constant | hard
+Zeeman effect | hard
+Spectral lines | easy medium
+Laser | easy
+Holography | easy
+Superfluidity | easy medium
+Bose-Einstein condensate | medium hard
+Plasma | easy
+Quantum entanglement | easy
+Spin (physics) | medium
+Fourier transform | hard
+Eigenvalue | hard
+Wave function | medium
+Singularity | easy
+Gravitational lensing | easy medium
+Pulsar | easy
+Cepheid variable | hard
+Hall effect | hard
+Piezoelectric effect | medium hard
+Band gap | hard
+Reynolds number | hard
+Viscosity | easy
+Surface tension | easy
+Young’s modulus | medium hard
+Stress-strain curve | medium hard
+Torque | easy
+Gyroscope | easy
+X-ray crystallography | medium hard
+Michaelis-Menten kinetics | hard
+Allosteric site | hard
+Cytochrome c | hard
+G protein-coupled receptor | hard
+Phospholipid bilayer | easy medium
+Cytoskeleton | easy medium
+Spindle fibres | medium

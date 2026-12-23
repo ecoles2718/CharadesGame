@@ -13,11 +13,14 @@ const idOf = (key) => JSON.stringify(key);
 export function createPhotoStore(backend) {
   const known = new Set(); // the words that have a photo
   const urls = new Map(); // of the photos looked at so far
+  const leaving = new Set(); // words whose photo is about to be removed, which a list that is loading still has
+  let waiting = 0; // how much there is still to do
   let queue = Promise.resolve();
 
   /** One at a time and in order: a photo that is put back right after it was removed has to stay. */
   function inOrder(work) {
-    const result = queue.then(work);
+    waiting++;
+    const result = queue.then(work).finally(() => { waiting--; });
     queue = result.catch(() => {});
     return result;
   }
@@ -29,11 +32,14 @@ export function createPhotoStore(backend) {
   }
 
   return {
+    /** False once everything that was asked for is done. */
+    isBusy: () => waiting > 0,
+
     /** Finds out which words have a photo. False if that is not possible. */
     load: () => inOrder(async () => {
       const keys = await backend.keys();
       known.clear();
-      for (const key of keys) known.add(idOf(key));
+      for (const id of keys.map(idOf)) if (!leaving.has(id)) known.add(id);
       return true;
     }).catch(() => false),
 
@@ -62,8 +68,11 @@ export function createPhotoStore(backend) {
     /** Removes a photo and gives it back, for if the word is put back. Null if there is none. */
     take(deckId, name) {
       const key = keyOf(deckId, name);
-      forget(idOf(key));
+      const id = idOf(key);
+      forget(id);
+      leaving.add(id);
       return inOrder(async () => {
+        leaving.delete(id);
         const photo = await backend.get(key);
         if (!photo) return null;
         const copy = new Blob([await photo.arrayBuffer()], { type: photo.type }); // the other one goes with the file
