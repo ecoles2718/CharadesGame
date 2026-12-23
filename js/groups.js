@@ -15,6 +15,18 @@ export function groupDecks(decks) {
   return [...groups].map(([name, list]) => ({ name, decks: list }));
 }
 
+/** What a deck says about its words that can still come up. */
+export function leftText({ left, total }) {
+  if (!total) return 'No words yet';
+  return left ? `${left} left` : 'All done';
+}
+
+/** A random deck with words left, other than the present one, or null. `leftOf(deckId)` gives how many it has. */
+export function surpriseOf(decks, presentId, leftOf, random = Math.random) {
+  const good = decks.filter(({ id }) => id !== presentId && leftOf(id) > 0);
+  return good[Math.floor(random() * good.length)] ?? null;
+}
+
 /** How to play these decks: the rule they all have, or '' if there is none or it is not the same for all. */
 export function howOf(decks) {
   const rules = new Set(decks.map((deck) => textOf(deck.how)));

@@ -30,6 +30,8 @@ test('a photo is found by deck and word, after a restart too', async () => {
   assert.ok(!photos.has('own-b', 'Our Dog'));
   assert.equal(await read(await photos.url('own-a', 'Our Dog')), 'dog');
   assert.equal(await photos.url('own-a', 'cat'), null);
+  assert.equal(await (await photos.get('own-a', 'our dog')).text(), 'dog');
+  assert.equal(await photos.get('own-a', 'cat'), null);
 });
 
 test('a changed photo replaces the old one', async () => {

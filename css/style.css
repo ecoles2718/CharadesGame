@@ -122,7 +122,7 @@ h1 { font-size: clamp(2rem, 9vmin, 3.5rem); line-height: 1.15; font-weight: 800;
 .field { min-width: 0; }
 .field-label { display: block; margin-bottom: .25rem; padding: 0; font-weight: 600; }
 
-select {
+select, .deck-open {
   width: 100%;
   min-height: 52px;
   padding: .5rem 2.75rem .5rem 1rem;
@@ -136,9 +136,11 @@ select {
   appearance: none;
   background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2314212D' stroke-width='3' d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 1rem center / 20px;
 }
-select:disabled { opacity: .55; }
+select:disabled, .deck-open:disabled { opacity: .55; }
+.deck-open { padding-top: .2rem; padding-bottom: .2rem; line-height: 1.15; text-align: left; cursor: pointer; }
+.deck-open-name { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .deck-row { display: flex; gap: .5rem; }
-.deck-row select { flex: 1; min-width: 0; }
+.deck-row select, .deck-open { flex: 1; min-width: 0; }
 .edit-mix { flex: none; padding: .4rem .9rem; }
 
 .deck-how { margin-top: .3rem; font-size: .875rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
@@ -543,6 +545,46 @@ select:disabled { opacity: .55; }
 .segments.of-four { grid-template-columns: repeat(4, 1fr); }
 .of-four span { min-height: 48px; }
 
+/* ---------- Choosing a deck ---------- */
+.dialog.picker {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  padding: calc(.6rem + var(--safe-t)) calc(1rem + var(--safe-r)) 0 calc(1rem + var(--safe-l));
+  border-radius: 0;
+  background: var(--bg);
+}
+.picker-head { display: flex; align-items: center; gap: .6rem; }
+.picker-head h2 { flex: 1; }
+.picker-head .is-chosen { background: var(--blue); color: var(--ink); }
+.picker-status { font-weight: 600; }
+.picker-status:empty { display: none; }
+.picker-body { flex: 1; display: flex; gap: .75rem; min-height: 0; }
+.picker-tabs, .picker-decks { overflow-y: auto; overscroll-behavior: contain; margin: 0 -.35rem; padding: .35rem .35rem calc(.6rem + var(--safe-b)); } /* room for the focus ring */
+.picker-tabs { flex: none; display: flex; flex-direction: column; gap: .4rem; width: 11.5rem; }
+.picker-tab {
+  flex: none;
+  min-height: 44px;
+  padding: .3rem .9rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--neutral);
+  color: var(--on-neutral);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+}
+.picker-tab[aria-selected="true"] { background: var(--text); color: var(--on-text); }
+.picker-decks { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr)); grid-auto-rows: minmax(64px, max-content); align-content: start; gap: .5rem; min-width: 0; }
+.deck-tag { font-size: .875rem; font-style: italic; }
+.picker-deck, .picker-tab { scroll-margin: .5rem; }
+.picker-deck .deck-note { font-weight: 600; font-variant-numeric: tabular-nums; }
+.picker-deck[aria-current] { background: var(--blue); color: var(--ink); }
+.picker-deck[aria-current] .deck-name::before { content: "✓ "; content: "✓ " / ""; } /* not read aloud */
+
 /* ---------- Mix of decks ---------- */
 .mix-decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); grid-auto-rows: max-content; gap: .5rem; margin: 0 -.35rem; padding: .35rem; } /* room for the focus ring */
 .mix-group { display: contents; }
@@ -601,15 +643,16 @@ select:disabled { opacity: .55; }
   font-weight: 700;
   outline: none;
 }
-/* A long name of an own deck does not fit between three buttons on an upright phone. */
+/* The title does not fit between the buttons on an upright phone. */
 @media (orientation: portrait), (max-width: 560px) {
-  .edit-head:has(> #deck-rename:not([hidden])) { flex-wrap: wrap; }
-  .edit-head:has(> #deck-rename:not([hidden])) h2 { order: 1; flex: 0 0 100%; }
-  .edit-head:has(> #deck-rename:not([hidden])) .back { margin-right: auto; }
+  .edit-head { flex-wrap: wrap; gap: .4rem; }
+  .edit-head .btn { padding: .5rem .65rem; font-size: .9375rem; }
+  .edit-head h2 { order: 1; flex: 0 0 100%; }
+  .edit-head .back { margin-right: auto; }
 }
 @media (max-width: 360px) {
   .edit-head h2 { font-size: 1.125rem; }
-  .edit-head .btn { padding: .5rem .7rem; }
+  .edit-head .btn { padding: .5rem; font-size: .875rem; }
 }
 .back::before { content: "‹"; margin-right: .4em; }
 .edit-unsaved { grid-area: unsaved; padding: .4rem .9rem; border: 2px solid var(--orange); border-radius: 12px; font-size: .9375rem; font-weight: 600; line-height: 1.25; }
@@ -684,6 +727,8 @@ select:disabled { opacity: .55; }
 .edit-message .btn { flex: none; }
 .typed { overflow-wrap: anywhere; }
 .name-dialog { margin-top: .75rem; } /* above the keyboard */
+.file-progress { display: block; width: 100%; height: 1rem; margin-top: .6rem; }
+.file-help { margin-top: .6rem; }
 .name-form { margin: 0 -.35rem; padding: .35rem; } /* room for the focus ring */
 
 /* With the phone sideways, the list is beside the form. */
@@ -747,6 +792,14 @@ select:disabled { opacity: .55; }
   .start { min-height: 110px; }
   .actions-row { flex-wrap: wrap; }
   .theme-switch { position: static; align-self: center; }
+  .picker-head { flex-wrap: wrap; }
+  .picker-head h2 { flex: 1 0 60%; }
+  .picker-head .btn { flex: 1; }
+  .picker-head .picker-close { order: -1; flex: none; }
+  .picker-head h2 { order: -2; }
+  .picker-body { flex-direction: column; gap: .25rem; }
+  .picker-tabs { flex-flow: row wrap; width: auto; padding-bottom: .35rem; }
+  .picker-tab { padding: .3rem .75rem; font-size: .9375rem; }
   .hud { padding-bottom: calc(3.25rem + var(--safe-b)); }
   .hud-top > .card-label { --room: 80vw; position: static; order: 1; height: auto; margin-top: .4rem; text-align: center; }
   .results { flex-direction: column; }
@@ -800,7 +853,8 @@ select:disabled { opacity: .55; }
 
 @media (orientation: landscape) and (max-width: 640px) {
   .selectors { gap: .5rem; }
-  .selectors select, .selectors .segments span { min-height: 46px; }
+  .selectors select, .deck-open, .selectors .segments span { min-height: 46px; }
+  .deck-open { font-size: 1.0625rem; }
   .deck-how { font-size: .8125rem; }
   .results h2 { font-size: 1.125rem; }
   .result-score { font-size: 3.25rem; }
@@ -829,7 +883,7 @@ select:disabled { opacity: .55; }
 /* The name of the mix is not cut off beside "Edit mix". */
 @media (orientation: landscape) and (max-width: 640px), (max-width: 360px) {
   .edit-mix { width: min-content; padding: .4rem .75rem; }
-  .deck-row:has(> .edit-mix:not([hidden])) select { padding-left: .75rem; padding-right: 2rem; background-position-x: right .6rem; }
+  .deck-row:has(> .edit-mix:not([hidden])) :is(select, .deck-open) { padding-left: .75rem; padding-right: 2rem; background-position-x: right .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -56,6 +56,9 @@ export function createPhotoStore(backend) {
       return urls.get(id);
     }).catch(() => null),
 
+    /** The photo itself, or null. */
+    get: (deckId, name) => inOrder(async () => (await backend.get(keyOf(deckId, name))) ?? null).catch(() => null),
+
     /** Adds a photo, or puts it in the place of the old one. The problem: 'full', 'failed' or null. */
     save: (deckId, name, photo) => inOrder(async () => {
       const key = keyOf(deckId, name);

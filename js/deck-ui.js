@@ -1,10 +1,11 @@
 // The screen for editing decks: first the list of all decks, then the words of one. The rules live in decks.js.
 import {
-  LIMITS, addWord, deleteDeck, isOwnDeck, matches, newDeck, putBack, removeWord, renameDeck, searchText, wordsOf,
+  LIMITS, addDeck, addWord, deleteDeck, isOwnDeck, matches, newDeck, putBack, removeWord, renameDeck, searchText, wordsOf,
 } from './decks.js';
 import { $, element, now } from './dom.js';
 import { OWN_GROUP, groupDecks } from './groups.js';
 import { PROBLEMS, createPhotoUi, hasPhotoParts } from './photo-ui.js';
+import { createShareUi, hasShareParts } from './share-ui.js';
 
 const count = (n) => `${n} ${n === 1 ? 'word' : 'words'}`;
 const byName = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -38,14 +39,11 @@ export function createDeckUi(store, app) {
   let guardedUntil = 0;
 
   const { photos } = app;
-  const photoUi = hasPhotoParts() ? createPhotoUi({
-    photos,
-    openDialog: app.openDialog,
-    say(text) {
-      undos = [];
-      say(text);
-    },
-  }) : null;
+  const sayNew = (text) => {
+    undos = [];
+    say(text);
+  };
+  const photoUi = hasPhotoParts() ? createPhotoUi({ photos, openDialog: app.openDialog, say: sayNew }) : null;
 
   const guard = () => { guardedUntil = now() + TAP_GUARD_MS; };
   const isGuarded = () => now() < guardedUntil;
@@ -85,6 +83,10 @@ export function createDeckUi(store, app) {
     $('edit-title').textContent = deckId === null ? 'Edit decks' : nameOf(deckId);
     $('edit-back').textContent = deckId === null ? 'Menu' : 'Decks';
     $('deck-new').hidden = deckId !== null;
+    if (shares) {
+      $('deck-import').hidden = deckId !== null;
+      $('deck-share').hidden = !own;
+    }
     $('deck-rename').hidden = !own;
     $('deck-delete').hidden = !own;
     $('deck-list').hidden = deckId !== null;
@@ -392,6 +394,34 @@ export function createDeckUi(store, app) {
     say(`Deleted “${name}”.`);
     changed();
   });
+
+  // -------------------------------------------------------------- sharing a deck
+
+  /** Adds a shared deck and opens it. Null, with nothing changed, if there is no room for it. */
+  function addShared(rawName, cards) {
+    const wasSaved = store.isSaved();
+    const { id, name } = store.change(addDeck, rawName, cards, fileNames());
+    if (wasSaved && !store.isSaved()) {
+      store.change(deleteDeck, id); // what was there before does fit
+      return null;
+    }
+    showPage(id);
+    changed();
+    return { id, name };
+  }
+
+  const shares = hasShareParts();
+  if (shares) {
+    createShareUi({
+      photos,
+      openDialog: app.openDialog,
+      say: sayNew,
+      deck: () => (deckId !== null && isOwnDeck(deckId) && words() ? { id: deckId, name: nameOf(deckId), cards: words().cards } : null),
+      add: addShared,
+      hasWord: (id, name) => Boolean(wordsOf(store.load(), id)?.cards.some((card) => card.name === name)),
+      refresh: renderWords,
+    });
+  }
 
   // -------------------------------------------------------------- the screen
 

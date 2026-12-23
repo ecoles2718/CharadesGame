@@ -3,7 +3,7 @@
 // Other projects can share this github.io origin, so only touch caches with our prefix.
 const PREFIX = 'emilys-charades-';
 // Ends with a hash of all FILES. Phones only get a new version if it changes: run tools/update-version.mjs.
-const CACHE = PREFIX + 'v11-b595ae3e2f';
+const CACHE = PREFIX + 'v11-c29a19f581';
 // The pictures of the decks. They stay when the app is updated, and js/picture-cache.js keeps them up to date.
 const PICTURES = PREFIX + 'pictures';
 const TIMEOUT_MS = 2000;
@@ -14,6 +14,7 @@ const FILES = [
   'css/style.css',
   'js/app.js',
   'js/card-view.js',
+  'js/deck-file.js',
   'js/deck-ui.js',
   'js/decks.js',
   'js/dom.js',
@@ -25,11 +26,13 @@ const FILES = [
   'js/mix-ui.js',
   'js/photo-ui.js',
   'js/photos.js',
+  'js/picker-ui.js',
   'js/picture-cache.js',
   'js/picture-loader.js',
   'js/pictures.js',
   'js/ratings.js',
   'js/results-ui.js',
+  'js/share-ui.js',
   'js/sound.js',
   'js/storage.js',
   'js/updates.js',

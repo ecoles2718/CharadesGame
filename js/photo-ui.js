@@ -19,7 +19,7 @@ const toBlob = (canvas, type) => new Promise((resolve) => { canvas.toBlob(resolv
 let working = 0; // photos being made smaller
 
 /** A smaller copy, the right way up and without the place and time that a camera adds. Null if it is no picture. */
-async function shrink(file) {
+export async function shrink(file) {
   const url = URL.createObjectURL(file);
   working++;
   try {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NORMAL_TAG, groupDecks, howOf, labelsOf } from '../js/groups.js';
+import { NORMAL_TAG, groupDecks, howOf, labelsOf, leftText, surpriseOf } from '../js/groups.js';
 
 const deck = (id, group, how) => ({ id, group, how });
 const shape = (decks) => groupDecks(decks).map(({ name, decks: list }) => `${name}: ${list.map(({ id }) => id).join()}`);
@@ -36,4 +36,21 @@ test('in a mix, every card says its deck, and how to play it if that is not the 
   assert.deepEqual([...labelsOf([plain, other])], [['plain', { name: 'Animals', rule: '' }], ['other', { name: 'Jobs', rule: '' }]]);
   assert.equal(labelsOf([hum, { ...hum, id: 'hum2' }]).get('hum2').rule, '');
   assert.equal(labelsOf([hum]).size, 0, 'one deck: its rule is on the menu');
+});
+
+test('a deck says how many words are left', () => {
+  assert.equal(leftText({ left: 120, total: 200 }), '120 left');
+  assert.equal(leftText({ left: 0, total: 200 }), 'All done');
+  assert.equal(leftText({ left: 0, total: 0 }), 'No words yet');
+});
+
+test('a surprise is another deck that has words left', () => {
+  const decks = [deck('a'), deck('b'), deck('c'), deck('d')];
+  const left = { a: 5, b: 0, c: 1, d: 9 };
+  const pick = (presentId, random) => surpriseOf(decks, presentId, (id) => left[id], () => random)?.id;
+  assert.equal(pick('a', 0), 'c');
+  assert.equal(pick('a', 0.999), 'd');
+  assert.equal(pick('mix', 0), 'a');
+  assert.equal(surpriseOf(decks, 'a', (id) => (id === 'a' ? 5 : 0)), null);
+  assert.equal(surpriseOf([], 'a', () => 1), null);
 });

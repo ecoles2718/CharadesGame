@@ -75,6 +75,17 @@ async function open() {
 }
 const isOn = (id) => page.waitForSelector(`#${id}`, { state: 'visible' });
 const wordIs = (test) => page.waitForFunction(`(${test})(document.querySelector('#word').textContent)`);
+/** Chooses a deck as people do, starting from home. */
+async function choose(group, deck) {
+  await page.tap('#deck-open');
+  await isOn('picker');
+  await page.getByRole('tab', { name: group, exact: true }).tap();
+  await sleep(450); // a double tap on the button does not choose a deck
+  await page.locator('.picker-deck', { has: page.getByText(deck, { exact: true }) }).tap();
+  await page.waitForSelector('#picker', { state: 'hidden' });
+  assert.equal(await page.textContent('#deck-open-name'), deck);
+  await sleep(TAP_GUARD);
+}
 const isPlaying = () => wordIs((text) => text !== '' && !['3', '2', '1', 'Go!'].includes(text));
 const TAP_GUARD = 800; // a tap just after a screen appeared does not count
 const hasCache = (name) => page.waitForFunction(async (wanted) => {
@@ -146,9 +157,22 @@ try {
     assert.ok(await page.isHidden('#game'));
   });
 
-  await step('a card with a picture', async () => {
-    await page.selectOption('#deck', 'flags');
+  await step('the deck picker: it shows the present deck, Escape closes it, and a surprise is another deck', async () => {
     await sleep(TAP_GUARD);
+    await page.tap('#deck-open');
+    assert.equal(await page.textContent('[role="tab"][aria-selected="true"]'), 'Your decks');
+    assert.equal(await page.textContent('.picker-deck[aria-current] .deck-name'), 'Smoke');
+    await page.keyboard.press('Escape');
+    assert.ok(await page.isHidden('#picker'));
+    await page.tap('#deck-open');
+    await sleep(450);
+    await page.tap('#picker-surprise');
+    assert.ok(await page.isHidden('#picker'));
+    assert.notEqual(await page.textContent('#deck-open-name'), 'Smoke');
+  });
+
+  await step('a card with a picture', async () => {
+    await choose('Pictures', 'Flags');
     await page.tap('#start');
     await page.waitForFunction(() => document.querySelector('#card .picture img')?.naturalWidth > 0);
     assert.ok(await page.locator('#card .picture').evaluate((el) => el.clientWidth > 200 && el.clientHeight > 150));
@@ -158,7 +182,7 @@ try {
     await hasCache(cacheOf(read('sw.js')));
     await context.setOffline(true);
     await open();
-    await page.selectOption('#deck', 'claude-movies-hard');
+    await choose('Claude: Hard', 'Claude Movies (Hard)');
     await page.tap('#start');
     await isPlaying();
     await context.setOffline(false);

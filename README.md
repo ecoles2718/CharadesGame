@@ -38,7 +38,9 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 
 **Decks**
 
-- 65 decks, in groups in the menu:
+- Tap the deck on the main menu to choose another: the decks are in groups, and each says how many words are left.
+  **Surprise me** picks a random one that you have not finished.
+- 65 decks:
   - **Your originals** and **Claude versions**: Characters, D&D, Harder Science, Movies, Science, TV Shows,
     Video Game Characters and Video Games, each with a bigger "Claude" version.
   - **Claude: Easy**, **Medium** and **Hard**: every Claude deck split by difficulty. Some words are in two of them.
@@ -49,7 +51,7 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - A deck with its own rule of play shows it under the deck menu, and before each turn of a match.
 - Words marked Correct do not come back, even after closing the game, until you reset them. When you finish a
   deck, the game offers to reset just that one.
-- **Mix decks**, at the end of the deck list, plays two or more decks as one. Each deck comes up equally often,
+- **Mix decks**, above the decks, plays two or more decks as one. Each deck comes up equally often,
   a word that is in several decks comes up once, and each mix has its own high scores.
 - In a mix, each card says which deck it is from and, if the decks are played differently, how to play it.
 - Skipped words, and the one showing when the time runs out, come up again in a later round.
@@ -57,9 +59,12 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
   Claude Movies (Easy).
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
 - **Edit decks** on the main menu: make your own decks, and add or remove words in any deck. Removed words can be put back.
-  These changes stay on that phone only.
+  These changes stay on that phone, unless you share a deck.
+- **Share a deck** that you made, with its photos: open it in **Edit decks** and tap **Share**. On the other phone, save
+  the file and choose **Add shared deck** in **Edit decks**. It is always added as a new deck, and changes nothing else.
 - **Your own photos**: give any word that you added a photo from the gallery or the camera. Choose several at once to
-  name them one after the other. Photos are made smaller, and [never leave the phone](#where-photos-are-kept).
+  name them one after the other. Photos are made smaller, and [stay on the phone](#where-photos-are-kept)
+  unless you share the deck.
 - The built-in decks are plain text files, so you can also [add one to the game itself](#add-a-deck).
 
 **The app**
@@ -137,8 +142,17 @@ phone you can use them: add them as photos in **Edit decks**.
 
 Photos added in **Edit decks** are made smaller on the phone (at most 1280 pixels), which also takes out the place and
 time that a camera adds. They are kept in the browser's IndexedDB, in the database `emilys-charades-photos`, and are not
-sent anywhere, so they are not on your other phones either. A photo belongs to its word: deleting the word or the deck
+sent anywhere, so they are not on your other phones either. Only the file that **Share** makes has a copy of them. A photo belongs to its word: deleting the word or the deck
 deletes it, and Undo brings it back. If a photo is missing, the card shows only the word.
+
+## Files of shared decks
+
+**Share** makes `<deck name>.charades.txt`. It is JSON, but Chrome does not share files that end in `.json`:
+
+`{"app": "emilys-charades", "version": 1, "deck": {"name": "Pets", "cards": [{"name": "Rex", "detail": "Our dog", "photo": "data:image/webp;base64,..."}]}}`
+
+`detail` and `photo` are optional. A file can have 2000 words and be 48 MB; photos that do not fit are left out, and the
+game says so. The game checks everything in a file and makes the photos again before it adds a deck: see `js/deck-file.js`.
 
 ## Film ratings in Claude Movies
 

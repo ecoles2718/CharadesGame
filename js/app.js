@@ -10,6 +10,7 @@ import { MIX, cleanMix, drawEvenly, gameKey, isMix } from './mix.js';
 import { createMixUi, hasMixDialog } from './mix-ui.js';
 import { createPhotoDb, createPhotoStore } from './photos.js';
 import { PICTURE_CACHE, cleanList, fillCache, pictureUrl } from './picture-cache.js';
+import { createPickerUi, hasPicker } from './picker-ui.js';
 import { createPictureLoader } from './picture-loader.js';
 import { picturePath } from './pictures.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
@@ -184,6 +185,7 @@ function fillDeckSelect() {
   if (mixUi) deckSelect.add(new Option(mix ? `Mix: ${mix.length} decks` : 'Mix decks…', MIX));
   selectSavedDeck();
   deckSelect.disabled = false;
+  pickerUi?.update();
   showHighScores();
 }
 
@@ -213,6 +215,7 @@ function updateStart() {
   }
   $('deck-error').hidden = !failed && !isListMissing;
   showHow(chosen);
+  pickerUi?.update();
   mixUi?.update(isMix(chosen));
   matchUi?.update(fileDecks.length > 0);
 }
@@ -783,6 +786,28 @@ const mixUi = hasMixDialog() ? createMixUi({
   },
 }) : null;
 
+// ---------------------------------------------------------------- choosing a deck
+
+function chooseDeck(id) {
+  deckSelect.value = id;
+  store.saveSettings({ deckId: id });
+  updateStart();
+  showHighScores();
+}
+
+const pickerUi = hasPicker() ? createPickerUi({
+  decks: () => decks,
+  builtIn: () => fileDecks,
+  countOf: (deckId) => (deckCards.has(deckId) ? { left: cardsLeft({ deckIds: [deckId] }).length, total: cardsIn(deckId).length } : null),
+  isLoading: () => loadingDecks,
+  openDialog,
+  openMix: mixUi && mixUi.open,
+  choose(id) {
+    chooseDeck(id);
+    shownAt = now(); // a double tap must not start the game
+  },
+}) : null;
+
 // ---------------------------------------------------------------- editing the decks
 
 const deckUi = hasDeckScreen() ? createDeckUi(deckStore, {
@@ -928,9 +953,7 @@ deckSelect.addEventListener('change', () => {
     mixUi.open();
     return;
   }
-  store.saveSettings({ deckId: deckSelect.value });
-  updateStart();
-  showHighScores();
+  chooseDeck(deckSelect.value);
 });
 
 for (const radio of document.querySelectorAll('input[name="seconds"]')) {

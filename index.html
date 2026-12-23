@@ -54,9 +54,12 @@
     <div class="home-controls">
       <div class="selectors">
         <div class="field">
-          <label class="field-label" for="deck">Deck</label>
+          <label id="deck-label" class="field-label" for="deck">Deck</label>
           <div class="deck-row">
             <select id="deck" disabled><option>Loading…</option></select>
+            <button id="deck-open" class="deck-open" type="button" aria-haspopup="dialog" aria-labelledby="deck-label deck-open-name" disabled hidden>
+              <span id="deck-open-name" class="deck-open-name">Loading…</span>
+            </button>
             <button id="edit-mix" class="btn plain edit-mix" type="button" hidden>Edit mix</button>
           </div>
           <p id="deck-how" class="deck-how"></p>
@@ -107,6 +110,8 @@
       <button id="edit-back" class="btn plain back" type="button">Menu</button>
       <h2 id="edit-title" tabindex="-1">Edit decks</h2>
       <button id="deck-new" class="btn green" type="button">New deck</button>
+      <button id="deck-import" class="btn plain" type="button">Add shared deck</button>
+      <button id="deck-share" class="btn blue" type="button" hidden>Share</button>
       <button id="deck-rename" class="btn plain" type="button" hidden>Rename</button>
       <button id="deck-delete" class="btn orange" type="button" hidden>Delete</button>
     </header>
@@ -129,6 +134,8 @@
         <ul id="words" class="words" role="list" tabindex="-1"></ul>
       </div>
     </div>
+    <!-- Android dims files that are not of one of these types, and some apps save a file without a type. -->
+    <input id="deck-file" type="file" accept=".txt,.json,text/plain,application/json,application/octet-stream" hidden>
     <div id="edit-message" class="edit-message is-empty">
       <p id="edit-status" role="status"></p>
       <button id="undo" class="btn gold" type="button" hidden>Undo</button>
@@ -245,6 +252,20 @@
     </div>
   </dialog>
 
+  <dialog id="picker" class="dialog picker" aria-labelledby="picker-title">
+    <header class="picker-head">
+      <h2 id="picker-title">Choose a deck</h2>
+      <button id="picker-surprise" class="btn gold" type="button">Surprise me</button>
+      <button id="picker-mix" class="btn plain" type="button">Mix decks</button>
+      <button class="btn plain picker-close" type="button" data-close>Close</button>
+    </header>
+    <p id="picker-status" class="picker-status" role="status"></p>
+    <div class="picker-body">
+      <div id="picker-tabs" class="picker-tabs" role="tablist" aria-label="Kinds of decks"></div>
+      <div id="picker-decks" class="picker-decks" role="tabpanel"></div>
+    </div>
+  </dialog>
+
   <dialog id="mix-dialog" class="dialog mix-dialog" aria-labelledby="mix-title" aria-describedby="mix-status">
     <h2 id="mix-title">Mix decks</h2>
     <form id="mix-form" class="dialog-body mix-decks" autocomplete="off"></form>
@@ -264,6 +285,20 @@
       <p id="name-problem" class="mix-status" role="status"></p>
       <button class="btn plain" type="button" data-close>Cancel</button>
       <button id="name-done" class="btn green" type="submit" form="name-form">Make deck</button>
+    </div>
+  </dialog>
+
+  <dialog id="file-dialog" class="dialog" aria-labelledby="file-title">
+    <h2 id="file-title" class="typed"></h2>
+    <div class="dialog-body">
+      <p id="file-status" role="status"></p>
+      <progress id="file-progress" class="file-progress" aria-labelledby="file-status"></progress>
+      <p id="file-help" class="file-help" hidden>Send it to the other phone and save it there. Then choose <strong>Add shared deck</strong> in <strong>Edit decks</strong> on that phone.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="file-save" class="btn plain" type="button" hidden>Save file</button>
+      <button id="file-send" class="btn green" type="button" hidden>Share</button>
     </div>
   </dialog>
 
