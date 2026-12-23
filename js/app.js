@@ -1,37 +1,36 @@
-// Screens, input, sound and phone features. The rules of a round live in engine.js.
+// The screens, a round with its input, and the phone features. The rules of a round live in engine.js.
+import * as cardView from './card-view.js';
 import { createDeckUi, hasDeckScreen } from './deck-ui.js';
 import { DECKS_KEY, createDeckStore, wordsOf } from './decks.js';
+import { $, attempt, ignore, keepData, now, reducedMotion } from './dom.js';
 import { createRound, createTilt, parseDeck } from './engine.js';
+import { OWN_GROUP, groupDecks, howOf, labelsOf } from './groups.js';
 import { createMatchUi, hasMatchScreens } from './match-ui.js';
-import { MIX, cleanMix, drawEvenly, gameKey } from './mix.js';
+import { MIX, cleanMix, drawEvenly, gameKey, isMix } from './mix.js';
 import { createMixUi, hasMixDialog } from './mix-ui.js';
+import { createPhotoDb, createPhotoStore } from './photos.js';
+import { PICTURE_CACHE, cleanList, fillCache, pictureUrl } from './picture-cache.js';
+import { createPickerUi, hasPicker } from './picker-ui.js';
+import { createPictureLoader } from './picture-loader.js';
+import { picturePath } from './pictures.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
+import { createResultsUi, isMissed } from './results-ui.js';
+import { sound, wake } from './sound.js';
 import { createStore } from './storage.js';
-import { putLast, wordKey } from './words.js';
-
-const $ = (id) => document.getElementById(id);
-const now = () => performance.now();
-const ignore = () => {};
-/** Runs an optional browser feature; a missing or refused one is never an error. */
-const attempt = (fn) => {
-  try {
-    const result = fn();
-    result?.catch?.(ignore);
-    return result;
-  } catch {
-    return undefined;
-  }
-};
+import { createUpdates } from './updates.js';
+import { keyOf, ofLevel, putLast } from './words.js';
 
 const HINT_DELAY_MS = 700;
 const TAP_GUARD_MS = 700;
 const FLASH_MS = 350;
+const RELOAD_DELAY_MS = 400; // the history is back at home by then, and nothing could be tapped yet
+const READY_AHEAD = 4; // cards whose pictures are loaded, with the one that is showing
 
 const storage = attempt(() => window.localStorage) ?? null;
 const store = createStore(storage);
 const ratings = createRatings(storage);
 const deckStore = createDeckStore(storage);
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const photos = createPhotoStore(createPhotoDb(attempt(() => window.indexedDB)));
 
 const screens = { home: $('home'), game: $('game'), results: $('results') };
 if (hasMatchScreens()) Object.assign(screens, { turn: $('turn'), winner: $('winner') });
@@ -71,8 +70,8 @@ showTheme();
 
 const deckSelect = $('deck');
 const startButton = $('start');
-let fileDecks = []; // the built-in decks: { id, name, file }
-const fileCards = new Map(); // id of a built-in deck -> the cards in its file: { name, detail or null, deckId }
+let fileDecks = []; // the built-in decks: { id, name, file } and some of { group, level, how, tag, pictures }
+const fileCards = new Map(); // id of a built-in deck -> the cards in its file: { name, detail or null, deckId, picture or null }
 let decks = []; // the built-in decks and the own ones
 const deckCards = new Map(); // deck id -> its cards, with the changes made on this phone
 let loadingDecks = false;
@@ -83,7 +82,7 @@ const namesIn = (deckId) => cardsIn(deckId).map((card) => card.name);
 /** Called when a file has loaded, and after each change to the decks. */
 function applyChanges() {
   const data = deckStore.load();
-  decks = [...fileDecks, ...data.own.map(({ id, name }) => ({ id, name }))];
+  decks = [...fileDecks, ...data.own.map(({ id, name }) => ({ id, name, group: OWN_GROUP }))];
   deckCards.clear();
   for (const { id } of decks) {
     const words = wordsOf(data, id, fileCards.get(id));
@@ -95,6 +94,38 @@ async function fetchOk(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout?.(15000) });
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   return response;
+}
+
+const files = new Map(); // path in decks/ -> a promise of the cards in it. Several decks can share a file.
+
+function loadFile(path) {
+  if (!files.has(path)) {
+    const url = `decks/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const cards = fetchOk(url).then((response) => response.text()).then(parseDeck);
+    cards.catch(() => files.delete(path)); // it can be tried again
+    files.set(path, cards);
+  }
+  return files.get(path);
+}
+
+/** The words of a built-in deck. One with a level has some of those in the file: see decks/levels/. */
+async function loadCards({ file, level }) {
+  if (!level) return loadFile(file);
+  const [cards, levels] = await Promise.all([loadFile(file), loadFile(`levels/${file}`)]);
+  return ofLevel(cards, levels, level);
+}
+
+let isShowing = false;
+/** Many files arrive at about the same time: what they change is worked out once for all of those. */
+function showLoaded() {
+  if (isShowing) return;
+  isShowing = true;
+  setTimeout(() => {
+    isShowing = false;
+    applyChanges();
+    updateStart();
+    deckUi?.refresh();
+  });
 }
 
 async function loadDecks() {
@@ -110,23 +141,21 @@ async function loadDecks() {
     }
     await Promise.all(fileDecks.filter((deck) => !fileCards.has(deck.id)).map(async (deck) => {
       try {
-        const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
-        if (cards.length) fileCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id })));
-        applyChanges();
-        updateStart();
-        deckUi?.refresh();
+        const cards = await loadCards(deck);
+        if (cards.length) {
+          fileCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id, picture: picturePath(deck.pictures, card.name) })));
+        }
+        showLoaded();
         if (deck.id === RATED_DECK) useRatingsLink();
       } catch { /* updateStart() below reports a deck that is still missing */ }
     }));
   } catch { /* no deck list: reported below */ }
   loadingDecks = false;
-  if (!fileDecks.length) { // the own decks can still be played
-    applyChanges();
-    fillDeckSelect();
-  }
+  applyChanges();
+  if (!fileDecks.length) fillDeckSelect(); // the own decks can still be played
   updateStart();
   deckUi?.refresh();
-  if (ratingsLink) $('home-status').textContent = 'The film ratings could not be loaded. Check your connection, then open the link again.';
+  if (ratingsLink) say('The film ratings could not be loaded. Check your connection, then open the link again.');
 }
 
 /** After a change made in the editor or in another window. */
@@ -140,16 +169,23 @@ function showChangedDecks() {
 window.addEventListener('storage', (event) => {
   if (event.key !== DECKS_KEY && event.key !== null) return;
   showChangedDecks();
-  deckUi?.refresh();
+  photos.load().then(() => deckUi?.refresh());
 });
 
 function fillDeckSelect() {
   if (!decks.length) return;
-  deckSelect.replaceChildren(...decks.map((deck) => new Option(deck.name, deck.id)));
+  deckSelect.replaceChildren(...groupDecks(decks).flatMap(({ name, decks: list }) => {
+    const options = list.map((deck) => new Option(deck.name, deck.id));
+    if (!name) return options;
+    const group = Object.assign(document.createElement('optgroup'), { label: name });
+    group.append(...options);
+    return [group];
+  }));
   const mix = savedMix();
   if (mixUi) deckSelect.add(new Option(mix ? `Mix: ${mix.length} decks` : 'Mix decks…', MIX));
   selectSavedDeck();
   deckSelect.disabled = false;
+  pickerUi?.update();
   showHighScores();
 }
 
@@ -178,22 +214,63 @@ function updateStart() {
     $('deck-error-text').textContent = text;
   }
   $('deck-error').hidden = !failed && !isListMissing;
+  showHow(chosen);
+  pickerUi?.update();
   mixUi?.update(isMix(chosen));
   matchUi?.update(fileDecks.length > 0);
 }
 
+function showHow(chosen) {
+  const how = $('deck-how');
+  if (how) how.textContent = chosen?.how ?? ''; // missing only if an old copy of index.html was cached
+}
+
+// ---------------------------------------------------------------- pictures
+
+let pictureList = null; // pictures/list.json: which version of each picture there is, for its address
+
+const pictures = createPictureLoader({
+  hasPicture: (card) => Boolean(card.picture) || photos.has(card.deckId, card.name),
+  urlOf: pictureOf,
+});
+
+/** The address of the picture of a card, or null: the photo that was added here, or the one that comes with the deck. */
+async function pictureOf({ deckId, name, picture }) {
+  const photo = photos.has(deckId, name) ? await photos.url(deckId, name) : null;
+  return photo ?? (picture && pictureUrl(picture, pictureList));
+}
+
+/** Gets all pictures for offline play, in the background. What is missing after that comes when it is played. */
+async function keepPictures() {
+  if (!pictureList || !window.caches || !('serviceWorker' in navigator)) return;
+  const registration = await navigator.serviceWorker.ready;
+  await registration.update().catch(ignore);
+  await isActive(registration.installing ?? registration.waiting); // an old one would store all of them for nothing
+  const cache = await window.caches.open(PICTURE_CACHE);
+  await fillCache({ list: pictureList, cache, base: location.href, mayFetch: !navigator.connection?.saveData });
+}
+
+const isActive = (worker) => new Promise((resolve) => {
+  const check = () => { if (!worker || ['activated', 'redundant'].includes(worker.state)) resolve(); };
+  worker?.addEventListener('statechange', check);
+  check();
+});
+
+let isKeeping = false;
+async function loadPictures() {
+  if (isKeeping) return;
+  isKeeping = true;
+  try {
+    pictureList = cleanList(await (await fetchOk('pictures/list.json')).json()) ?? pictureList;
+    await keepPictures();
+  } catch { /* offline: it goes on the next time */ }
+  isKeeping = false;
+}
+window.addEventListener('online', loadPictures);
+
 // ---------------------------------------------------------------- film ratings
 
-const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
 let ratingsLink = null; // waits here until the deck is loaded
-
-const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
-
-function ratingPill(rating) {
-  const pill = element('span', 'rating', rating.toFixed(1));
-  pill.insertAdjacentHTML('afterbegin', STAR);
-  return pill;
-}
 
 /** Takes a ratings link out of the address, so it is used once. True if there was one. */
 function takeRatingsLink(state) {
@@ -210,9 +287,7 @@ function useRatingsLink() {
   // The link fits the file. What was changed on this phone does not matter: the ratings go by name.
   const loaded = ratings.useLink(ratingsLink, fileCards.get(RATED_DECK).map((card) => card.name));
   ratingsLink = null;
-  $('home-status').textContent = loaded
-    ? 'Film ratings loaded for Claude Movies.'
-    : 'These ratings are for another version of the deck.';
+  say(loaded ? 'Film ratings loaded for Claude Movies.' : 'These ratings are for another version of the deck.');
   showCredit();
 }
 
@@ -220,84 +295,6 @@ function showCredit() {
   const credit = $('credit');
   if (credit) credit.hidden = !chosenGame()?.deckIds.some(ratings.has); // missing only if an old copy of index.html was cached
 }
-
-// ---------------------------------------------------------------- sound
-
-const sound = (() => {
-  const names = ['correct', 'pass', 'tick'];
-  const files = {};
-  const buffers = {};
-  const playing = new Map(); // source -> name
-  let context = null;
-
-  const download = (name) => fetch(`sounds/${name}.mp3`)
-    .then((response) => (response.ok ? response.arrayBuffer() : null))
-    .catch(() => null);
-
-  async function prepare(name) {
-    const data = await (files[name] ?? download(name));
-    files[name] = undefined; // decoding empties the data, and a failed download may be retried
-    if (data) buffers[name] = await context.decodeAudioData(data);
-  }
-
-  return {
-    preload() { for (const name of names) files[name] = download(name); },
-    /** Must run inside a tap. Safe to call again. */
-    unlock() {
-      attempt(() => {
-        context ??= new (window.AudioContext || window.webkitAudioContext)();
-        attempt(() => context.resume());
-        for (const name of names) if (!buffers[name]) prepare(name).catch(ignore);
-      });
-    },
-    play(name) {
-      attempt(() => {
-        if (!context || !buffers[name]) return;
-        if (context.state !== 'running') {
-          attempt(() => context.resume());
-          return;
-        }
-        const source = context.createBufferSource();
-        source.buffer = buffers[name];
-        source.connect(context.destination);
-        source.onended = () => playing.delete(source);
-        playing.set(source, name);
-        source.start();
-      });
-    },
-    stop(name) {
-      for (const [source, playingName] of playing) {
-        if (name && playingName !== name) continue;
-        playing.delete(source);
-        attempt(() => source.stop());
-      }
-    },
-  };
-})();
-
-// ---------------------------------------------------------------- screen wake lock
-
-const wake = (() => {
-  let wanted = false;
-  let lock = null;
-  async function request() {
-    if (!wanted || document.hidden || !navigator.wakeLock || (lock && !lock.released)) return;
-    try {
-      const fresh = await navigator.wakeLock.request('screen');
-      if (wanted && (!lock || lock.released)) lock = fresh;
-      else fresh.release().catch(ignore);
-    } catch { /* refused: the game still works */ }
-  }
-  return {
-    request,
-    on() { wanted = true; request(); },
-    off() {
-      wanted = false;
-      attempt(() => lock?.release());
-      lock = null;
-    },
-  };
-})();
 
 // ---------------------------------------------------------------- fullscreen and landscape
 
@@ -410,92 +407,6 @@ const backGuard = (() => {
   };
 })();
 
-// ---------------------------------------------------------------- the big word
-
-const wordBox = $('word-box');
-const cardEl = $('card'); // the word and the small text under it, sized and moved as one
-const wordEl = $('word');
-const detailEl = $('detail');
-let wordAnimations = [];
-let ghost = null;
-
-/** Largest font size at which the word and its detail both fit in the box. */
-function fitWord() {
-  const width = wordBox.clientWidth;
-  const height = wordBox.clientHeight;
-  if (!width || !height || !wordEl.textContent) return;
-  const fits = (size) => {
-    cardEl.style.fontSize = `${size}px`;
-    return cardEl.scrollWidth <= width && cardEl.offsetHeight <= height;
-  };
-  const largest = () => {
-    let low = 8;
-    let high = Math.min(260, Math.floor(height * 0.85));
-    if (!fits(low)) return 0;
-    while (low < high) {
-      const middle = Math.ceil((low + high) / 2);
-      if (fits(middle)) low = middle;
-      else high = middle - 1;
-    }
-    return low;
-  };
-  cardEl.classList.remove('break', 'beside');
-  let size = largest();
-  if (detailEl.classList.contains('has-rating')) {
-    // The rating goes under the detail, or beside it where that leaves room for a clearly bigger word.
-    const under = size;
-    cardEl.classList.add('beside');
-    size = largest();
-    if (size < under * 1.12) {
-      cardEl.classList.remove('beside');
-      size = under;
-    }
-  }
-  if (size < 14) { // one enormous word: allow it to wrap anywhere
-    cardEl.classList.add('break');
-    size = largest() || 8;
-  }
-  cardEl.style.fontSize = `${size}px`;
-}
-
-function stopWordAnimation() {
-  for (const animation of wordAnimations) animation.cancel();
-  wordAnimations = [];
-  ghost?.remove();
-  ghost = null;
-}
-
-/** The real card holds the new word at once; only a copy of the old one slides away. */
-function showWord(text, detail, rating, slide) {
-  stopWordAnimation();
-  const animate = slide && !reducedMotion.matches && typeof cardEl.animate === 'function';
-  if (animate) {
-    ghost = cardEl.cloneNode(true);
-    for (const el of [ghost, ...ghost.children]) el.removeAttribute('id');
-    ghost.setAttribute('aria-hidden', 'true');
-    wordBox.append(ghost);
-  }
-  wordEl.textContent = text;
-  detailEl.textContent = (detail ?? '').replace(/ ([·/]) /g, '\u00A0$1 '); // no line starts with a separator
-  detailEl.classList.toggle('has-rating', Boolean(rating));
-  if (rating) {
-    const pill = ratingPill(rating);
-    pill.append(element('small', '', 'IMDb'));
-    detailEl.append(pill);
-  }
-  fitWord();
-  if (!animate) return;
-  const timing = { duration: 260, easing: 'ease-out' };
-  const leaving = ghost;
-  const out = leaving.animate([{ transform: 'none' }, { transform: 'translateX(100vw)' }], { ...timing, fill: 'forwards' });
-  out.onfinish = () => leaving.remove();
-  wordAnimations = [out, cardEl.animate([{ transform: 'translateX(-100vw)' }, { transform: 'none' }], timing)];
-}
-
-if ('ResizeObserver' in window) new ResizeObserver(fitWord).observe(wordBox);
-else window.addEventListener('resize', fitWord);
-document.fonts?.ready.then(fitWord);
-
 // ---------------------------------------------------------------- flash and buzz
 
 const flashEl = $('flash'); // behind the word, so the next word can be read at once
@@ -509,7 +420,12 @@ function buzz(kind) {
 function showFlash(kind) {
   stopFlash();
   flashEl.className = `flash is-${kind}`;
+  // A picture covers most of that colour, so it gets a layer of it too.
+  const tints = cardView.tints();
+  for (const tint of tints) tint.className = `tint is-${kind}`;
   attempt(() => {
+    const isSteady = isDark || reducedMotion.matches;
+    for (const tint of tints) flashes.push(tint.animate({ opacity: isSteady ? [0.5, 0.5] : [0.6, 0.6, 0] }, FLASH_MS));
     if (isDark) {
       // Light text can't be read on the bright colour, nor dark text on a half faded one:
       // the text is dark while the colour is full, and both end at the same moment.
@@ -566,10 +482,11 @@ function updateHint(time) {
 const timerEl = $('timer');
 const scoreEl = $('score');
 let round = null;
+let dealt = []; // the cards of the round, in the order in which they come up
 let finished = null; // what the "Deck finished!" dialog is about: { game, turn }
 let game = null; // what the round is played with, see gameOf()
 let matchTurn = null; // the turn of the match that the round is, or null for a normal round
-let recap = []; // every word shown: { card, mark, miss }, see MARKS; `miss` is the mark if it is not correct
+let recap = []; // every word shown, see results-ui.js
 const lastRecaps = new Map(); // deck id -> recap of the latest round with that deck since the app was opened
 let frame = 0;
 let starting = null; // an object of its own for each start, while the phone asks about the tilt sensor
@@ -590,17 +507,17 @@ function gameOf(deckIds, seconds) {
     key: gameKey(ids),
     name: isOne ? found[0].name : `Mix of ${found.length} decks`,
     nameInText: isOne ? found[0].name : `this mix of ${found.length} decks`,
+    how: howOf(found),
+    labels: labelsOf(found), // what the cards say in a mix
     deckIds: ids,
     seconds,
   };
 }
 
-const isMix = (wanted) => wanted?.deckIds.length > 1;
-
-/** The deck or mix and the time chosen on home. */
+/** The deck or mix and the time chosen on home, as it shows them: another window can have saved other ones. */
 function chosenGame() {
   const deckIds = deckSelect.value === MIX ? savedMix() ?? [] : [deckSelect.value];
-  return gameOf(deckIds, store.getSettings().seconds);
+  return gameOf(deckIds, Number(document.querySelector('input[name="seconds"]:checked').value));
 }
 
 const isLoaded = ({ deckIds }) => deckIds.every((id) => deckCards.has(id));
@@ -637,7 +554,7 @@ function startGame(wanted, turn = null) {
 function showNoWords(wanted) {
   const text = isMix(wanted) ? 'The decks in this mix have no words.' : `${wanted.name} has no words.`;
   if (!deckUi) { // an old copy of index.html was cached
-    $('home-status').textContent = text;
+    say(text);
     return;
   }
   $('empty-text').textContent = text;
@@ -647,9 +564,6 @@ function showNoWords(wanted) {
   };
   openDialog('empty-dialog');
 }
-
-const isMissed = (entry) => entry.mark !== 'correct';
-const keyOf = (card) => wordKey(card.name);
 
 /**
  * Words shown but not guessed in the latest round with a deck come up last, not straight away again.
@@ -678,7 +592,9 @@ async function beginRound(wanted, turn, cards) {
   game = wanted;
   matchTurn = turn;
   recap = [];
-  round = createRound({ words: deal(game, matchTurn, cards), durationMs: game.seconds * 1000 });
+  dealt = deal(game, matchTurn, cards);
+  pictures.prepare(dealt.slice(0, READY_AHEAD));
+  round = createRound({ words: dealt, durationMs: game.seconds * 1000 });
   shown = {};
   resetTilt();
   $('pause-overlay').hidden = true;
@@ -746,8 +662,8 @@ function draw() {
   const key = counting ? `countdown ${text}` : `word ${state.wordIndex}`;
   if (text && shown.key !== key) {
     shown.key = key;
-    if (counting) showWord(text, null, null, false);
-    else showWord(text, card.detail, ratings.get(card.deckId, text), true);
+    if (counting) cardView.showWord({ text }, false);
+    else showCard(card, state.wordIndex);
   }
   if (shown.seconds !== state.secondsLeft) {
     shown.seconds = state.secondsLeft;
@@ -758,6 +674,16 @@ function draw() {
     shown.score = state.score;
     scoreEl.textContent = `Score: ${state.score}`;
   }
+}
+
+function showCard(card, index) {
+  pictures.prepare(dealt.slice(index, index + READY_AHEAD));
+  const { name: text, detail, deckId } = card;
+  const label = game.labels.get(deckId);
+  cardView.showWord({ text, detail, rating: ratings.get(deckId, text), image: pictures.get(card), label }, true);
+  pictures.whenReady(card, (image) => {
+    if (round && dealt[round.state.wordIndex] === card) cardView.showPicture(image);
+  });
 }
 
 function bumpScore() {
@@ -795,10 +721,9 @@ function stopRound() {
   cancelAnimationFrame(frame);
   window.removeEventListener('devicemotion', onMotion);
   resetTilt();
-  stopWordAnimation();
+  cardView.clear();
   stopFlashAndBuzz();
-  wordEl.textContent = '';
-  detailEl.textContent = '';
+  pictures.prepare([]);
   wake.off();
   $('tilt-hint').hidden = true;
   $('pause-overlay').hidden = true;
@@ -807,100 +732,22 @@ function stopRound() {
 
 // ---------------------------------------------------------------- results
 
-let endReason = null;
-let recordsBefore = null; // the records this round had to beat
+const resultsUi = createResultsUi({
+  store,
+  ratings,
+  pictureOf,
+  cardsLeft,
+  canChange: () => !starting && isMeantTap(),
+  show: () => show('results'),
+  scoreChanged(turn, score) {
+    if (turn !== null) matchUi.showScore(turn, score);
+  },
+});
 
 function endRound(reason) {
-  endReason = reason;
-  recordsBefore = store.getRecords(game.key, game.seconds);
   stopRound();
   sound.stop('tick');
-  $('again').textContent = 'Play Again';
-  if ($('result-board')) $('result-board').hidden = matchTurn === null; // missing only if an old copy of index.html was cached
-  screens.results.classList.toggle('in-match', matchTurn !== null);
-  saveAndShowScore();
-  $('recap').replaceChildren(...recap.map(recapItem));
-  ($('recap-panel') ?? $('recap')).hidden = !recap.length; // no panel only if an old copy of index.html was cached
-  announceMark('');
-  show('results');
-  $('recap').scrollTop = 0;
-  $('result-message').focus({ preventScroll: true });
-}
-
-/** Works out the whole result from the marks, so it can run again after each change of a mark. */
-function saveAndShowScore() {
-  const score = recap.filter((entry) => entry.mark === 'correct').length;
-  const { best, bestEver } = store.submitScore(game.key, game.seconds, score, recordsBefore);
-  const isHigh = best === 'new';
-  let message = "Incredible! You're a star! 🌟\nYour amazing score is:";
-  if (isHigh) message = 'NEW HIGH SCORE!';
-  else if (score === 0) message = 'A valiant effort!\nYour score was:';
-  else if (score < 10) message = 'Nice one!\nYour final score is:';
-  else if (score < 20) message = 'Wow, great job!\nYour score:';
-  $('result-message').textContent = message;
-  $('result-score').textContent = String(score);
-  const notes = [];
-  if (best === 'first') notes.push(`First high score for ${game.nameInText} at ${game.seconds} seconds.`);
-  else if (!best && recordsBefore.best) notes.push(`Score to beat: ${recordsBefore.best}`);
-  if (bestEver && recordsBefore.bestEver) notes.push('Your best ever!');
-  const left = new Set(cardsLeft(game).map(keyOf));
-  if (!left.size) notes.push(`That's every word in this ${isMix(game) ? 'mix' : 'deck'}!`);
-  else if (endReason === 'words') notes.push(wordsLeftNote(left));
-  $('result-note').textContent = notes.join('\n');
-  screens.results.classList.toggle('is-high', isHigh);
-  if (matchTurn !== null) matchUi.showScore(matchTurn, score);
-  return score;
-}
-
-/** Every word was shown. Those left were skipped, or a mix has another word of the same name in a second deck. */
-function wordsLeftNote(left) {
-  const skipped = new Set(recap.filter(isMissed).map((entry) => keyOf(entry.card)));
-  const isOne = left.size === 1;
-  if ([...left].every((key) => skipped.has(key))) {
-    return isOne ? 'Only the word you skipped is left.' : `Only the ${left.size} words you skipped are left.`;
-  }
-  return isOne ? 'Only 1 word is left.' : `Only ${left.size} words are left.`;
-}
-
-const MARKS = {
-  correct: ['Correct', 'is-correct'],
-  skip: ['Skipped', 'is-skip'],
-  null: ['Time ran out', 'is-time'],
-};
-
-function recapItem(entry) {
-  const { name, detail, deckId } = entry.card;
-  const row = element('button', 'recap-item', '');
-  row.type = 'button';
-  row.append(element('span', 'recap-word', name));
-  const rating = ratings.get(deckId, name);
-  if (detail || rating) row.append(element('span', 'recap-detail', detail ?? ''));
-  if (rating) row.lastChild.prepend(ratingPill(rating));
-  const markEl = element('span', '', '');
-  row.append(markEl);
-  const showMark = () => {
-    const [label, colour] = MARKS[entry.mark];
-    markEl.textContent = label;
-    markEl.className = `recap-mark ${colour}${entry.miss ? '' : ' was-time'}`;
-    return label;
-  };
-  showMark();
-  row.addEventListener('click', () => {
-    if (starting || !isMeantTap()) return;
-    entry.mark = entry.mark === 'correct' ? entry.miss : 'correct';
-    if (entry.mark === 'correct') store.markSeen(deckId, name);
-    else store.unmarkSeen(deckId, name);
-    const label = showMark();
-    announceMark(`${name}: ${label}. Score: ${saveAndShowScore()}`);
-  });
-  const item = element('li', '', '');
-  item.append(row);
-  return item;
-}
-
-function announceMark(text) {
-  const status = $('recap-status');
-  if (status) status.textContent = text; // missing only if an old copy of index.html was cached
+  resultsUi.show({ game, turn: matchTurn, recap, reason });
 }
 
 function playAgain() {
@@ -918,7 +765,9 @@ function goHome() {
   showHighScores();
   matchUi?.update(fileDecks.length > 0);
   show('home');
+  $('home-title')?.focus({ preventScroll: true }); // missing only if an old copy of index.html was cached
   backGuard.disarm();
+  setTimeout(updates.apply, RELOAD_DELAY_MS);
 }
 
 // ---------------------------------------------------------------- a mix of decks
@@ -937,6 +786,28 @@ const mixUi = hasMixDialog() ? createMixUi({
   },
 }) : null;
 
+// ---------------------------------------------------------------- choosing a deck
+
+function chooseDeck(id) {
+  deckSelect.value = id;
+  store.saveSettings({ deckId: id });
+  updateStart();
+  showHighScores();
+}
+
+const pickerUi = hasPicker() ? createPickerUi({
+  decks: () => decks,
+  builtIn: () => fileDecks,
+  countOf: (deckId) => (deckCards.has(deckId) ? { left: cardsLeft({ deckIds: [deckId] }).length, total: cardsIn(deckId).length } : null),
+  isLoading: () => loadingDecks,
+  openDialog,
+  openMix: mixUi && mixUi.open,
+  choose(id) {
+    chooseDeck(id);
+    shownAt = now(); // a double tap must not start the game
+  },
+}) : null;
+
 // ---------------------------------------------------------------- editing the decks
 
 const deckUi = hasDeckScreen() ? createDeckUi(deckStore, {
@@ -946,7 +817,11 @@ const deckUi = hasDeckScreen() ? createDeckUi(deckStore, {
   loadDecks,
   openDialog,
   goHome,
-  changed: showChangedDecks,
+  photos,
+  changed() {
+    keepData();
+    showChangedDecks();
+  },
   wordAdded: (deckId, name) => store.unmarkSeen(deckId, name),
   deckDeleted: (deckId) => store.forgetDeck(deckId),
   show() {
@@ -1011,8 +886,20 @@ $('menu')?.addEventListener('click', () => {
 
 document.addEventListener('visibilitychange', () => {
   visibilityChangedAt = now();
-  if (document.hidden) pauseRound();
-  else wake.request();
+  if (document.hidden) {
+    pauseRound();
+  } else {
+    wake.request();
+    updates.check();
+  }
+});
+
+// ---------------------------------------------------------------- updates
+
+const updates = createUpdates({
+  /** Nothing would be lost if the page was loaded again now, and nobody is reading a message. */
+  isIdle: () => view === 'home' && !starting && !ratingsLink && !document.querySelector('dialog[open]')
+    && !$('home-status').textContent && !deckUi?.isBusy() && !photos.isBusy(),
 });
 
 // ---------------------------------------------------------------- home
@@ -1028,6 +915,13 @@ function showHighScores() {
   showCredit();
 }
 
+/** A message on home. It is under the buttons, which on a small phone is below the edge of the screen. */
+function say(text) {
+  const status = $('home-status');
+  status.textContent = text;
+  status.scrollIntoView({ block: 'nearest' });
+}
+
 function openDialog(id) {
   const dialog = $(id);
   if (!dialog.open) dialog.showModal();
@@ -1037,13 +931,15 @@ for (const button of document.querySelectorAll('[data-close]')) {
   button.addEventListener('click', () => button.closest('dialog').close());
 }
 
-startButton.addEventListener('click', () => startGame(chosenGame()));
+startButton.addEventListener('click', () => {
+  if (isMeantTap()) startGame(chosenGame());
+});
 $('how').addEventListener('click', () => openDialog('how-dialog'));
 $('reset').addEventListener('click', () => openDialog('reset-dialog'));
 $('reset-yes').addEventListener('click', () => {
   store.resetSeen();
   $('reset-dialog').close();
-  $('home-status').textContent = 'Done! All words can come up again.';
+  say('Done! All words can come up again.');
 });
 $('finished-yes').addEventListener('click', () => {
   $('finished-dialog').close();
@@ -1057,9 +953,7 @@ deckSelect.addEventListener('change', () => {
     mixUi.open();
     return;
   }
-  store.saveSettings({ deckId: deckSelect.value });
-  updateStart();
-  showHighScores();
+  chooseDeck(deckSelect.value);
 });
 
 for (const radio of document.querySelectorAll('input[name="seconds"]')) {
@@ -1088,6 +982,7 @@ showHighScores();
 backGuard.tookLink();
 backGuard.sync();
 sound.preload();
-loadDecks();
-
-if ('serviceWorker' in navigator) attempt(() => navigator.serviceWorker.register('sw.js'));
+photos.load().then(() => deckUi?.refresh());
+updates.check();
+loadDecks().then(loadPictures);
+window.hasStarted = true; // see index.html

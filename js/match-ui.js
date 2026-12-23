@@ -1,12 +1,10 @@
 // The screens of a match: setting it up, handing over the phone, the running score and the winner.
 // The rules live in match.js, and the turns themselves are normal rounds, played by app.js.
+import { $, element } from './dom.js';
 import {
   createMatchStore, currentTurn, isOver, newMatch, newWordsFirst, playerOf, rematch, roundOf, scoresOf, totals,
   winnerOf, withScore, withShown,
 } from './match.js';
-
-const $ = (id) => document.getElementById(id);
-const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
 
 /** False if an old copy of index.html was cached: then there are no matches, only normal rounds. */
 export const hasMatchScreens = () => Boolean($('match') && $('turn') && $('winner') && $('match-dialog'));
@@ -70,6 +68,7 @@ export function createMatchUi(storage, app) {
   }
 
   $('match').addEventListener('click', () => {
+    if (!app.isMeantTap()) return;
     const match = store.getMatch();
     if (!match) {
       openSetup();
@@ -117,6 +116,7 @@ export function createMatchUi(storage, app) {
       const name = match.names[playerOf(match)];
       $('turn-count').textContent = `Turn ${roundOf(match)} of ${match.turns}`;
       $('turn-game').textContent = `${game.name}, ${game.seconds} seconds`;
+      if ($('turn-how')) $('turn-how').textContent = game.how; // missing only if an old copy of index.html was cached
       setBigName($('turn-name'), `${name}'s turn`);
       showBoard($('turn-board'), match, playerOf(match));
       updateTurnStart(app.deckState(game));
@@ -138,7 +138,9 @@ export function createMatchUi(storage, app) {
     $('turn-status').textContent = state === 'failed' ? 'The words could not be loaded. Check your connection.' : '';
   }
 
-  $('continue').addEventListener('click', showNext);
+  $('continue').addEventListener('click', () => {
+    if (app.isMeantTap()) showNext();
+  });
   $('turn-start').addEventListener('click', () => {
     if (!app.isMeantTap()) return;
     const match = store.getMatch();

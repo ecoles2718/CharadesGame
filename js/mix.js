@@ -1,6 +1,6 @@
 // The rules for playing several decks at once. No DOM and no saved data.
 import { shuffle } from './engine.js';
-import { partnerOf, wordKey } from './words.js';
+import { familyOf, wordKey } from './words.js';
 
 /** The choice "a mix" in the deck list and in the settings, where a deck has its id. No deck may have this id. */
 export const MIX = 'mix';
@@ -12,6 +12,9 @@ export function cleanMix(raw, known) {
   const ids = [...new Set(raw)].filter((id) => typeof id === 'string' && id && (!known || known.includes(id)));
   return ids.length >= MIN_DECKS ? ids : null;
 }
+
+/** Does this game, with its `deckIds`, have more than one deck? */
+export const isMix = (game) => game?.deckIds.length > 1;
 
 /**
  * What the high scores of a game are kept under: the id of its deck, or for a mix something like
@@ -28,8 +31,8 @@ export const isMixWith = (key, deckId) => key.startsWith('mix:')
 
 /**
  * Shuffles the cards of one or more decks. Each next card comes from a random deck of those that have cards
- * left, so a big deck does not drown a small one. A name that is in several decks comes up once, and if a
- * matching deck has it with small text, it comes with that.
+ * left, so a big deck does not drown a small one. A name that is in several decks comes up once, and if a deck
+ * of the same family has it with small text, it comes with that.
  */
 export function drawEvenly(cards, random = Math.random) {
   const byDeck = new Map();
@@ -39,7 +42,8 @@ export function drawEvenly(cards, random = Math.random) {
   }
   let piles = [...byDeck.values()].map((pile) => shuffle(pile, random));
   const withDetail = new Map(cards.filter((card) => card.detail).map((card) => [`${card.deckId} ${wordKey(card.name)}`, card]));
-  const best = (card) => (card.detail ? card : withDetail.get(`${partnerOf(card.deckId)} ${wordKey(card.name)}`) ?? card);
+  const best = (card) => (card.detail ? card : familyOf(card.deckId)
+    .map((deckId) => withDetail.get(`${deckId} ${wordKey(card.name)}`)).find(Boolean) ?? card);
   const used = new Set();
   const drawn = [];
   while (piles.length) {

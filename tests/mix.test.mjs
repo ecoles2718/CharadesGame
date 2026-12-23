@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MIX, cleanMix, drawEvenly, gameKey } from '../js/mix.js';
+import { MIX, cleanMix, drawEvenly, gameKey, isMix } from '../js/mix.js';
 import { putLast } from '../js/words.js';
 
 const deck = (deckId, ...names) => names.map((name) => ({ name, detail: null, deckId }));
@@ -37,6 +37,12 @@ test('the high-score key does not depend on the order, and one deck keeps its ow
   const ids = ['b', 'a'];
   gameKey(ids);
   assert.deepEqual(ids, ['b', 'a']);
+});
+
+test('a game with several decks is a mix', () => {
+  assert.equal(isMix({ deckIds: ['a', 'b'] }), true);
+  assert.equal(isMix({ deckIds: ['a'] }), false);
+  assert.equal(isMix(null), false);
 });
 
 test('no deck in the list has the id that stands for a mix', () => {
@@ -104,12 +110,15 @@ test('late cards come after all others, and both parts are drawn evenly', () => 
   assert.ok(share > 0.46 && share < 0.54, String(share));
 });
 
-test('a word of two matching decks comes with its small text, whichever deck it is drawn from', () => {
+test('a word of two decks of one family comes with its small text, whichever deck it is drawn from', () => {
   const plain = { name: 'Alpha', detail: null, deckId: 'films' };
   const full = { name: 'ALPHA', detail: 'Directed by A', deckId: 'claude-films' };
   const other = { name: 'Alpha', detail: 'A letter', deckId: 'letters' };
   for (const random of [() => 0, () => 0.99]) {
     assert.deepEqual(drawEvenly([plain, full], random), [full]);
   }
-  assert.deepEqual(drawEvenly([plain, other], () => 0), [plain]); // not a matching deck: another meaning
+  const easy = { ...plain, deckId: 'claude-films-easy' };
+  assert.deepEqual(drawEvenly([easy, full], () => 0), [full]);
+  assert.deepEqual(drawEvenly([plain, { ...full, deckId: 'claude-films-hard' }], () => 0)[0].detail, 'Directed by A');
+  assert.deepEqual(drawEvenly([plain, other], () => 0), [plain]); // not the same family: another meaning
 });

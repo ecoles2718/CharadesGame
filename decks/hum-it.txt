@@ -1,0 +1,162 @@
+Bohemian Rhapsody | Queen
+We Will Rock You | Queen
+Don't Stop Me Now | Queen
+We Are the Champions | Queen
+Another One Bites the Dust | Queen
+Hey Jude | The Beatles
+Yellow Submarine | The Beatles
+Let It Be | The Beatles
+Here Comes the Sun | The Beatles
+Yesterday | The Beatles
+Dancing Queen | ABBA
+Mamma Mia | ABBA
+Waterloo | ABBA
+Gimme! Gimme! Gimme! | ABBA
+Billie Jean | Michael Jackson
+Thriller | Michael Jackson
+Beat It | Michael Jackson
+Smooth Criminal | Michael Jackson
+I Will Always Love You | Whitney Houston
+I Wanna Dance with Somebody | Whitney Houston
+Like a Prayer | Madonna
+Never Gonna Give You Up | Rick Astley
+Take On Me | a-ha
+Sweet Child o' Mine | Guns N' Roses
+Eye of the Tiger | Survivor
+Livin' on a Prayer | Bon Jovi
+The Final Countdown | Europe
+Africa | Toto
+Don't Stop Believin' | Journey
+Sweet Caroline | Neil Diamond
+Girls Just Want to Have Fun | Cyndi Lauper
+Wake Me Up Before You Go-Go | Wham!
+Smells Like Teen Spirit | Nirvana
+Wonderwall | Oasis
+Don't Look Back in Anger | Oasis
+Wannabe | Spice Girls
+...Baby One More Time | Britney Spears
+Barbie Girl | Aqua
+Torn | Natalie Imbruglia
+I Want It That Way | Backstreet Boys
+Angels | Robbie Williams
+My Heart Will Go On | Celine Dion
+Macarena | Los del Río
+Mambo No. 5 | Lou Bega
+Who Let the Dogs Out | Baha Men
+Mr. Brightside | The Killers
+Seven Nation Army | The White Stripes
+Hey Ya! | OutKast
+Crazy in Love | Beyoncé
+Single Ladies | Beyoncé
+Umbrella | Rihanna
+Poker Face | Lady Gaga
+Bad Romance | Lady Gaga
+Rolling in the Deep | Adele
+Someone Like You | Adele
+Call Me Maybe | Carly Rae Jepsen
+Gangnam Style | Psy
+Happy | Pharrell Williams
+Uptown Funk | Mark Ronson ft. Bruno Mars
+Shake It Off | Taylor Swift
+Love Story | Taylor Swift
+Shape of You | Ed Sheeran
+Despacito | Luis Fonsi
+Old Town Road | Lil Nas X
+Bad Guy | Billie Eilish
+Blinding Lights | The Weeknd
+Dance Monkey | Tones and I
+Levitating | Dua Lipa
+As It Was | Harry Styles
+Flowers | Miley Cyrus
+Viva la Vida | Coldplay
+Yellow | Coldplay
+I Gotta Feeling | Black Eyed Peas
+Toxic | Britney Spears
+Valerie | Mark Ronson ft. Amy Winehouse
+Hallelujah | Leonard Cohen
+Imagine | John Lennon
+Respect | Aretha Franklin
+I Will Survive | Gloria Gaynor
+Stayin' Alive | Bee Gees
+Y.M.C.A. | Village People
+Singin' in the Rain | Gene Kelly
+Over the Rainbow | The Wizard of Oz
+Let It Go | Frozen
+Circle of Life | The Lion King
+Hakuna Matata | The Lion King
+Under the Sea | The Little Mermaid
+A Whole New World | Aladdin
+You've Got a Friend in Me | Toy Story
+How Far I'll Go | Moana
+We Don't Talk About Bruno | Encanto
+Supercalifragilisticexpialidocious | Mary Poppins
+Do-Re-Mi | The Sound of Music
+Ghostbusters | Ray Parker Jr.
+Star Wars main theme | John Williams
+The Imperial March | John Williams
+Indiana Jones theme | John Williams
+Jurassic Park theme | John Williams
+Jaws theme | John Williams
+Harry Potter (Hedwig's Theme) | John Williams
+Superman theme | John Williams
+James Bond theme | Monty Norman
+Mission: Impossible theme | Lalo Schifrin
+The Pink Panther theme | Henry Mancini
+Pirates of the Caribbean theme | Klaus Badelt
+Back to the Future theme | Alan Silvestri
+The Good, the Bad and the Ugly | Ennio Morricone
+Rocky theme (Gonna Fly Now) | Bill Conti
+The Simpsons theme | Danny Elfman
+The Addams Family theme | TV theme
+Friends theme | The Rembrandts
+Game of Thrones theme | Ramin Djawadi
+Doctor Who theme | Ron Grainer
+The X-Files theme | Mark Snow
+Stranger Things theme | Kyle Dixon & Michael Stein
+Pokémon theme | TV theme
+SpongeBob SquarePants theme | TV theme
+Scooby-Doo theme | TV theme
+Thomas the Tank Engine theme | TV theme
+Postman Pat theme | TV theme
+Bob the Builder theme | TV theme
+EastEnders theme | TV theme
+Coronation Street theme | TV theme
+Match of the Day theme | TV theme
+Countdown clock music | Countdown
+Super Mario Bros. theme | Koji Kondo
+The Legend of Zelda theme | Koji Kondo
+Tetris theme | Korobeiniki, folk tune
+Sonic Green Hill Zone | Masato Nakamura
+Jingle Bells | Christmas carol
+Silent Night | Christmas carol
+We Wish You a Merry Christmas | Christmas carol
+Deck the Halls | Christmas carol
+O Come, All Ye Faithful | Christmas carol
+Away in a Manger | Christmas carol
+Good King Wenceslas | Christmas carol
+All I Want for Christmas Is You | Mariah Carey
+Last Christmas | Wham!
+Fairytale of New York | The Pogues
+Happy Birthday to You | Traditional
+Auld Lang Syne | Traditional
+Twinkle, Twinkle, Little Star | Nursery rhyme
+Baa, Baa, Black Sheep | Nursery rhyme
+Row, Row, Row Your Boat | Nursery rhyme
+Old MacDonald Had a Farm | Nursery rhyme
+Incy Wincy Spider | Nursery rhyme
+Humpty Dumpty | Nursery rhyme
+The Wheels on the Bus | Nursery rhyme
+Für Elise | Beethoven
+Ode to Joy | Beethoven
+Symphony No. 5 | Beethoven
+Eine kleine Nachtmusik | Mozart
+The Four Seasons: Spring | Vivaldi
+The Blue Danube | Johann Strauss II
+William Tell Overture | Rossini
+In the Hall of the Mountain King | Grieg
+Dance of the Sugar Plum Fairy | Tchaikovsky
+Swan Lake | Tchaikovsky
+Ride of the Valkyries | Wagner
+Can-can | Offenbach
+Wedding March | Mendelssohn
+The Entertainer | Scott Joplin

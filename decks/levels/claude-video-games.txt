@@ -1,0 +1,400 @@
+Silent Hill 2 | medium
+Super Mario Bros. | easy
+Hollow Knight: Silksong | medium hard
+Risk of Rain 2 | medium hard
+Roblox | easy
+Heroes of Might and Magic III | hard
+Sleeping Dogs | medium hard
+Rayman Legends | medium
+Horizon Zero Dawn | medium
+Castlevania: Symphony of the Night | hard
+Cities: Skylines | medium
+Gran Turismo | easy
+Hades | medium
+Dredge | hard
+The Last of Us | easy
+Prey | medium
+Project Zomboid | medium hard
+Left 4 Dead 2 | medium
+Phoenix Wright: Ace Attorney | medium
+Dave the Diver | medium
+Super Meat Boy | medium
+Flappy Bird | easy
+Donkey Kong Bananza | medium
+Beat Saber | easy
+Forza Horizon 5 | medium
+Ghost of Tsushima | medium
+EarthBound | hard
+Bayonetta | medium
+Astro Bot | medium
+Pentiment | hard
+Solitaire | easy
+Battlefield 1942 | hard
+Inside | medium
+Plants vs. Zombies | easy
+Super Mario 64 | easy
+Metaphor: ReFantazio | hard
+Sea of Stars | hard
+Snake | easy
+Day of the Tentacle | hard
+Uncharted 4: A Thief’s End | medium
+Conker’s Bad Fur Day | hard
+Dark Souls | easy medium
+Europa Universalis IV | hard
+Apex Legends | easy medium
+Satisfactory | medium
+Returnal | hard
+Gang Beasts | medium
+Dead Space | medium
+Hi-Fi Rush | hard
+Yoshi’s Island | medium
+Knights of the Old Republic | medium
+Clash of Clans | easy
+Nintendogs | easy
+Bloodborne | medium
+Pokémon GO | easy
+Hitman | easy
+Final Fantasy XIV | medium
+Borderlands 2 | medium
+Dead by Daylight | medium
+QWOP | medium
+Spore | medium
+Detroit: Become Human | medium
+Balatro | medium
+Deus Ex | hard
+Plague Inc. | easy medium
+Sly Cooper | medium
+Thief | hard
+Disco Elysium | medium hard
+A Plague Tale: Innocence | hard
+Life is Strange | medium
+Lemmings | easy medium
+Soulcalibur | medium
+Pong | easy
+Psychonauts | medium hard
+Zelda: Tears of the Kingdom | easy medium
+Total War: Warhammer | medium hard
+Grand Theft Auto V | easy
+Surgeon Simulator | easy medium
+Black & White | medium hard
+Rome: Total War | medium hard
+Dying Light | medium
+Fire Emblem: Three Houses | medium
+Rocket League | easy
+Pokémon Snap | medium
+Animal Crossing: New Horizons | easy
+The Last Guardian | hard
+Outer Wilds | hard
+Madden NFL | medium
+Zelda: Majora’s Mask | medium
+Stardew Valley | easy medium
+Paper Mario | easy medium
+Spyro the Dragon | easy
+Candy Crush Saga | easy
+Grim Fandango | hard
+Destiny 2 | medium
+Valorant | medium hard
+Crash Bandicoot | easy
+Deep Rock Galactic | medium hard
+Max Payne | medium hard
+LittleBigPlanet | easy medium
+PUBG | easy medium
+Oblivion | medium
+Bastion | hard
+Mortal Kombat | easy
+Pokémon Red and Blue | easy
+Batman: Arkham Asylum | easy medium
+Marvel’s Spider-Man | easy
+Pikmin | medium hard
+Theme Hospital | medium hard
+Mirror’s Edge | medium
+Days Gone | medium
+Demon’s Souls | hard
+Oxenfree | hard
+Duke Nukem 3D | medium hard
+NBA 2K | medium
+Firewatch | medium
+Ghosts ’n Goblins | hard
+Super Smash Bros. Ultimate | easy
+Tekken 3 | easy
+Katamari Damacy | hard
+No Man’s Sky | medium
+Tunic | hard
+Heroes of the Storm | hard
+Professor Layton | medium
+Crusader Kings III | hard
+Portal | easy
+Gears of War | easy medium
+Frogger | easy
+Lethal Company | medium
+Jak and Daxter | medium
+Fortnite | easy
+Dungeon Keeper | medium
+Bejeweled | medium
+Split Fiction | medium
+Getting Over It | easy medium
+Starfield | medium
+BioShock | easy medium
+EVE Online | medium
+The Talos Principle | hard
+The Binding of Isaac | medium hard
+Mount & Blade II: Bannerlord | hard
+Elden Ring | easy medium
+Ico | hard
+Quake | medium hard
+Valheim | medium
+Overwatch | easy medium
+Terraria | easy medium
+Sonic Adventure 2 | medium
+Factorio | medium
+Fruit Ninja | easy
+Assassin’s Creed II | easy medium
+Fable | medium
+Civilization VI | medium
+Path of Exile | hard
+PaRappa the Rapper | hard
+Minecraft | easy
+Cuphead | easy medium
+GTA: Vice City | easy
+Black Myth: Wukong | medium
+Super Mario World | easy medium
+Wolfenstein | medium
+Braid | hard
+The Outer Worlds | hard
+Clair Obscur: Expedition 33 | medium
+Guitar Hero | easy
+This War of Mine | medium
+Okami | hard
+Fall Guys | easy
+XCOM 2 | hard
+Clash Royale | easy medium
+God of War | easy
+Hearts of Iron IV | hard
+Minesweeper | easy
+Age of Empires II | easy medium
+RollerCoaster Tycoon | easy
+Galaga | medium
+Star Wars Battlefront II | medium
+Metal Gear Solid | easy medium
+Skyrim | easy
+Journey | medium
+Little Nightmares | medium
+Return of the Obra Dinn | hard
+Octopath Traveler | hard
+Dragon’s Dogma | hard
+Burnout Paradise | medium
+Command & Conquer: Red Alert | medium
+The Witness | hard
+Arc Raiders | hard
+Far Cry 3 | medium
+It Takes Two | medium
+Slay the Spire | medium
+Just Dance | easy
+Indiana Jones and the Great Circle | medium
+Temple Run | easy
+Wii Fit | easy
+Doki Doki Literature Club! | medium
+Cyberpunk 2077 | easy medium
+Dragon Quest XI | hard
+Peggle | medium
+Super Metroid | medium
+Geometry Dash | easy medium
+Into the Breach | hard
+Resident Evil 4 | easy medium
+Escape from Tarkov | medium
+Zelda: Breath of the Wild | easy
+Poppy Playtime | medium
+The Stanley Parable | medium
+Human: Fall Flat | easy medium
+Hotline Miami | medium
+Undertale | medium
+Hogwarts Legacy | easy
+Genshin Impact | medium
+Call of Duty: Black Ops | easy
+The Witcher 3: Wild Hunt | easy
+Lies of P | hard
+Celeste | medium
+Golden Axe | hard
+Kingdom Come: Deliverance | hard
+Tony Hawk’s Pro Skater 2 | medium
+Divinity: Original Sin 2 | medium
+Guilty Gear Strive | hard
+Yakuza: Like a Dragon | hard
+Yakuza 0 | hard
+Devil May Cry 5 | medium
+SOMA | hard
+Space Invaders | easy
+RuneScape | medium
+Street Fighter II | easy
+Ring Fit Adventure | medium
+Football Manager | easy medium
+Metal Slug | hard
+Fez | hard
+Hollow Knight | medium
+Star Fox 64 | hard
+Super Mario Galaxy | medium
+Dishonored | medium
+Doodle Jump | medium
+Stellaris | hard
+Shenmue | hard
+Mario Kart 8 Deluxe | easy
+Angry Birds | easy
+Limbo | medium
+Outlast | medium
+Assassin’s Creed Odyssey | easy medium
+Metroid Dread | medium
+Darkest Dungeon | hard
+Until Dawn | medium
+Microsoft Flight Simulator | easy medium
+Zelda: Ocarina of Time | easy medium
+Cult of the Lamb | medium
+Monster Hunter: World | medium
+Dance Dance Revolution | easy medium
+BioShock Infinite | medium
+Splinter Cell | medium
+Subway Surfers | easy
+Red Dead Redemption 2 | easy
+Superliminal | hard
+Dwarf Fortress | hard
+Bully | hard
+A Way Out | medium
+Control | medium
+Euro Truck Simulator 2 | medium
+Transistor | hard
+Pokémon Gold and Silver | medium
+Kirby and the Forgotten Land | medium
+Bubble Bobble | hard
+Star Wars Jedi: Fallen Order | medium
+Streets of Rage | medium
+Spelunky | medium hard
+Amnesia: The Dark Descent | medium
+Asteroids | easy
+PowerWash Simulator | easy
+Gone Home | hard
+Overcooked | easy
+Hearthstone | medium
+Brain Training | easy medium
+Baba Is You | hard
+SimCity | easy
+Inscryption | hard
+Farming Simulator | easy
+The Wolf Among Us | hard
+Dead Rising | medium
+GoldenEye 007 | easy medium
+Don’t Starve | hard
+Papers, Please | medium
+Donkey Kong | easy
+Crash Team Racing | easy medium
+Sekiro: Shadows Die Twice | medium
+Mario Party | easy
+Wii Sports | easy
+Phasmophobia | medium
+Mega Man 2 | hard
+Rain World | hard
+Slime Rancher | medium
+Final Fantasy X | medium
+Shadow of the Colossus | medium
+Frostpunk | hard
+Team Fortress 2 | medium
+SSX Tricky | hard
+Tomb Raider | easy
+World of Warcraft | easy
+Alien: Isolation | medium
+Luigi’s Mansion | easy
+Super Mario Odyssey | easy
+Bendy and the Ink Machine | medium
+Ark: Survival Evolved | medium
+Danganronpa | hard
+Resident Evil 2 | medium
+Dragon Age: Origins | hard
+Sonic the Hedgehog | easy
+Banjo-Kazooie | medium
+South Park: The Stick of Truth | medium
+Unpacking | medium
+What Remains of Edith Finch | medium
+Broken Sword | medium
+L.A. Noire | medium
+Monkey Island | medium
+Hellblade: Senua’s Sacrifice | medium
+Planet Zoo | medium
+R.E.P.O. | medium
+Contra | medium
+Super Mario Maker | medium
+Chrono Trigger | medium
+Marvel Rivals | medium
+Garry’s Mod | medium
+The Forest | medium
+Alan Wake | medium
+Anno 1800 | hard
+Monument Valley | medium
+The Sims | easy
+Watch Dogs | medium
+WarioWare | medium
+Prince of Persia | medium
+A Short Hike | hard
+Ratchet & Clank | medium
+Palworld | medium
+Jet Set Radio | hard
+Lego Star Wars | easy
+Kingdom Hearts | medium
+Ghost of Yōtei | hard
+Kerbal Space Program | easy medium
+Rock Band | medium
+Payday 2 | medium
+Final Fantasy VII | medium
+Unreal Tournament | medium
+League of Legends | medium
+F-Zero | medium hard
+Spiritfarer | hard
+Among Us | easy
+Myst | medium hard
+Warcraft III | medium
+Call of Duty: Modern Warfare | easy
+Shovel Knight | medium
+Cut the Rope | easy
+Helldivers 2 | medium
+Assassin’s Creed Valhalla | easy medium
+Rust | medium
+RimWorld | medium
+Doom | easy
+Vampire Survivors | medium
+FIFA | easy
+Peak | medium
+Dead Cells | medium hard
+Warframe | hard
+Morrowind | hard
+Honkai: Star Rail | hard
+Baldur’s Gate 3 | easy medium
+Pac-Man | easy
+Diablo II | medium
+Sea of Thieves | easy medium
+Persona 4 Golden | hard
+Stray | easy medium
+Goat Simulator | easy
+Untitled Goose Game | easy
+Xenoblade Chronicles | hard
+Oxygen Not Included | hard
+Rainbow Six Siege | medium
+Persona 5 | medium
+Crazy Taxi | medium
+Titanfall 2 | hard
+Counter-Strike | medium
+Blue Prince | hard
+NieR: Automata | hard
+Worms Armageddon | medium
+Double Dragon | medium
+Half-Life 2 | medium
+Mass Effect | medium
+Heavy Rain | medium
+GTA: San Andreas | easy
+Deltarune | medium
+StarCraft | medium
+Splatoon | easy medium
+Dota 2 | medium
+Halo: Combat Evolved | easy
+Death Stranding | medium
+Fallout: New Vegas | medium
+Five Nights at Freddy’s | easy
+Tetris | easy
+Subnautica | medium
+System Shock | hard

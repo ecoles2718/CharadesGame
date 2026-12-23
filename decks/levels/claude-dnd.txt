@@ -1,0 +1,664 @@
+White Dragon | easy
+Shadowfell | medium
+Flameskull | hard
+Wisdom | easy
+Grappling Hook | easy
+Ettin | hard
+Adopting a Goblin | easy medium
+Dancing Lights | medium
+Puzzle | easy
+Control Weather | medium
+Owlbear | easy
+Tempest Domain | hard
+Bone Devil | hard
+Way of Shadow | hard
+Miniature | easy
+College of Valor | hard
+Hunter’s Mark | medium
+Hex | medium
+Telepathy | easy
+Hunger of Hadar | hard
+Boots of Striding and Springing | hard
+Sphinx | easy
+Ranger | easy
+Rules Lawyer | medium
+Wish | easy
+Kuo-toa | hard
+Vecna | medium hard
+Duergar | hard
+Channel Divinity | hard
+Mirror Image | medium
+Revivify | medium
+Counterspell | easy medium
+Mordenkainen’s Faithful Hound | hard
+Flaming Sphere | hard
+Disguise Self | easy medium
+Bless | medium
+Sentinel | hard
+Drow | medium hard
+Grappled | medium
+Hit Points | easy
+Sigil | hard
+Bigby’s Hand | hard
+Mending | easy
+Character Death | easy
+History | easy
+Manticore | medium hard
+Chimera | easy
+Natural 1 | easy medium
+Mordenkainen’s Magnificent Mansion | hard
+Wand of Fireballs | medium
+Path of the Zealot | hard
+Human | easy
+Spirit Guardians | hard
+Banshee | easy
+Tyr | hard
+Ghost | easy
+Shocking Grasp | medium
+Yuan-ti | hard
+Fizban | hard
+Rakshasa | hard
+Potion of Healing | easy
+Fire Giant | easy
+Halaster Blackcloak | hard
+Satyr | easy
+Cyclops | easy
+Armor of Agathys | hard
+Helmed Horror | hard
+Fiend Patron | hard
+Astarion | medium
+Carrion Crawler | hard
+Avernus | hard
+Feather Fall | medium
+Underdark | medium
+Bag of Holding | easy
+Ice Devil | hard
+Drider | hard
+Shatter | medium
+Dragon Turtle | hard
+Raistlin Majere | hard
+Corellon Larethian | hard
+Candlekeep | hard
+Hill Giant | medium
+Night Hag | medium
+Standing Watch | easy medium
+Doppelganger | easy
+Shadow Dragon | hard
+Knock | medium
+Maze | medium
+Wulfgar | hard
+Apparatus of Kwalish | hard
+Shar | hard
+Interrogating a Prisoner | easy medium
+Animate Dead | medium
+Way of the Open Hand | hard
+Reverse Gravity | medium
+Longsword | easy medium
+Gold Dragon | easy
+Sprite | medium
+Simulacrum | hard
+Otyugh | hard
+Carpet of Flying | hard
+Mass Cure Wounds | hard
+Levitate | easy
+Orb of Dragonkind | hard
+Goblin | easy
+Quest Giver | easy medium
+Finger of Death | medium
+Modron | hard
+Hold Person | medium
+Lizardfolk | medium
+Cure Wounds | easy
+Death Knight | medium hard
+Flesh Golem | hard
+Forgotten Realms | medium
+Sacred Flame | medium
+Animal Friendship | hard
+How Do You Want to Do This? | medium
+Uncanny Dodge | medium
+Silvery Barbs | hard
+Campaign | easy
+Tymora | hard
+Bruenor Battlehammer | hard
+Troglodyte | hard
+Opportunity Attack | medium
+Dice Goblin | medium
+Great Weapon Master | hard
+Gargoyle | easy
+Clone | easy
+Mephistopheles | hard
+Sending | medium
+Scarecrow | easy
+Sleight of Hand | easy
+Hexblade | hard
+Imp | easy
+Non-Player Character | medium
+Murder Hobo | medium
+Skeleton | easy
+Couatl | hard
+Silence | easy
+Battle Master | medium
+Fire Bolt | easy
+Dream | easy
+Acrobatics | easy
+Short Rest | medium
+Ring of Three Wishes | hard
+Chaotic Good | medium
+Splitting the Party | easy medium
+Magic Missile | easy
+Tomb of Annihilation | medium
+Gust of Wind | medium
+Vicious Mockery | easy medium
+Oni | hard
+War Caster | hard
+Halfling | easy
+Meteor Swarm | easy
+Tomb of Horrors | medium hard
+Flesh to Stone | medium
+Lucky | easy
+Deception | easy
+Thunderwave | easy medium
+Find Steed | hard
+Hobgoblin | easy
+Eberron | hard
+Etherealness | hard
+Heroes’ Feast | hard
+Critical Hit | easy
+Medicine | easy
+Ravenloft | medium hard
+Identify | medium
+Monk | easy
+Time Stop | easy
+Cloud of Daggers | medium
+Shield of Faith | medium
+Champion | hard
+Big Bad Evil Guy | medium
+Storm King’s Thunder | hard
+Purple Worm | hard
+Tasha’s Hideous Laughter | medium
+Astral Plane | medium
+Catti-brie | hard
+Ogre | easy
+Heal | easy
+Backstory | easy
+Wand of Magic Missiles | medium
+School of Evocation | hard
+Dragonborn | easy
+Petrified | easy
+Sorcerer | easy
+Plate Armor | easy
+Hat of Disguise | hard
+Adamantine Armor | hard
+Myconids | hard
+The Yawning Portal | hard
+Faerie Dragon | hard
+Dwarf | easy
+Stone Golem | easy medium
+Hypnotic Pattern | medium
+Find Familiar | medium
+Vrock | hard
+Crossbow | easy
+Rope Trick | hard
+Dwarven Thrower | hard
+Balor | medium hard
+Plane Shift | medium
+Greater Invisibility | medium
+Strength | easy
+Umber Hulk | hard
+Otto’s Irresistible Dance | hard
+Thief | easy
+The Raven Queen | hard
+Stone Giant | easy medium
+Stunned | easy
+Lord Soth | hard
+Chain Mail | easy
+Beholder | easy
+Curse of Strahd | medium
+Sovereign Glue | hard
+Chain Lightning | easy medium
+Wall of Fire | easy
+Aarakocra | medium
+Fire Elemental | easy
+Otiluke’s Resilient Sphere | hard
+Strixhaven | hard
+Crown of Madness | hard
+Sword Coast | hard
+Black Pudding | hard
+Zhentarim | hard
+Neutral Evil | hard
+Ioun Stone | hard
+Forcecage | hard
+Half-Elf | easy
+Portable Hole | medium
+Poison Spray | medium
+Echo Knight | hard
+Orc | easy
+Mordenkainen | hard
+Way of the Drunken Master | hard
+Archfey Patron | hard
+Disadvantage | easy
+Xorn | hard
+Efreeti | hard
+Basilisk | medium hard
+Monster Manual | easy
+Poisoned | easy
+Sphere of Annihilation | hard
+Icewind Dale | hard
+Staff of the Magi | hard
+Tiefling | easy
+Warhammer | easy
+Flumph | hard
+Werewolf | easy
+Moonbeam | medium
+Unseen Servant | medium
+Shambling Mound | hard
+Picking a Lock | easy medium
+Will-o’-Wisp | medium
+Long Rest | easy
+Charisma | easy
+Elminster | medium hard
+Great Old One Patron | hard
+Cocked Die | easy medium
+Figurine of Wondrous Power | hard
+Player’s Handbook | easy
+Circle of the Moon | hard
+Gelatinous Cube | easy
+Scorching Ray | medium
+Mage Armor | medium
+Karlach | medium
+Path of the Berserker | hard
+Mystra | medium hard
+Warforged | medium
+Copper Dragon | medium
+Frost Giant | easy medium
+Jump | easy
+Teleport | easy
+Marilith | hard
+Cloak of Protection | medium
+Hunter | easy
+Lay on Hands | medium
+Prismatic Spray | hard
+Oath of Devotion | hard
+Lolth | medium hard
+Aasimar | medium
+Dispel Magic | medium
+Cockatrice | hard
+True Resurrection | medium
+Mage Hand | easy medium
+Draconic Bloodline | hard
+Prismatic Wall | hard
+Dracolich | hard
+Melf’s Acid Arrow | hard
+Chromatic Orb | hard
+Way of the Kensei | hard
+Theatre of the Mind | medium
+Hellish Rebuke | hard
+Zariel | hard
+Kobold | easy
+Battle Map | medium
+Invisibility | easy
+Cantrip | easy medium
+Metagaming | medium
+Mummy Lord | hard
+Druid | easy
+Tasha’s Cauldron of Everything | medium
+Spelljammer | hard
+Hydra | easy
+Jarlaxle | hard
+Hook Horror | hard
+Orcus | hard
+Kicking in the Door | easy medium
+Spell Slot | easy
+Dice Jail | medium
+Bulette | hard
+Griffon | easy
+Necklace of Fireballs | hard
+Boots of Elvenkind | medium
+Ring of Feather Falling | medium
+Wererat | easy medium
+Oathbow | hard
+Bronze Dragon | medium
+Wild Shape | medium
+Fog Cloud | medium
+Divine Soul | hard
+Lae’zel | medium
+Wand of Orcus | hard
+Blight | hard
+Deck of Many Things | medium
+Battleaxe | easy
+Circle of Stars | hard
+Dungeon Master’s Guide | easy
+Dancing Sword | medium
+Wyvern | easy
+Dungeon | easy
+Side Quest | easy
+Rolling for Stats | easy medium
+Green Hag | hard
+Chaotic Evil | medium
+Werebear | easy medium
+Helm of Teleportation | hard
+Brass Dragon | medium
+Hand of Vecna | hard
+You All Meet in a Tavern | easy
+Frightened | medium
+Chaotic Neutral | medium
+Sorcery Points | hard
+Eldritch Knight | hard
+Phandalin | hard
+Lawful Neutral | medium
+Yeti | easy
+Artemis Entreri | hard
+Charm Person | medium
+Oathbreaker | hard
+Rope of Climbing | medium
+Black Dragon | easy
+Holy Symbol | medium
+Mirror of Life Trapping | hard
+Tasslehoff Burrfoot | hard
+College of Lore | hard
+True Neutral | medium
+War Domain | hard
+Are You Sure? | medium
+Mephits | hard
+Spell Scroll | easy medium
+Fireball | easy
+Bullywug | hard
+Natural 20 | easy
+Point Buy | medium
+Tanis Half-Elven | hard
+Fear | easy
+Tasha | hard
+Looting the Body | easy medium
+Unicorn | easy
+Rage | easy
+Gorgon | hard
+Bahamut | medium hard
+Alignment | medium
+Action Surge | medium
+Gate | medium
+Intellect Devourer | hard
+Cleric | easy
+Troll | easy
+Goodberry | medium
+Toll the Dead | hard
+Misty Step | medium
+Banishment | medium
+Haggling with a Shopkeeper | easy medium
+Harpy | easy
+Prestidigitation | medium
+Scheduling the Next Session | easy medium
+Character Sheet | easy
+Sharpshooter | medium
+Vorpal Sword | medium
+Perception | easy
+Leomund’s Tiny Hut | medium
+Menzoberranzan | hard
+Death Saving Throw | medium
+Animal Handling | medium
+Demilich | hard
+Planescape | hard
+Speak with Dead | medium
+Grease | medium
+Fly | easy
+Gloom Stalker | hard
+Tenser’s Floating Disk | hard
+Headband of Intellect | medium
+Second Wind | medium
+Green Dragon | easy
+Checking for Traps | easy medium
+Mimic | easy
+Aboleth | hard
+Philter of Love | hard
+Revenant | hard
+Witchlight Carnival | hard
+Wizard | easy
+Rope of Entanglement | hard
+Blade Barrier | hard
+Volo | hard
+Component Pouch | hard
+Alchemist | hard
+Bag of Tricks | medium
+Divine Smite | medium
+Sun Blade | hard
+The Cult of the Dragon | hard
+Homunculus | medium
+D20 | easy
+Guiding Bolt | medium
+Bestow Curse | medium
+Succubus | medium
+Power Word Kill | medium
+Roc | hard
+Wight | hard
+Wild Magic Surge | medium
+Dryad | easy medium
+Forgetting Your Modifiers | easy medium
+Burning Hands | medium
+Moradin | hard
+Treant | easy medium
+One-Shot | medium
+Roleplaying | easy medium
+Ten-Foot Pole | medium
+Lich | easy
+Amulet of Health | hard
+Pact of the Blade | hard
+Mind Flayer | easy
+Lawful Evil | medium
+Half-Orc | easy
+Efreeti Bottle | hard
+Ring of Protection | medium
+Gruumsh | hard
+Swashbuckler | medium
+Arms of Hadar | hard
+Gibbering Mouther | hard
+Thorn Whip | hard
+Alchemy Jug | hard
+Phase Spider | hard
+Scrying | medium
+Survival | easy
+The Abyss | medium
+Hell Hound | easy medium
+Tavern Brawl | hard
+Trickery Domain | hard
+Storm Giant | medium
+The Nine Hells | medium
+Ring of Invisibility | medium
+Vampire | easy
+Demogorgon | hard
+Neutral Good | medium
+Flame Tongue | medium
+Paladin | easy
+Xanathar’s Guide to Everything | hard
+Kenku | medium
+School of Necromancy | hard
+Web | medium
+Tiamat | medium
+Eye of Vecna | hard
+Dice Tower | easy medium
+Session Zero | medium
+Rust Monster | medium
+Barbarian | easy
+Cone of Cold | medium
+Charmed | medium
+Giant Space Hamster | hard
+Javelin of Lightning | hard
+Devil | easy
+Rogue | easy
+Gnome | easy
+Elf | easy
+Selûne | hard
+Slaad | hard
+Ochre Jelly | hard
+Dragonlance | hard
+Greyhawk | hard
+Artificer | medium
+Pseudodragon | hard
+Thaumaturgy | hard
+Dungeon Master | easy
+Spider Climb | medium
+Evard’s Black Tentacles | hard
+The Harpers | hard
+Rime of the Frostmaiden | hard
+Rolling for Initiative | easy
+Performance | easy
+Plot Hook | medium
+Earthquake | easy
+Baldur’s Gate | medium
+Thri-kreen | hard
+Beast Master | hard
+Pegasus | easy
+Gale of Waterdeep | medium
+Disintegrate | easy
+Ki Points | medium hard
+Lawful Good | medium
+Religion | easy
+Earth Elemental | medium
+Red Dragon | easy
+Waterdeep | medium
+Belt of Giant Strength | hard
+Barovia | medium
+The Lords’ Alliance | hard
+Specter | hard
+Bardic Inspiration | medium
+Witch Bolt | hard
+Elder Brain | hard
+Path of the Totem Warrior | hard
+Light | easy
+Strahd von Zarovich | medium
+Greataxe | easy
+Oath of Vengeance | hard
+Wraith | medium
+Ice Storm | easy
+Circle of the Land | hard
+Railroading | medium
+Spare the Dying | hard
+Clay Golem | hard
+Decanter of Endless Water | hard
+Feywild | medium
+Darkness | easy
+Haste | easy
+Prone | medium
+Path of the Ancestral Guardian | hard
+Eldritch Invocations | hard
+Shadowheart | medium
+Wyll | medium
+Hippogriff | medium
+Faerie Fire | medium
+Arcane Trickster | hard
+Speak with Plants | hard
+Cloudkill | medium
+Giant Spider | easy
+Chult | hard
+Cloak of Elvenkind | medium
+Displacer Beast | medium
+Speak with Animals | medium
+Demon | easy
+Level Up | easy
+Slippers of Spider Climbing | hard
+Cloak of Invisibility | easy
+Feign Death | medium
+Blue Dragon | easy
+Xanathar | hard
+Tarrasque | medium
+Sword of Kas | hard
+Descent into Avernus | hard
+Daern’s Instant Fortress | hard
+Animated Armor | easy
+Feeblemind | hard
+Oath of the Ancients | hard
+Dimension Door | medium
+Phoenix | easy
+Thieves’ Tools | easy medium
+Inflict Wounds | medium
+Withers | medium
+Nothic | hard
+Asmodeus | medium
+Multiclass | medium
+Lost Mine of Phandelver | hard
+Holy Avenger | hard
+Athletics | easy
+Medusa | easy
+Pass without Trace | hard
+Treasure | easy
+Githyanki | medium
+Call Lightning | medium
+Cunning Action | hard
+Detect Magic | medium
+Longbow | easy
+Spellbook | easy
+Bladesinging | hard
+Minsc and Boo | medium
+Lightning Bolt | easy
+Samurai | easy
+Heward’s Handy Haversack | hard
+Guidance | medium
+Pixie | easy
+Ice Knife | hard
+Angel | easy
+Stealth | easy
+Paralyzed | easy
+Sahuagin | hard
+Winged Boots | hard
+Neverwinter | medium
+Immovable Rod | medium
+Hammer of Thunderbolts | hard
+Cloak of Displacement | hard
+Suggestion | medium
+Broom of Flying | medium
+Shield | easy
+Experience Points | easy medium
+Tortle | medium
+Potion of Flying | medium
+Stinking Cloud | medium
+Stirge | hard
+Astral Projection | hard
+Total Party Kill | medium
+Circle of Spores | hard
+Bag of Devouring | hard
+Sleep | easy
+Tabaxi | medium
+Fighter | easy
+Behir | hard
+DM Screen | medium
+Iron Golem | medium
+Acererak | hard
+Kraken | easy
+Boots of Speed | medium
+Cloud Giant | medium
+Ghoul | easy
+Zombie | easy
+Centaur | easy
+Clockwork Horror | hard
+Healing Word | easy medium
+Eldritch Blast | medium
+Telekinesis | medium
+Shillelagh | medium
+Sneak Attack | easy
+Homebrew | medium
+Min-Maxing | medium
+Wall of Force | medium
+Power Word Stun | hard
+Bugbear | medium
+Warlock | easy
+Githzerai | hard
+Silver Dragon | medium
+Assassin | easy
+Cloaker | hard
+Polymorph | easy medium
+Villain Monologue | easy medium
+Advantage | easy
+Heat Metal | medium
+Drizzt Do’Urden | medium
+Bard | easy
+Minotaur | easy
+Persuasion | easy
+Greatsword | easy
+Minor Illusion | medium
+Gnoll | medium
+Entangle | medium
+Nightmare | easy
+Intimidation | easy
+Spiritual Weapon | medium
+Pelor | hard
+Sending Stones | hard
+Pit Fiend | medium
+Rule of Cool | medium

@@ -1,0 +1,21 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test
+      # The game itself needs no packages. This one is only for the test in a real browser.
+      - run: npm install --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node tests/browser/smoke.mjs

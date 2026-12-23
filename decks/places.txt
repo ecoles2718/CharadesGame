@@ -1,0 +1,150 @@
+London | England
+Edinburgh | Scotland
+Cardiff | Wales
+Belfast | Northern Ireland
+Dublin | Ireland
+Paris | France
+Rome | Italy
+Venice | Italy
+Florence | Italy
+Pisa | Italy
+Barcelona | Spain
+Madrid | Spain
+Lisbon | Portugal
+Amsterdam | Netherlands
+Brussels | Belgium
+Berlin | Germany
+Vienna | Austria
+Prague | Czech Republic
+Budapest | Hungary
+Athens | Greece
+Santorini | Greece
+Copenhagen | Denmark
+Stockholm | Sweden
+Oslo | Norway
+Reykjavik | Iceland
+Moscow | Russia
+Istanbul | Turkey
+Cairo | Egypt
+Marrakesh | Morocco
+Cape Town | South Africa
+Nairobi | Kenya
+Dubai | United Arab Emirates
+Mumbai | India
+Bangkok | Thailand
+Singapore | Southeast Asia
+Hong Kong | China
+Beijing | China
+Shanghai | China
+Tokyo | Japan
+Kyoto | Japan
+Seoul | South Korea
+Sydney | Australia
+Melbourne | Australia
+Auckland | New Zealand
+New York City | United States
+Los Angeles | United States
+Las Vegas | United States
+San Francisco | United States
+Chicago | United States
+New Orleans | United States
+Toronto | Canada
+Mexico City | Mexico
+Havana | Cuba
+Rio de Janeiro | Brazil
+Buenos Aires | Argentina
+Monaco | French Riviera
+Blackpool | England
+Liverpool | England
+Manchester | England
+Bath | England
+Oxford | England
+Cambridge | England
+Brighton | England
+York | England
+Eiffel Tower | France
+Louvre | France
+Notre-Dame | France
+Palace of Versailles | France
+Mont Saint-Michel | France
+Big Ben | England
+Tower Bridge | England
+Buckingham Palace | England
+Tower of London | England
+Stonehenge | England
+Angel of the North | England
+White Cliffs of Dover | England
+Hadrian's Wall | England
+Edinburgh Castle | Scotland
+Loch Ness | Scotland
+Ben Nevis | Scotland
+Snowdon | Wales
+Giant's Causeway | Northern Ireland
+Colosseum | Italy
+Leaning Tower of Pisa | Italy
+Trevi Fountain | Italy
+Pompeii | Italy
+Mount Vesuvius | Italy
+Sagrada Família | Spain
+Acropolis | Greece
+Brandenburg Gate | Germany
+Neuschwanstein Castle | Germany
+Kremlin | Russia
+Sistine Chapel | Vatican City
+The Alps | Europe
+Pyramids of Giza | Egypt
+Great Sphinx | Egypt
+River Nile | Africa
+Sahara Desert | Africa
+Mount Kilimanjaro | Tanzania
+Victoria Falls | Zambia and Zimbabwe
+Serengeti | Tanzania
+Table Mountain | South Africa
+Petra | Jordan
+Dead Sea | Middle East
+Taj Mahal | India
+Mount Everest | Nepal and China
+Great Wall of China | China
+Forbidden City | China
+Mount Fuji | Japan
+Angkor Wat | Cambodia
+Burj Khalifa | United Arab Emirates
+Great Barrier Reef | Australia
+Uluru | Australia
+Sydney Opera House | Australia
+Statue of Liberty | United States
+Empire State Building | United States
+Times Square | United States
+Golden Gate Bridge | United States
+Grand Canyon | United States
+Mount Rushmore | United States
+Hollywood Sign | United States
+Niagara Falls | Canada and United States
+Yellowstone | United States
+Chichen Itza | Mexico
+Machu Picchu | Peru
+Christ the Redeemer | Brazil
+Amazon Rainforest | South America
+Galápagos Islands | Ecuador
+Easter Island | Chile
+Panama Canal | Panama
+Antarctica | South Pole
+North Pole | Arctic
+France | Europe
+Italy | Europe
+Spain | Europe
+Greece | Europe
+Switzerland | Europe
+Japan | Asia
+India | Asia
+China | Asia
+Egypt | Africa
+Kenya | Africa
+Australia | Oceania
+New Zealand | Oceania
+Canada | North America
+Mexico | North America
+Brazil | South America
+Jamaica | Caribbean
+Iceland | North Atlantic
+Northern Lights | Arctic skies

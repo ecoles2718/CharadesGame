@@ -1,0 +1,150 @@
+Lion
+Tiger
+Elephant
+Giraffe
+Zebra
+Hippopotamus
+Rhinoceros
+Cheetah
+Leopard
+Jaguar
+Gorilla
+Chimpanzee
+Orangutan
+Baboon
+Lemur
+Sloth
+Koala
+Kangaroo
+Wombat
+Platypus
+Tasmanian Devil
+Panda
+Red Panda
+Polar Bear
+Grizzly Bear
+Wolf
+Fox
+Hyena
+Meerkat
+Warthog
+Camel
+Llama
+Alpaca
+Horse
+Donkey
+Cow
+Bull
+Pig
+Sheep
+Goat
+Chicken
+Rooster
+Duck
+Goose
+Swan
+Turkey
+Peacock
+Flamingo
+Ostrich
+Emu
+Penguin
+Puffin
+Pelican
+Toucan
+Parrot
+Owl
+Eagle
+Vulture
+Woodpecker
+Hummingbird
+Pigeon
+Seagull
+Kiwi
+Robin
+Crow
+Dog
+Cat
+Rabbit
+Hamster
+Guinea Pig
+Mouse
+Rat
+Squirrel
+Hedgehog
+Badger
+Otter
+Beaver
+Mole
+Bat
+Skunk
+Raccoon
+Porcupine
+Armadillo
+Anteater
+Moose
+Reindeer
+Deer
+Bison
+Walrus
+Seal
+Sea Lion
+Dolphin
+Blue Whale
+Killer Whale
+Narwhal
+Shark
+Hammerhead Shark
+Stingray
+Swordfish
+Pufferfish
+Clownfish
+Seahorse
+Jellyfish
+Octopus
+Squid
+Crab
+Lobster
+Starfish
+Sea Turtle
+Tortoise
+Crocodile
+Chameleon
+Iguana
+Gecko
+Komodo Dragon
+Cobra
+Python
+Rattlesnake
+Frog
+Toad
+Axolotl
+Salamander
+Spider
+Tarantula
+Scorpion
+Ant
+Bee
+Wasp
+Ladybird
+Butterfly
+Moth
+Caterpillar
+Dragonfly
+Grasshopper
+Praying Mantis
+Snail
+Slug
+Earthworm
+Mosquito
+Fly
+Electric Eel
+Manta Ray
+Capybara
+Ferret
+Yak
+Antelope
+Gazelle
+Lynx
+Panther
+Goldfish

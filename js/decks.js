@@ -33,7 +33,8 @@ const without = (cards, key) => cards.filter((card) => wordKey(card.name) !== ke
 
 // ---------------------------------------------------------------- reading
 
-function cleanCards(raw) {
+/** Cards that are safe to use, whatever `raw` is: without empty names, and no name twice. */
+export function cleanCards(raw) {
   const cards = new Map();
   for (const card of listOf(raw)) {
     const name = cleanText(card?.name, LIMITS.word);
@@ -167,12 +168,27 @@ function nameProblem(name, others) {
   return others.some((other) => wordKey(other) === wordKey(name)) ? 'taken' : null;
 }
 
+const newId = () => `own-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
 /** `builtInNames` are taken too. `id` is only given in tests. */
-export function newDeck(data, rawName, builtInNames, id = `own-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`) {
+export function newDeck(data, rawName, builtInNames, id = newId()) {
   const name = cleanText(rawName, LIMITS.deck);
   const problem = nameProblem(name, [...builtInNames, ...data.own.map((deck) => deck.name)]);
   if (problem) return { problem };
   return { id, data: { ...data, own: [...data.own, { id, name, cards: [] }] } };
+}
+
+/** Adds a deck that comes from someone else, always as a new one. If its name is taken, it gets a number: "Name (2)". */
+export function addDeck(data, rawName, rawCards, builtInNames, id = newId()) {
+  const wanted = cleanText(rawName, LIMITS.deck);
+  if (!wanted) return { problem: 'blank' };
+  const others = [...builtInNames, ...data.own.map((deck) => deck.name)];
+  let name = wanted;
+  for (let n = 2; nameProblem(name, others); n++) {
+    const number = ` (${n})`;
+    name = cleanText(wanted, LIMITS.deck - number.length) + number;
+  }
+  return { id, name, data: { ...data, own: [...data.own, { id, name, cards: cleanCards(rawCards) }] } };
 }
 
 export function renameDeck(data, deckId, rawName, builtInNames) {

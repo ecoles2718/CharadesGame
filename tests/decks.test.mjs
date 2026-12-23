@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  BACKUP_KEY, DECKS_KEY, LIMITS, addWord, cleanText, createDeckStore, deleteDeck, isOwnDeck, matches, newDeck, putBack,
+  BACKUP_KEY, DECKS_KEY, LIMITS, addDeck, addWord, cleanText, createDeckStore, deleteDeck, isOwnDeck, matches, newDeck, putBack,
   removeWord, renameDeck, searchText, wordsOf,
 } from '../js/decks.js';
-import { partnerOf } from '../js/words.js';
+import { familyOf } from '../js/words.js';
 
 const card = (name, detail = null) => ({ name, detail });
 const FILE = [card('Jaws', 'Directed by S'), card('Up'), card('Amélie', 'France')];
@@ -113,8 +113,8 @@ test('own decks: made, renamed and deleted, with an id that stays and fits no ot
   assert.equal(ids.size, 200);
   for (const id of ids) {
     assert.ok(isOwnDeck(id), id);
-    assert.ok(id !== 'mix' && !builtIn.some((deck) => deck.id === id || partnerOf(deck.id) === id));
-    assert.ok(!ids.has(partnerOf(id)));
+    assert.ok(id !== 'mix' && !builtIn.some((deck) => deck.id === id || familyOf(deck.id).includes(id)));
+    assert.equal(familyOf(id).filter((other) => ids.has(other)).length, 1);
   }
   assert.ok(builtIn.every((deck) => !isOwnDeck(deck.id)));
   const [id] = ids;
@@ -211,4 +211,25 @@ test('two open windows keep each other’s changes', () => {
   one.change(newDeck, 'One', [], 'own-one');
   two.change(addWord, 'own-one', undefined, 'x', '');
   assert.equal(one.load().own.map((deck) => `${deck.name}${deck.cards.length}`).join(), 'Two0,One1');
+});
+
+test('a shared deck is always added as a new one, with a number if its name is taken', () => {
+  const card = { name: 'Dog', detail: null };
+  let data = { own: [], changes: new Map() };
+  const add = (name, id) => {
+    const answer = addDeck(data, name, [card, { name: ' dog ' }, { name: '' }, null], ['Movies'], id);
+    data = answer.data;
+    return answer.name;
+  };
+  assert.equal(add('Pets', 'own-a'), 'Pets');
+  assert.equal(add('pets', 'own-b'), 'pets (2)');
+  assert.equal(add('Pets', 'own-c'), 'Pets (3)');
+  assert.equal(add('Movies', 'own-d'), 'Movies (2)');
+  assert.deepEqual(data.own.map(({ id }) => id), ['own-a', 'own-b', 'own-c', 'own-d']);
+  assert.deepEqual(data.own[0], { id: 'own-a', name: 'Pets', cards: [card] }, 'untouched, and only good words');
+  const long = 'x'.repeat(LIMITS.deck);
+  assert.equal(add(long, 'own-e'), long);
+  assert.equal(add(long, 'own-f'), `${'x'.repeat(LIMITS.deck - 4)} (2)`);
+  assert.deepEqual(addDeck(data, ' ', [card], []), { problem: 'blank' });
+  assert.match(addDeck(data, 'New', [card], []).id, /^own-/);
 });

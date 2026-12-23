@@ -1,0 +1,627 @@
+BoJack Horseman | medium hard
+Darth Vader | easy
+Perry the Platypus | medium hard
+Ned Stark | medium hard
+Morticia Addams | medium
+Mr. Freeze | hard
+Bowser | easy
+The Black Knight | hard
+Eeyore | easy
+Jafar | easy
+Pinocchio | easy
+Rick Grimes | hard
+Scrat | easy medium
+Pennywise | easy
+Snow White | easy
+Rumi | hard
+Mowgli | medium
+Leatherface | medium
+Jim Halpert | medium
+Neytiri | hard
+Astarion | hard
+Billy Elliot | hard
+Wall-E | easy
+Boba Fett | easy
+Tigger | easy
+Holly Golightly | hard
+Tinker Bell | easy
+Annie Wilkes | hard
+Ferris Bueller | medium
+Black Widow | easy medium
+Cortana | medium
+Dr. Frank-N-Furter | medium hard
+Marge Simpson | easy
+Wonder Woman | easy
+Pumbaa | easy
+Regan MacNeil | hard
+Dwight Schrute | medium
+Captain America | easy
+Lady Dimitrescu | hard
+Sub-Zero | hard
+He-Man | medium hard
+Sheldon Cooper | easy
+Peter Griffin | easy medium
+Bender | medium
+Gandalf | easy
+King Leonidas | hard
+Neville Longbottom | easy medium
+Cliff Booth | hard
+Hades | medium
+Wednesday Addams | easy
+Princess Fiona | medium
+Wile E. Coyote | medium
+Leslie Knope | medium
+Daryl Dixon | hard
+Shaun the Sheep | medium
+Abby Anderson | hard
+Venom | easy medium
+Joffrey Baratheon | hard
+Cinderella | easy
+Jack Skellington | easy
+Spock | easy medium
+Hermione Granger | easy
+Jigsaw | medium
+Steve Harrington | hard
+Rick Blaine | hard
+Ash Ketchum | easy
+Sarah Connor | medium
+Chucky | easy
+Stay Puft Marshmallow Man | medium
+Jules Winnfield | hard
+Worf | hard
+Dewey Finn | hard
+Dobby | easy
+Sirius Black | easy medium
+Beth Harmon | hard
+Puss in Boots | easy
+Van Helsing | hard
+Steve | medium
+Khal Drogo | hard
+Sailor Moon | medium
+Stitch | easy
+Timon | easy
+Nemo | easy
+E.T. | easy
+Thomas Shelby | medium
+Benoit Blanc | hard
+Buddy the Elf | medium
+Sid the Sloth | medium
+Han Solo | easy
+Shadowheart | hard
+Garfield | easy
+Ned Flanders | medium
+Andy Dufresne | hard
+Shaggy Rogers | easy medium
+Regina George | medium
+Rose DeWitt Bukater | hard
+Count Dooku | hard
+Barney Stinson | medium
+Nearly Headless Nick | hard
+Data | hard
+Dorothy Gale | easy medium
+Frodo Baggins | easy
+Neo | easy medium
+Dr. King Schultz | hard
+Dana Scully | medium
+Phoebe Buffay | easy medium
+The Night King | medium
+Belle | easy
+Ron Swanson | medium
+Cole Sear | easy medium
+Pocahontas | easy medium
+The Other Mother | hard
+Nathan Drake | hard
+Sauron | easy medium
+Borat | easy medium
+Lisa Simpson | easy
+Sadness | medium
+Hellboy | hard
+Will Turner | hard
+Daenerys Targaryen | medium
+Minerva McGonagall | medium
+Frozone | easy medium
+Danny Butterman | hard
+Aragorn | easy
+Obi-Wan Kenobi | easy
+Frank Drebin | hard
+Jack Torrance | medium
+Spyro the Dragon | medium
+Godzilla | easy
+George Costanza | medium
+Marty McFly | easy
+Daniel LaRusso | hard
+No-Face | hard
+Ted | easy medium
+Michael Corleone | medium
+Cookie Monster | easy
+Remus Lupin | medium
+Severus Snape | easy
+Mushu | easy medium
+Effie Trinket | hard
+Billy Butcher | hard
+Max Rockatansky | hard
+Joey Tribbiani | easy medium
+Moana | easy
+Carrie White | hard
+Rhaenyra Targaryen | hard
+M | hard
+Gamora | medium
+Blade | medium
+Gollum | easy
+Dr. Eggman | medium
+Agent J | hard
+SpongeBob SquarePants | easy
+Anakin Skywalker | easy medium
+Morpheus | medium
+Crash Bandicoot | medium
+Baloo | easy medium
+Count Dracula | easy
+Storm | medium
+Geralt of Rivia | medium hard
+Tiana | medium
+Mr. Burns | medium
+Charlie Brown | easy
+Maui | medium
+Flynn Rider | medium hard
+Draco Malfoy | easy medium
+Mirabel Madrigal | hard
+Buzz Lightyear | easy
+Jesse Pinkman | medium
+Ron Weasley | easy
+Merry Brandybuck | hard
+Eric Cartman | medium
+Popeye | easy
+Hela | medium
+Gru | easy
+Dexter Morgan | hard
+Ant-Man | easy medium
+Edmund Blackadder | medium hard
+Rick Sanchez | medium hard
+Bellatrix Lestrange | easy medium
+Arwen | medium
+Iron Man | easy
+Dalek | easy medium
+Truman Burbank | hard
+Hodor | medium
+Vecna | hard
+Lord Voldemort | easy
+Napoleon Dynamite | medium
+Ellen Ripley | medium hard
+The Bride | hard
+Elastigirl | medium
+Tyler Durden | medium hard
+Donna Noble | hard
+Padmé Amidala | hard
+Kylo Ren | medium
+Chandler Bing | easy medium
+Dr. Evil | easy medium
+Dr. Gregory House | hard
+Furiosa | hard
+Jon Snow | easy medium
+Pippin Took | hard
+Leeloo | hard
+Carl Fredricksen | hard
+Mia Wallace | hard
+Nick Wilde | hard
+Jay Gatsby | medium
+BB-8 | medium
+Bridget Jones | easy medium
+Frank Abagnale Jr. | hard
+Miss Piggy | easy
+Kratos | medium
+Dumbo | easy
+King Arthur | easy
+Ron Burgundy | medium
+The Cowardly Lion | easy medium
+The Terminator | easy
+Rocket Raccoon | medium
+Jack Harkness | hard
+Scott Pilgrim | hard
+The Punisher | hard
+Freddy Krueger | easy
+Albus Dumbledore | easy medium
+Baymax | easy medium
+Ghostface | medium
+John Rambo | easy medium
+Hulk | easy
+Elizabeth Bennet | hard
+Joel | hard
+Jessica Fletcher | hard
+Rocky Balboa | easy medium
+Treebeard | hard
+Arthur Dent | hard
+Ace Ventura | medium
+Star-Lord | medium
+Mark Zuckerberg | medium
+Kevin McCallister | easy medium
+Monkey D. Luffy | hard
+Austin Powers | medium
+Mr. Miyagi | medium
+Black Panther | easy
+MacGyver | medium
+Rubeus Hagrid | easy
+Rick Deckard | hard
+Newt Scamander | hard
+Chihiro Ogino | hard
+John McClane | medium hard
+Vegeta | medium
+Wallace | easy medium
+Sweeney Todd | medium
+Scarlett O’Hara | medium
+Naruto Uzumaki | medium
+Winnie the Pooh | easy
+Saul Goodman | medium hard
+Ken | medium
+Miranda Priestly | hard
+Jim Hopper | medium
+Green Goblin | easy medium
+Charlie Bucket | easy medium
+Wilson the Volleyball | medium hard
+Legolas | easy medium
+Genie | easy
+Cruella de Vil | easy
+Rango | hard
+Michael Scott | medium
+Indiana Jones | easy
+Captain Raymond Holt | medium
+Scotty | hard
+Deadpool | easy medium
+Captain Marvel | medium hard
+Rachel Green | easy
+Aslan | easy medium
+Ralph | hard
+Pac-Man | easy
+Mr. Incredible | easy medium
+Cheshire Cat | medium
+Mr. Potato Head | easy
+Kirby | medium
+Spider-Man | easy
+Luna Lovegood | medium
+Princess Leia | easy
+Jake Peralta | medium
+Ted Lasso | medium
+The Dude | medium
+Professor X | medium
+Scarlet Witch | medium
+Squidward Tentacles | medium
+Jordan Belfort | hard
+Elphaba | medium
+Gaston | easy medium
+Goku | medium
+Alice | easy
+Krusty the Clown | medium
+Big Bird | easy
+Two-Face | medium
+Lucifer Morningstar | hard
+Paul Atreides | hard
+Lae’zel | hard
+Doctor Octopus | easy medium
+Coraline Jones | hard
+Arya Stark | medium
+Paddington Bear | easy
+Jim Moriarty | hard
+Ganondorf | medium
+Donkey Kong | easy medium
+Chewbacca | easy
+Pete "Maverick" Mitchell | hard
+Loki | easy medium
+Batman | easy
+Olaf | easy
+Bane | easy medium
+Hawkeye | medium
+Danny Zuko | medium
+Amy Pond | hard
+Xenomorph | medium
+Ghost Rider | medium
+GLaDOS | hard
+The Mad Hatter | medium
+Goofy | easy
+J. Jonah Jameson | hard
+Feathers McGraw | hard
+Fox Mulder | medium
+Elsa | easy
+Forrest Gump | easy
+Po | medium
+The Grinch | easy
+Xena | hard
+Edward Cullen | easy
+R2-D2 | easy
+Master Chief | hard
+RoboCop | easy medium
+Hercule Poirot | medium
+Anton Chigurh | hard
+Vito Corleone | medium
+Walter Mitty | hard
+Uhura | hard
+Qui-Gon Jinn | hard
+Captain Barbossa | medium
+Ivan Drago | hard
+Bart Simpson | easy
+Alan Partridge | hard
+David Brent | hard
+Chun-Li | medium
+Zorro | easy medium
+J. Robert Oppenheimer | medium
+V | hard
+Mickey Mouse | easy
+Amélie Poulain | hard
+Mrs. Doubtfire | easy
+Aloy | hard
+Brienne of Tarth | hard
+M3GAN | hard
+Daffy Duck | easy
+Ellis "Red" Redding | hard
+Luigi | easy
+Prince Zuko | hard
+Rose Tyler | hard
+Crocodile Dundee | hard
+Jinx | hard
+The Riddler | easy medium
+Dr. Heinz Doofenshmirtz | medium
+B.A. Baracus | medium
+Beetlejuice | easy medium
+Tywin Lannister | hard
+Mike Wazowski | easy
+Jean-Luc Picard | hard
+Katniss Everdeen | easy
+Carlton Banks | hard
+Patrick Bateman | hard
+Uncle Fester | medium
+Maximus Decimus Meridius | hard
+Kuzco | hard
+Lumière | medium
+Fleabag | medium hard
+Q | hard
+Aquaman | medium
+Bella Swan | medium hard
+The Hound | hard
+Tony Montana | easy medium
+Baron Harkonnen | hard
+Grogu | easy medium
+Jabba the Hutt | easy medium
+Juno MacGuff | hard
+Glinda | medium
+Minions | easy
+Elrond | hard
+Éowyn | hard
+Willy Wonka | easy
+Maurice Moss | hard
+Solid Snake | hard
+Dustin Henderson | hard
+Mary Jane Watson | hard
+Philip J. Fry | medium
+Homer Simpson | easy
+Megatron | medium
+Ahsoka Tano | hard
+The Mask | easy medium
+Mater | hard
+The White Witch | hard
+Lando Calrissian | hard
+Matilda Wormwood | hard
+The Joker | easy
+Moaning Myrtle | medium hard
+The Predator | medium
+Father Ted Crilly | hard
+Donald Duck | easy
+Clarice Starling | hard
+Jack Bauer | hard
+Edna Mode | easy medium
+Gomez Addams | easy medium
+Bluey | medium
+Vanellope | hard
+Zelda | easy medium
+Lisbeth Salander | hard
+King Kong | easy
+Daredevil | medium
+Nicholas Angel | hard
+Sephiroth | hard
+Knuckles the Echidna | hard
+Derek Zoolander | medium
+Gustavo Fring | hard
+Master Splinter | hard
+The Penguin | medium
+Vi | hard
+Howl | hard
+Aladdin | easy
+Miguel Rivera | hard
+Dominic Toretto | medium hard
+Agent 47 | hard
+Captain Hook | easy
+Ellie | hard
+Superman | easy
+The Flash | easy medium
+Galadriel | easy medium
+Miles "Tails" Prower | hard
+Jar Jar Binks | medium
+Megamind | hard
+Pepper Potts | hard
+Harry Potter | easy
+Sherlock Holmes | easy
+Tyrion Lannister | easy medium
+Dr. Ian Malcolm | hard
+Maria von Trapp | medium
+Rey | medium hard
+Michael Myers | easy medium
+William Wallace | easy medium
+The Bride of Frankenstein | hard
+Yennefer of Vengerberg | hard
+Liz Lemon | hard
+Eleven | easy medium
+Jean Valjean | easy medium
+Jaime Lannister | hard
+Princess Peach | easy
+James Bond | easy
+C-3PO | easy
+Cassian Andor | hard
+Yoda | easy
+Emperor Palpatine | easy medium
+Groot | medium
+Bugs Bunny | easy
+Nanny McPhee | hard
+The Beast | easy
+Dr. Zoidberg | hard
+Ursula | easy medium
+Peter Pan | easy
+Phil Connors | hard
+Walter White | easy medium
+Negan | hard
+Cosmo Kramer | hard
+Ross Geller | medium
+Shazam | hard
+Mad-Eye Moody | hard
+Snoopy | easy
+Baldrick | hard
+Ernst Stavro Blofeld | hard
+Vincent Vega | hard
+Nick Fury | medium
+Poison Ivy | easy medium
+Saruman | easy medium
+Darth Maul | easy medium
+Oskar Schindler | hard
+HAL 9000 | hard
+Luke Skywalker | easy
+Sulley | easy
+Dr. Emmett Brown | easy medium
+Buffy Summers | medium
+Miles Morales | medium hard
+Totoro | medium
+Alfred Pennyworth | hard
+Thor | easy
+Cher Horowitz | hard
+Monica Geller | medium
+The Gingerbread Man | hard
+King Julien | easy medium
+Jack Sparrow | easy
+Link | medium
+Remy | easy medium
+Morty Smith | easy medium
+Joy | easy medium
+Smaug | medium
+Hans Gruber | medium hard
+Basil Fawlty | medium hard
+Samwise Gamgee | easy medium
+Gilderoy Lockhart | hard
+The Doctor | medium
+Dory | easy
+Doctor Strange | easy medium
+Barbie | easy
+Eggsy | hard
+Aang | easy medium
+Sister Mary Clarence | hard
+Mulan | easy
+Drax | hard
+Tweety | easy
+Inspector Clouseau | medium
+John Coffey | hard
+Hiccup | easy medium
+The Tin Man | medium
+Patrick Star | easy medium
+Fred Flintstone | easy
+Mystique | hard
+Edward Scissorhands | medium
+Dr. Strangelove | hard
+The Goblin King | medium
+Oompa-Loompa | easy
+Agent Smith | medium
+Frank Underwood | hard
+O-Ren Ishii | hard
+Weeping Angel | hard
+Judy Hopps | easy medium
+Bilbo Baggins | easy medium
+Mrs Doyle | hard
+Stewie Griffin | easy medium
+Winter Soldier | medium
+Tarzan | easy
+Homelander | hard
+Simba | easy
+Anna | easy medium
+Rex | hard
+The Mandalorian | easy medium
+Don Draper | hard
+Merida | easy medium
+Bambi | easy
+Davy Jones | hard
+Hyacinth Bucket | hard
+Frasier Crane | hard
+Count Orlok | hard
+EVE | hard
+Mario | easy
+Bumblebee | medium
+Kermit the Frog | easy
+Cooper | hard
+Del Boy | medium
+Jake Sully | hard
+Yoshi | easy
+Elle Woods | hard
+Ebenezer Scrooge | easy
+Scorpion | medium
+Wolverine | easy
+Maleficent | easy medium
+Mr. Bean | easy
+John Wick | medium
+Inigo Montoya | hard
+Catwoman | easy medium
+Toothless | easy medium
+Hans Landa | hard
+Gimli | medium
+Thanos | easy medium
+Harley Quinn | easy medium
+Khan | hard
+Mary Poppins | easy
+Kronk | hard
+Sansa Stark | easy medium
+Peppa Pig | easy
+Jack Dawson | easy medium
+T-1000 | hard
+Dolores Umbridge | easy medium
+Donkey | easy
+Auric Goldfinger | hard
+Mufasa | easy
+Ethan Hunt | medium
+Arthur Morgan | hard
+The Fonz | hard
+Thorin Oakenshield | hard
+Elizabeth Swann | medium
+Boromir | easy medium
+Rick O’Connell | hard
+Lex Luthor | easy medium
+Miss Trunchbull | hard
+Villanelle | hard
+Travis Bickle | hard
+Mr. Krabs | medium
+Optimus Prime | easy medium
+Magneto | easy medium
+Hannibal Lecter | easy medium
+Frankenstein’s Monster | easy medium
+Samus Aran | hard
+Baby | hard
+Sonic the Hedgehog | easy
+Velma Dinkley | easy medium
+Mr. Darcy | medium
+Scar | easy
+Shadow the Hedgehog | hard
+James T. Kirk | easy medium
+Trevor Philips | hard
+Jaws | easy
+Shrek | easy
+Gromit | easy
+Jason Voorhees | easy medium
+Tony Soprano | medium hard
+Cersei Lannister | easy medium
+Rapunzel | easy
+Skeletor | easy medium
+Ariel | easy
+Norman Bates | medium
+Lara Croft | easy medium
+Lord Farquaad | easy medium
+Gizmo | medium
+Woody | easy
+Django | hard
+Columbo | hard
+Carrie Bradshaw | easy medium
+The Phantom | hard
+Lightning McQueen | easy medium
+Pikachu | easy
+Scooby-Doo | easy
+Trinity | hard
+Eddie Munson | hard

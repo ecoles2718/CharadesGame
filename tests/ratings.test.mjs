@@ -67,6 +67,19 @@ test('ratings survive a restart, in the agreed shape', () => {
   assert.ok(!ratings.has('movies'));
 });
 
+test('the films by level have the same ratings, and other decks have none', () => {
+  const ratings = createRatings(fakeBackend());
+  ratings.useLink(link('11220033'), NAMES);
+  for (const id of ['claude-movies-easy', 'claude-movies-medium', 'claude-movies-hard']) {
+    assert.ok(ratings.has(id), id);
+    assert.equal(ratings.get(id, 'Film A'), 1.1, id);
+  }
+  for (const id of ['movies', 'claude-dnd-easy', undefined]) {
+    assert.ok(!ratings.has(id));
+    assert.equal(ratings.get(id, 'Film A'), null);
+  }
+});
+
 test('a new link replaces the old ratings, and a bad one changes nothing', () => {
   const backend = fakeBackend();
   const ratings = createRatings(backend);

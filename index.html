@@ -26,6 +26,14 @@
       setTheme(saved);
     })();
   </script>
+  <script>
+    // A new version that takes over before app.js has started: some files can be of the version before it.
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!window.hasStarted) location.reload();
+      });
+    }
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -38,7 +46,7 @@
 
   <main id="home" class="screen home">
     <header class="home-head">
-      <h1><span class="shimmer">Emily's</span> Charades!</h1>
+      <h1 id="home-title" tabindex="-1"><span class="shimmer">Emily's</span> Charades!</h1>
       <p id="high-score" class="high-score">&nbsp;</p>
       <p id="best-ever" class="best-ever" hidden></p>
     </header>
@@ -46,11 +54,15 @@
     <div class="home-controls">
       <div class="selectors">
         <div class="field">
-          <label class="field-label" for="deck">Deck</label>
+          <label id="deck-label" class="field-label" for="deck">Deck</label>
           <div class="deck-row">
             <select id="deck" disabled><option>Loading…</option></select>
+            <button id="deck-open" class="deck-open" type="button" aria-haspopup="dialog" aria-labelledby="deck-label deck-open-name" disabled hidden>
+              <span id="deck-open-name" class="deck-open-name">Loading…</span>
+            </button>
             <button id="edit-mix" class="btn plain edit-mix" type="button" hidden>Edit mix</button>
           </div>
+          <p id="deck-how" class="deck-how"></p>
         </div>
         <fieldset class="field">
           <legend class="field-label">Time</legend>
@@ -98,6 +110,8 @@
       <button id="edit-back" class="btn plain back" type="button">Menu</button>
       <h2 id="edit-title" tabindex="-1">Edit decks</h2>
       <button id="deck-new" class="btn green" type="button">New deck</button>
+      <button id="deck-import" class="btn plain" type="button">Add shared deck</button>
+      <button id="deck-share" class="btn blue" type="button" hidden>Share</button>
       <button id="deck-rename" class="btn plain" type="button" hidden>Rename</button>
       <button id="deck-delete" class="btn orange" type="button" hidden>Delete</button>
     </header>
@@ -107,8 +121,10 @@
       <form id="word-form" class="word-form" autocomplete="off">
         <input id="word-name" class="name" type="text" maxlength="80" placeholder="New word" aria-label="New word" autocapitalize="words" enterkeyhint="done">
         <input id="word-detail" class="name" type="text" maxlength="120" placeholder="Small text (optional)" aria-label="Small text (optional)" autocapitalize="sentences" enterkeyhint="done">
+        <button id="word-photo" class="word-photo" type="button"></button>
         <button id="word-add" class="btn green" type="submit">Add</button>
       </form>
+      <input id="photo-input" type="file" accept="image/*" hidden>
       <div class="word-tools">
         <input id="word-search" class="name" type="search" placeholder="Search" aria-label="Search the words" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button id="show-removed" class="btn plain" type="button" hidden></button>
@@ -118,6 +134,8 @@
         <ul id="words" class="words" role="list" tabindex="-1"></ul>
       </div>
     </div>
+    <!-- Android dims files that are not of one of these types, and some apps save a file without a type. -->
+    <input id="deck-file" type="file" accept=".txt,.json,text/plain,application/json,application/octet-stream" hidden>
     <div id="edit-message" class="edit-message is-empty">
       <p id="edit-status" role="status"></p>
       <button id="undo" class="btn gold" type="button" hidden>Undo</button>
@@ -173,6 +191,7 @@
 
   <section id="turn" class="screen match-screen" aria-labelledby="turn-name" hidden>
     <p class="turn-top"><strong id="turn-count"></strong> <span id="turn-game"></span></p>
+    <p id="turn-how" class="turn-how"></p>
     <h2 id="turn-name" class="big-name" tabindex="-1"></h2>
     <p id="turn-board" class="board" aria-label="Match score"></p>
     <p class="turn-hint">Tap Start, hold the phone to your forehead and guess!</p>
@@ -233,6 +252,20 @@
     </div>
   </dialog>
 
+  <dialog id="picker" class="dialog picker" aria-labelledby="picker-title">
+    <header class="picker-head">
+      <h2 id="picker-title">Choose a deck</h2>
+      <button id="picker-surprise" class="btn gold" type="button">Surprise me</button>
+      <button id="picker-mix" class="btn plain" type="button">Mix decks</button>
+      <button class="btn plain picker-close" type="button" data-close>Close</button>
+    </header>
+    <p id="picker-status" class="picker-status" role="status"></p>
+    <div class="picker-body">
+      <div id="picker-tabs" class="picker-tabs" role="tablist" aria-label="Kinds of decks"></div>
+      <div id="picker-decks" class="picker-decks" role="tabpanel"></div>
+    </div>
+  </dialog>
+
   <dialog id="mix-dialog" class="dialog mix-dialog" aria-labelledby="mix-title" aria-describedby="mix-status">
     <h2 id="mix-title">Mix decks</h2>
     <form id="mix-form" class="dialog-body mix-decks" autocomplete="off"></form>
@@ -255,6 +288,20 @@
     </div>
   </dialog>
 
+  <dialog id="file-dialog" class="dialog" aria-labelledby="file-title">
+    <h2 id="file-title" class="typed"></h2>
+    <div class="dialog-body">
+      <p id="file-status" role="status"></p>
+      <progress id="file-progress" class="file-progress" aria-labelledby="file-status"></progress>
+      <p id="file-help" class="file-help" hidden>Send it to the other phone and save it there. Then choose <strong>Add shared deck</strong> in <strong>Edit decks</strong> on that phone.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button id="file-save" class="btn plain" type="button" hidden>Save file</button>
+      <button id="file-send" class="btn green" type="button" hidden>Share</button>
+    </div>
+  </dialog>
+
   <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title">
     <h2 id="delete-title">Delete this deck?</h2>
     <div class="dialog-body">
@@ -263,6 +310,16 @@
     <div class="dialog-actions">
       <button class="btn plain" type="button" data-close>Cancel</button>
       <button id="delete-yes" class="btn orange" type="button">Yes, delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="photo-dialog" class="dialog photo-dialog" aria-labelledby="photo-title">
+    <h2 id="photo-title" class="typed"></h2>
+    <img id="photo-large" class="photo-large" alt="">
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Close</button>
+      <button id="photo-remove" class="btn orange" type="button">Remove photo</button>
+      <button id="photo-change" class="btn green" type="button">Change photo</button>
     </div>
   </dialog>
 
