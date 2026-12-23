@@ -17,12 +17,14 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - A green flash for correct and an orange one for skip, each with its own sound and buzz.
 - Ticking and a highlighted timer for the last 5 seconds.
 - The word is shown as big as will fit, with small text under it in some decks, such as the film and actor.
+- Picture cards: the picture fills the screen as far as it can, with the answer beside or under it. A picture that
+  can't be loaded gives a normal word card.
 - Pause with the button or Android's back button. The game also pauses itself if you leave the app.
 - The screen stays awake, full screen and sideways during a round, where the phone allows it.
 
 **After a round**
 
-- Your score, and a recap of every word marked Correct, Skipped or Time ran out.
+- Your score, and a recap of every word marked Correct, Skipped or Time ran out, with small pictures.
 - Tap a word in the recap to fix a wrong mark. The score and high scores follow at once.
 - **Play Again** starts another round with the same deck and time.
 - A high score for each deck and time, plus your best ever score.
@@ -36,8 +38,14 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 
 **Decks**
 
-- 16 decks: Characters, D&D, Harder Science, Movies, Science, TV Shows, Video Game Characters and Video Games,
-  each with a bigger "Claude" version.
+- 41 decks, in groups in the menu:
+  - **Your originals** and **Claude versions**: Characters, D&D, Harder Science, Movies, Science, TV Shows,
+    Video Game Characters and Video Games, each with a bigger "Claude" version.
+  - **Pictures**: Movie Scenes, Video Game Scenes, Emoji Movies, Book Covers, Silly Scenes, Flags and Famous Art.
+  - **New ways to play**: Act It Out, Do It Like..., Don't Say It, Sounds Only, Hum It and Movie Quotes.
+  - **New topics**: Animals, Food & Drink, Music Stars, Famous People, Animated Films, Myths & Monsters,
+    Heroes & Villains, Places, Jobs, Board Games & Toys, Around the House and Christmas.
+- A deck with its own rule of play shows it under the deck menu, and before each turn of a match.
 - Words marked Correct do not come back, even after closing the game, until you reset them. When you finish a
   deck, the game offers to reset just that one.
 - **Mix decks**, at the end of the deck list, plays two or more decks as one. Each deck comes up equally often,
@@ -47,14 +55,17 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 - Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
 - **Edit decks** on the main menu: make your own decks, and add or remove words in any deck. Removed words can be put back.
   These changes stay on that phone only.
+- **Your own photos**: give any word that you added a photo from the gallery or the camera. Choose several at once to
+  name them one after the other. Photos are made smaller, and [never leave the phone](#where-photos-are-kept).
 - The built-in decks are plain text files, so you can also [add one to the game itself](#add-a-deck).
 
 **The app**
 
-- Installs from a link, works offline, and updates itself when you are online.
+- Installs from a link, works offline, and updates itself when you are online. The pictures (about 11 MB) are
+  fetched in the background after the first visit; with data saving on, only when they are played.
 - Dark mode switch on the main menu. Until you use it, the game follows the phone's setting.
 - Remembers your last deck and time.
-- No account and no ads. Scores, names, seen words and your own decks stay on your phone, so clearing the browser's data for the game erases them.
+- No account and no ads. Scores, names, seen words, your own decks and your photos stay on your phone, so clearing the browser's data for the game erases them.
 
 ## Install on Android
 
@@ -62,7 +73,7 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 2. Open the Chrome menu (the three dots).
 3. Tap **Install app** or **Add to Home screen**.
 
-Open it once while you are online, so it can save everything for offline play.
+Open it once while you are online, so it can save everything for offline play. The pictures take a minute or so longer.
 
 ## How to play
 
@@ -80,12 +91,39 @@ This adds a deck for everyone. For one on your phone only, use **Edit decks** in
    `Hermione Granger | Harry Potter · Emma Watson`. The first ` | ` splits it: the name is
    what is guessed, and the small text is shown under it. Names must be unique in a deck.
 2. Add an entry to `decks/index.json` (the menu shows decks in this order):
-   `{"id": "animals", "name": "Animals", "file": "animals.txt"}`. An id can't be `mix` or start with `own-`.
+   `{"id": "animals", "name": "Animals", "file": "animals.txt", "group": "New topics"}`. An id can't be `mix` or
+   start with `own-`.
+   - `group` is the heading that the deck is under in the menu. A new name makes a new group.
+   - `how` is optional: how to play this deck, in one sentence of at most 90 characters.
+   - `pictures` is optional: a folder in `pictures/`, see below.
 3. Add `'decks/animals.txt'` to the `FILES` list in `sw.js`, so it works offline.
 
 To change the words in a deck, edit its file. Words you have seen are remembered by name,
 so a renamed word counts as new. A deck with the id `claude-animals` matches `animals`: a word seen in one
 counts as seen in the other.
+
+### Pictures for a deck
+
+With `"pictures": "flags"` in its entry, every card of the deck has a picture `pictures/flags/<name>.webp`. That name
+is the one on the card in lower case, without accents and apostrophes, and with a `-` for everything else that is not
+a letter or a number: `Côte d'Ivoire` is `cote-divoire.webp`.
+
+- Use WebP files of at most 960 × 640 pixels and 90 KB; 15 to 40 KB is usual.
+- After every change in `pictures/`, run `node tools/make-list.mjs` (it needs only Node). It writes
+  `pictures/list.json`, by which phones notice which pictures are new or changed, and fetch only those.
+  Pictures do not go in `FILES` in `sw.js`.
+- The tests check that every card has its picture and that the list is up to date.
+
+This repo and the game are public, so use only your own drawings and pictures with a free licence, and credit them in
+`pictures/CREDITS.md`. **Never add real film stills, posters, book or game covers, logos or character art.** On your own
+phone you can use them: add them as photos in **Edit decks**.
+
+## Where photos are kept
+
+Photos added in **Edit decks** are made smaller on the phone (at most 1280 pixels), which also takes out the place and
+time that a camera adds. They are kept in the browser's IndexedDB, in the database `emilys-charades-photos`, and are not
+sent anywhere, so they are not on your other phones either. A photo belongs to its word: deleting the word or the deck
+deletes it, and Undo brings it back. If a photo is missing, the card shows only the word.
 
 ## Film ratings in Claude Movies
 

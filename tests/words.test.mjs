@@ -16,9 +16,12 @@ test('a deck and its bigger one are partners of each other', () => {
   assert.equal(partnerOf('claude-movies'), 'movies');
 });
 
-test('every deck in the list has its partner in the list', () => {
-  const ids = JSON.parse(readFileSync(new URL('../decks/index.json', import.meta.url), 'utf8')).map((deck) => deck.id);
-  for (const id of ids) assert.ok(ids.includes(partnerOf(id)), id);
+test('every original deck and Claude version in the list has its partner in the list', () => {
+  const decks = JSON.parse(readFileSync(new URL('../decks/index.json', import.meta.url), 'utf8'));
+  const ids = decks.map((deck) => deck.id);
+  const paired = decks.filter((deck) => ['Your originals', 'Claude versions'].includes(deck.group));
+  assert.equal(paired.length, 16);
+  for (const { id } of paired) assert.ok(ids.includes(partnerOf(id)), id);
 });
 
 test('putLast keeps every card and the order within both parts', () => {

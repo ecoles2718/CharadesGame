@@ -2,6 +2,8 @@
 import {
   LIMITS, addWord, deleteDeck, isOwnDeck, matches, newDeck, putBack, removeWord, renameDeck, searchText, wordsOf,
 } from './decks.js';
+import { OWN_GROUP, groupDecks } from './groups.js';
+import { PROBLEMS, createPhotoUi, hasPhotoParts } from './photo-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const element = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text });
@@ -22,11 +24,12 @@ export const hasDeckScreen = () => ['edit', 'edit-decks', 'name-dialog', 'delete
 
 /**
  * `store` comes from createDeckStore(). What it needs from the app:
- * - fileDecks(): the built-in decks { id, name }; fileCards(deckId): the cards in the file, if it is loaded
+ * - fileDecks(): the built-in decks { id, name, group }; fileCards(deckId): the cards in the file, if it is loaded
  * - isLoading(); loadDecks() tries again
  * - show(): shows this screen; goHome(); openDialog(id)
  * - changed(): called after each change
  * - wordAdded(deckId, name); deckDeleted(deckId)
+ * - photos: comes from createPhotoStore()
  */
 export function createDeckUi(store, app) {
   let deckId = null; // the deck whose words are shown, or null for the list of decks
@@ -35,6 +38,16 @@ export function createDeckUi(store, app) {
   let undos = []; // for the words removed one after the other, the latest last
   let rows = []; // { item, text } for each word shown
   let guardedUntil = 0;
+
+  const { photos } = app;
+  const photoUi = hasPhotoParts() ? createPhotoUi({
+    photos,
+    openDialog: app.openDialog,
+    say(text) {
+      undos = [];
+      say(text);
+    },
+  }) : null;
 
   const guard = () => { guardedUntil = now() + TAP_GUARD_MS; };
   const isGuarded = () => now() < guardedUntil;
@@ -55,7 +68,10 @@ export function createDeckUi(store, app) {
     undos = [];
     say('');
     $('word-search').value = '';
-    if (id && typedFor !== id) $('word-form').reset();
+    if (id && typedFor !== id) {
+      $('word-form').reset();
+      photoUi?.reset();
+    }
     if (id) typedFor = id;
     $('edit-unsaved').hidden = store.isSaved();
     guard();
@@ -109,18 +125,24 @@ export function createDeckUi(store, app) {
       item.append(el);
       return item;
     };
+    const heading = (name) => {
+      const item = element('li', 'group-item', '');
+      item.append(element('h3', 'group-name', name));
+      return item;
+    };
     const scrolled = $('deck-list').scrollTop;
     const focused = document.activeElement?.dataset.deck;
     $('deck-list').replaceChildren(
-      ...data.own.map((deck) => button(deck, `Your deck, ${count(deck.cards.length)}`)),
-      ...app.fileDecks().map((deck) => {
+      ...(data.own.length ? [heading(OWN_GROUP)] : []),
+      ...data.own.map((deck) => button(deck, count(deck.cards.length))),
+      ...groupDecks(app.fileDecks()).flatMap(({ name, decks }) => [...(name ? [heading(name)] : []), ...decks.map((deck) => {
         const found = wordsOf(data, deck.id, app.fileCards(deck.id));
         if (!found) return button(deck, app.isLoading() ? 'Loading…' : 'Not loaded', true);
         const notes = [count(found.cards.length)];
         if (found.added.length) notes.push(`${found.added.length} added`);
         if (found.removed.length) notes.push(`${found.removed.length} removed`);
         return button(deck, notes.join(', '));
-      }),
+      })]),
     );
     if (!$('deck-list').children.length) $('deck-list').append(element('li', 'no-words', 'The decks could not be loaded.'));
     $('deck-list').scrollTop = scrolled;
@@ -133,12 +155,12 @@ export function createDeckUi(store, app) {
   function renderWords() {
     const { cards, added, removed } = words();
     if (!removed.length) showsRemoved = false;
+    const isAdded = new Set(added);
     let list = [...removed].sort((a, b) => byName.compare(a.name, b.name));
     if (!showsRemoved) {
-      const isAdded = new Set(added);
       list = [...added].reverse().concat(cards.filter((card) => !isAdded.has(card)).sort((a, b) => byName.compare(a.name, b.name)));
     }
-    rows = list.map(wordRow);
+    rows = list.map((card) => wordRow(card, isAdded.has(card)));
     const scrolled = $('words').scrollTop;
     $('words').replaceChildren(...rows.map((row) => row.item));
     $('words').setAttribute('aria-label', showsRemoved ? 'Removed words' : 'Words in this deck');
@@ -153,7 +175,7 @@ export function createDeckUi(store, app) {
     $('show-removed').textContent = showsRemoved ? 'Back to words' : `Removed (${removed})`;
   }
 
-  function wordRow(card) {
+  function wordRow(card, isAdded) {
     const { name, detail } = card;
     const item = element('li', 'word-row', '');
     const text = element('div', 'word-text', '');
@@ -170,7 +192,13 @@ export function createDeckUi(store, app) {
       if (showsRemoved) restore(row);
       else remove(row);
     });
-    item.append(text, button);
+    item.append(text);
+    if (photoUi && !showsRemoved && (isAdded || photos.has(deckId, name))) {
+      const photo = photoUi.rowButton(deckId, name);
+      row.showPhoto = photo.showPhoto;
+      item.append(photo.button);
+    }
+    item.append(button);
     return row;
   }
 
@@ -205,7 +233,7 @@ export function createDeckUi(store, app) {
 
   function remove(row) {
     const { undo } = store.change(removeWord, deckId, app.fileCards(deckId), row.card.name);
-    if (undo) undos.push(undo);
+    if (undo) undos.push({ ...undo, photo: photos.take(deckId, row.card.name) }); // its photo comes back with it
     dropRow(row);
     showCounts(words()?.removed.length ?? 0);
     if (undo) say(`Removed “${row.card.name}”.`, true);
@@ -223,10 +251,21 @@ export function createDeckUi(store, app) {
     changed();
   }
 
+  /** `photo` is one, or null, or a promise of that. */
+  async function savePhoto(id, name, photo) {
+    const blob = await photo;
+    if (!blob) return;
+    const problem = photoUi ? await photoUi.save(id, name, blob) : await photos.save(id, name, blob);
+    if (id !== deckId) return;
+    if (problem) say(`“${name}” is in the deck, but its photo could not be saved: ${PROBLEMS[problem]}.`);
+    else rows.find((row) => row.card.name === name)?.showPhoto?.();
+  }
+
   $('undo').addEventListener('click', () => {
     const undo = undos.pop();
     if (!undo) return;
     store.change(putBack, deckId, undo);
+    savePhoto(deckId, undo.card.name, undo.photo);
     renderWords();
     const before = undos.at(-1);
     // The one removed before it can be undone next.
@@ -271,6 +310,10 @@ export function createDeckUi(store, app) {
 
   $('word-form').addEventListener('submit', (event) => {
     event.preventDefault();
+    if (photoUi?.isBusy()) {
+      say('The photo is not ready yet. Try again in a moment.');
+      return;
+    }
     const { result, name } = store.change(addWord, deckId, app.fileCards(deckId), $('word-name').value, $('word-detail').value);
     if (result === 'gone') return;
     if (result === 'blank' || result === 'double') {
@@ -280,6 +323,9 @@ export function createDeckUi(store, app) {
       return;
     }
     if (result === 'added') app.wordAdded(deckId, name);
+    const photo = photoUi?.chosen();
+    if (photo) savePhoto(deckId, name, photo);
+    else if (result === 'added' && photos.has(deckId, name)) photos.take(deckId, name); // left over from an earlier word
     undos = [];
     $('word-form').reset();
     showsRemoved = false;
@@ -288,7 +334,9 @@ export function createDeckUi(store, app) {
     const row = rows.find((other) => other.card.name === name);
     row.item.scrollIntoView({ block: 'nearest' });
     row.item.classList.add('is-new');
-    say(result === 'added' ? `Added “${name}”.` : `“${name}” was removed before. It is back now.`);
+    const message = result === 'added' ? `Added “${name}”.` : `“${name}” was removed before. It is back now.`;
+    say(message);
+    if (photo) photoUi.used(message);
     $('word-name').focus({ preventScroll: true });
     changed();
   });
@@ -341,6 +389,7 @@ export function createDeckUi(store, app) {
     if (!isOwnDeck(id)) return;
     store.change(deleteDeck, id);
     app.deckDeleted(id);
+    photos.removeDeck(id);
     showPage(null);
     say(`Deleted “${name}”.`);
     changed();

@@ -1,0 +1,150 @@
+Pizza
+Spaghetti
+Lasagne
+Risotto
+Burger
+Hot Dog
+Fish and Chips
+Roast Dinner
+Yorkshire Pudding
+Full English Breakfast
+Shepherd's Pie
+Bangers and Mash
+Toad in the Hole
+Cornish Pasty
+Sausage Roll
+Scotch Egg
+Beans on Toast
+Cheese Toastie
+Jacket Potato
+Curry
+Naan Bread
+Poppadom
+Samosa
+Sushi
+Ramen
+Dumplings
+Spring Roll
+Fried Rice
+Prawn Crackers
+Tacos
+Burrito
+Nachos
+Quesadilla
+Guacamole
+Paella
+Tapas
+Croissant
+Baguette
+Snails in Garlic
+Cheese Fondue
+Kebab
+Falafel
+Hummus
+Pretzel
+Waffles
+Pancakes
+Porridge
+Cereal
+Toast
+Boiled Egg
+Scrambled Eggs
+Omelette
+Bacon
+Sausages
+Steak
+Meatballs
+Chicken Nuggets
+Chicken Wings
+Spare Ribs
+Lobster
+Soup
+Salad
+Coleslaw
+Mashed Potato
+Chips
+Crisps
+Popcorn
+Peanuts
+Olives
+Gherkin
+Onion
+Garlic
+Chilli Pepper
+Broccoli
+Brussels Sprouts
+Carrot
+Cucumber
+Mushroom
+Sweetcorn
+Peas
+Avocado
+Tomato
+Lemon
+Banana
+Watermelon
+Pineapple
+Strawberry
+Coconut
+Grapes
+Mango
+Kiwi Fruit
+Pomegranate
+Peach
+Cherry
+Apple
+Orange
+Cheese
+Butter
+Yoghurt
+Marmite
+Jam
+Peanut Butter
+Honey
+Ketchup
+Mustard
+Mayonnaise
+Gravy
+Birthday Cake
+Cupcake
+Doughnut
+Brownie
+Cookie
+Custard Cream
+Jaffa Cake
+Scone
+Victoria Sponge
+Cheesecake
+Trifle
+Jelly
+Ice Cream
+Ice Lolly
+Candyfloss
+Lollipop
+Chocolate Bar
+Marshmallow
+Liquorice
+Chewing Gum
+Apple Crumble
+Sticky Toffee Pudding
+Eton Mess
+Tiramisu
+Churros
+Cup of Tea
+Coffee
+Hot Chocolate
+Orange Juice
+Lemonade
+Cola
+Milkshake
+Smoothie
+Bubble Tea
+Beer
+Red Wine
+Champagne
+Cocktail
+Mulled Wine
+Tequila Shot
+Water
+Gin and Tonic
+Irish Coffee

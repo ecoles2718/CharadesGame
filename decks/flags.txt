@@ -1,0 +1,117 @@
+United Kingdom | London
+England | London
+Scotland | Edinburgh
+Wales | Cardiff
+Ireland | Dublin
+France | Paris
+Germany | Berlin
+Italy | Rome
+Spain | Madrid
+Portugal | Lisbon
+Netherlands | Amsterdam
+Belgium | Brussels
+Switzerland | Bern
+Austria | Vienna
+Denmark | Copenhagen
+Norway | Oslo
+Sweden | Stockholm
+Finland | Helsinki
+Iceland | Reykjavik
+Poland | Warsaw
+Czech Republic | Prague
+Slovakia | Bratislava
+Hungary | Budapest
+Romania | Bucharest
+Bulgaria | Sofia
+Greece | Athens
+Croatia | Zagreb
+Slovenia | Ljubljana
+Serbia | Belgrade
+Bosnia and Herzegovina | Sarajevo
+Albania | Tirana
+Estonia | Tallinn
+Latvia | Riga
+Lithuania | Vilnius
+Ukraine | Kyiv
+Russia | Moscow
+Malta | Valletta
+Cyprus | Nicosia
+Vatican City | Vatican City
+Turkey | Ankara
+Georgia | Tbilisi
+Armenia | Yerevan
+United States | Washington, D.C.
+Canada | Ottawa
+Mexico | Mexico City
+Cuba | Havana
+Jamaica | Kingston
+Bahamas | Nassau
+Trinidad and Tobago | Port of Spain
+Dominican Republic | Santo Domingo
+Costa Rica | San José
+Panama | Panama City
+Guatemala | Guatemala City
+Brazil | Brasília
+Argentina | Buenos Aires
+Chile | Santiago
+Peru | Lima
+Colombia | Bogotá
+Venezuela | Caracas
+Ecuador | Quito
+Bolivia | Sucre
+Paraguay | Asunción
+Uruguay | Montevideo
+China | Beijing
+Japan | Tokyo
+South Korea | Seoul
+North Korea | Pyongyang
+Mongolia | Ulaanbaatar
+India | New Delhi
+Pakistan | Islamabad
+Bangladesh | Dhaka
+Sri Lanka | Sri Jayawardenepura Kotte
+Nepal | Kathmandu
+Bhutan | Thimphu
+Thailand | Bangkok
+Vietnam | Hanoi
+Cambodia | Phnom Penh
+Laos | Vientiane
+Myanmar | Naypyidaw
+Malaysia | Kuala Lumpur
+Singapore | Singapore
+Indonesia | Jakarta
+Philippines | Manila
+Kazakhstan | Astana
+Iran | Tehran
+Iraq | Baghdad
+Saudi Arabia | Riyadh
+United Arab Emirates | Abu Dhabi
+Qatar | Doha
+Kuwait | Kuwait City
+Jordan | Amman
+Lebanon | Beirut
+Egypt | Cairo
+Morocco | Rabat
+Algeria | Algiers
+Tunisia | Tunis
+Libya | Tripoli
+Sudan | Khartoum
+Ethiopia | Addis Ababa
+Somalia | Mogadishu
+Kenya | Nairobi
+Uganda | Kampala
+Tanzania | Dodoma
+Nigeria | Abuja
+Ghana | Accra
+Senegal | Dakar
+Cameroon | Yaoundé
+Angola | Luanda
+Mozambique | Maputo
+Zambia | Lusaka
+Zimbabwe | Harare
+Namibia | Windhoek
+South Africa | Pretoria
+Madagascar | Antananarivo
+Australia | Canberra
+New Zealand | Wellington
+Fiji | Suva

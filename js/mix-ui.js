@@ -1,4 +1,5 @@
 // The dialog in which the decks of a mix are chosen. The rules live in mix.js.
+import { groupDecks } from './groups.js';
 import { MIN_DECKS, cleanMix } from './mix.js';
 
 const $ = (id) => document.getElementById(id);
@@ -9,7 +10,7 @@ export const hasMixDialog = () => Boolean($('mix-dialog') && $('edit-mix'));
 
 /**
  * What it needs from the app:
- * - decks(): all decks { id, name }; savedMix(): the ids of the mix so far, or null
+ * - decks(): all decks { id, name, group }; savedMix(): the ids of the mix so far, or null
  * - wordsLeft(deckId): the keys of its words that can still come up, or null if it is not loaded; isLoading()
  * - openDialog(id)
  * - choose(ids): called when a mix is made or changed
@@ -20,14 +21,25 @@ export function createMixUi(app) {
 
   function open() {
     const mix = app.savedMix() ?? [];
-    rows = app.decks().map(({ id, name }) => {
+    const rowOf = ({ id, name }) => {
       const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: mix.includes(id) });
       const countEl = element('span', 'mix-left', '');
       const label = element('label', 'mix-deck', '');
       label.append(box, element('span', 'mix-name', name), ' ', countEl);
       return { id, label, box, countEl };
-    });
-    form.replaceChildren(...rows.map((row) => row.label));
+    };
+    rows = [];
+    form.replaceChildren(...groupDecks(app.decks()).flatMap(({ name, decks }) => {
+      const some = decks.map(rowOf);
+      rows.push(...some);
+      const labels = some.map((row) => row.label);
+      if (!name) return labels;
+      const group = element('div', 'mix-group', '');
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', name);
+      group.append(element('h3', 'group-name', name), ...labels);
+      return [group];
+    }));
     if (rows.length) rows[0].box.autofocus = true; // else the dialog gives the focus to the list as a whole
     showCounts();
     app.openDialog('mix-dialog');

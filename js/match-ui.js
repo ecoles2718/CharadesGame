@@ -117,6 +117,7 @@ export function createMatchUi(storage, app) {
       const name = match.names[playerOf(match)];
       $('turn-count').textContent = `Turn ${roundOf(match)} of ${match.turns}`;
       $('turn-game').textContent = `${game.name}, ${game.seconds} seconds`;
+      if ($('turn-how')) $('turn-how').textContent = game.how; // missing only if an old copy of index.html was cached
       setBigName($('turn-name'), `${name}'s turn`);
       showBoard($('turn-board'), match, playerOf(match));
       updateTurnStart(app.deckState(game));

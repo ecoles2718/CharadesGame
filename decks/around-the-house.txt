@@ -1,0 +1,140 @@
+Sofa
+Armchair
+Coffee Table
+Dining Table
+Chair
+Stool
+Bed
+Wardrobe
+Chest of Drawers
+Bookshelf
+Desk
+Mirror
+Lamp
+Lampshade
+Curtains
+Blinds
+Rug
+Doormat
+Cushion
+Pillow
+Duvet
+Blanket
+Hot Water Bottle
+Alarm Clock
+Wall Clock
+Picture Frame
+Vase
+Candle
+Houseplant
+Television
+Remote Control
+Speaker
+Wi-Fi Router
+Laptop
+Phone Charger
+Extension Lead
+Light Switch
+Plug Socket
+Light Bulb
+Torch
+Radiator
+Thermostat
+Fireplace
+Electric Fan
+Smoke Alarm
+Doorbell
+Letterbox
+Door Handle
+Key
+Coat Hook
+Umbrella Stand
+Shoe Rack
+Coat Hanger
+Laundry Basket
+Washing Machine
+Tumble Dryer
+Clothes Horse
+Peg
+Iron
+Ironing Board
+Vacuum Cleaner
+Mop
+Bucket
+Broom
+Dustpan and Brush
+Feather Duster
+Sponge
+Rubber Gloves
+Washing-up Liquid
+Dishwasher
+Sink
+Tap
+Fridge
+Freezer
+Oven
+Hob
+Microwave
+Kettle
+Toaster
+Blender
+Air Fryer
+Slow Cooker
+Frying Pan
+Saucepan
+Colander
+Cheese Grater
+Rolling Pin
+Whisk
+Ladle
+Spatula
+Wooden Spoon
+Chopping Board
+Kitchen Knife
+Scissors
+Tin Opener
+Bottle Opener
+Corkscrew
+Potato Peeler
+Garlic Press
+Kitchen Scales
+Oven Gloves
+Apron
+Tea Towel
+Mug
+Teapot
+Wine Glass
+Plate
+Bowl
+Fork
+Spoon
+Pedal Bin
+Toilet
+Toilet Roll
+Toilet Brush
+Bath
+Shower
+Shower Curtain
+Bath Mat
+Towel
+Flannel
+Toothbrush
+Toothpaste
+Dental Floss
+Razor
+Hairbrush
+Comb
+Hairdryer
+Hair Straighteners
+Tweezers
+Nail Clippers
+Bathroom Scales
+Plunger
+Stepladder
+Toolbox
+Hammer
+Screwdriver
+Tape Measure
+Sewing Kit
+Stapler
+Sticky Tape

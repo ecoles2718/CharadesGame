@@ -51,6 +51,7 @@
             <select id="deck" disabled><option>Loading…</option></select>
             <button id="edit-mix" class="btn plain edit-mix" type="button" hidden>Edit mix</button>
           </div>
+          <p id="deck-how" class="deck-how"></p>
         </div>
         <fieldset class="field">
           <legend class="field-label">Time</legend>
@@ -107,8 +108,10 @@
       <form id="word-form" class="word-form" autocomplete="off">
         <input id="word-name" class="name" type="text" maxlength="80" placeholder="New word" aria-label="New word" autocapitalize="words" enterkeyhint="done">
         <input id="word-detail" class="name" type="text" maxlength="120" placeholder="Small text (optional)" aria-label="Small text (optional)" autocapitalize="sentences" enterkeyhint="done">
+        <button id="word-photo" class="word-photo" type="button"></button>
         <button id="word-add" class="btn green" type="submit">Add</button>
       </form>
+      <input id="photo-input" type="file" accept="image/*" hidden>
       <div class="word-tools">
         <input id="word-search" class="name" type="search" placeholder="Search" aria-label="Search the words" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button id="show-removed" class="btn plain" type="button" hidden></button>
@@ -173,6 +176,7 @@
 
   <section id="turn" class="screen match-screen" aria-labelledby="turn-name" hidden>
     <p class="turn-top"><strong id="turn-count"></strong> <span id="turn-game"></span></p>
+    <p id="turn-how" class="turn-how"></p>
     <h2 id="turn-name" class="big-name" tabindex="-1"></h2>
     <p id="turn-board" class="board" aria-label="Match score"></p>
     <p class="turn-hint">Tap Start, hold the phone to your forehead and guess!</p>
@@ -263,6 +267,16 @@
     <div class="dialog-actions">
       <button class="btn plain" type="button" data-close>Cancel</button>
       <button id="delete-yes" class="btn orange" type="button">Yes, delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="photo-dialog" class="dialog photo-dialog" aria-labelledby="photo-title">
+    <h2 id="photo-title" class="typed"></h2>
+    <img id="photo-large" class="photo-large" alt="">
+    <div class="dialog-actions">
+      <button class="btn plain" type="button" data-close>Close</button>
+      <button id="photo-remove" class="btn orange" type="button">Remove photo</button>
+      <button id="photo-change" class="btn green" type="button">Change photo</button>
     </div>
   </dialog>
 

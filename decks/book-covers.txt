@@ -1,0 +1,64 @@
+Moby-Dick | Herman Melville
+Frankenstein | Mary Shelley
+Dracula | Bram Stoker
+Nineteen Eighty-Four | George Orwell
+Animal Farm | George Orwell
+The Great Gatsby | F. Scott Fitzgerald
+To Kill a Mockingbird | Harper Lee
+Pride and Prejudice | Jane Austen
+Jane Eyre | Charlotte Brontë
+Wuthering Heights | Emily Brontë
+Great Expectations | Charles Dickens
+A Christmas Carol | Charles Dickens
+Oliver Twist | Charles Dickens
+Alice's Adventures in Wonderland | Lewis Carroll
+Peter Pan | J. M. Barrie
+Treasure Island | Robert Louis Stevenson
+Strange Case of Dr Jekyll and Mr Hyde | Robert Louis Stevenson
+The Picture of Dorian Gray | Oscar Wilde
+The Time Machine | H. G. Wells
+The War of the Worlds | H. G. Wells
+Twenty Thousand Leagues Under the Seas | Jules Verne
+Around the World in Eighty Days | Jules Verne
+The Hobbit | J. R. R. Tolkien
+The Lion, the Witch and the Wardrobe | C. S. Lewis
+Harry Potter and the Chamber of Secrets | J. K. Rowling
+The Hunger Games | Suzanne Collins
+The Da Vinci Code | Dan Brown
+The Hound of the Baskervilles | Arthur Conan Doyle
+Murder on the Orient Express | Agatha Christie
+And Then There Were None | Agatha Christie
+Lord of the Flies | William Golding
+Brave New World | Aldous Huxley
+Fahrenheit 451 | Ray Bradbury
+The Catcher in the Rye | J. D. Salinger
+Of Mice and Men | John Steinbeck
+The Old Man and the Sea | Ernest Hemingway
+The Handmaid's Tale | Margaret Atwood
+Life of Pi | Yann Martel
+The Hitchhiker's Guide to the Galaxy | Douglas Adams
+Dune | Frank Herbert
+Jurassic Park | Michael Crichton
+Misery | Stephen King
+The Very Hungry Caterpillar | Eric Carle
+The Gruffalo | Julia Donaldson
+Charlotte's Web | E. B. White
+Matilda | Roald Dahl
+Charlie and the Chocolate Factory | Roald Dahl
+The BFG | Roald Dahl
+James and the Giant Peach | Roald Dahl
+Winnie-the-Pooh | A. A. Milne
+The Tale of Peter Rabbit | Beatrix Potter
+The Wind in the Willows | Kenneth Grahame
+The Secret Garden | Frances Hodgson Burnett
+Little Women | Louisa May Alcott
+Anne of Green Gables | L. M. Montgomery
+Les Misérables | Victor Hugo
+The Three Musketeers | Alexandre Dumas
+Don Quixote | Miguel de Cervantes
+War and Peace | Leo Tolstoy
+The Colour of Magic | Terry Pratchett
+The Girl with the Dragon Tattoo | Stieg Larsson
+Watership Down | Richard Adams
+The Martian | Andy Weir
+A Game of Thrones | George R. R. Martin

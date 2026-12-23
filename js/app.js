@@ -2,9 +2,14 @@
 import { createDeckUi, hasDeckScreen } from './deck-ui.js';
 import { DECKS_KEY, createDeckStore, wordsOf } from './decks.js';
 import { createRound, createTilt, parseDeck } from './engine.js';
+import { OWN_GROUP, groupDecks, howOf } from './groups.js';
 import { createMatchUi, hasMatchScreens } from './match-ui.js';
 import { MIX, cleanMix, drawEvenly, gameKey } from './mix.js';
 import { createMixUi, hasMixDialog } from './mix-ui.js';
+import { createPhotoDb, createPhotoStore } from './photos.js';
+import { PICTURE_CACHE, cleanList, fillCache, pictureUrl } from './picture-cache.js';
+import { createPictureLoader } from './picture-loader.js';
+import { layOut, picturePath } from './pictures.js';
 import { RATED_DECK, createRatings, isRatingsLink } from './ratings.js';
 import { createStore } from './storage.js';
 import { putLast, wordKey } from './words.js';
@@ -26,11 +31,13 @@ const attempt = (fn) => {
 const HINT_DELAY_MS = 700;
 const TAP_GUARD_MS = 700;
 const FLASH_MS = 350;
+const READY_AHEAD = 4; // cards whose pictures are loaded, with the one that is showing
 
 const storage = attempt(() => window.localStorage) ?? null;
 const store = createStore(storage);
 const ratings = createRatings(storage);
 const deckStore = createDeckStore(storage);
+const photos = createPhotoStore(createPhotoDb(attempt(() => window.indexedDB)));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const screens = { home: $('home'), game: $('game'), results: $('results') };
@@ -71,8 +78,8 @@ showTheme();
 
 const deckSelect = $('deck');
 const startButton = $('start');
-let fileDecks = []; // the built-in decks: { id, name, file }
-const fileCards = new Map(); // id of a built-in deck -> the cards in its file: { name, detail or null, deckId }
+let fileDecks = []; // the built-in decks: { id, name, file } and some of { group, how, pictures }
+const fileCards = new Map(); // id of a built-in deck -> the cards in its file: { name, detail or null, deckId, picture or null }
 let decks = []; // the built-in decks and the own ones
 const deckCards = new Map(); // deck id -> its cards, with the changes made on this phone
 let loadingDecks = false;
@@ -83,7 +90,7 @@ const namesIn = (deckId) => cardsIn(deckId).map((card) => card.name);
 /** Called when a file has loaded, and after each change to the decks. */
 function applyChanges() {
   const data = deckStore.load();
-  decks = [...fileDecks, ...data.own.map(({ id, name }) => ({ id, name }))];
+  decks = [...fileDecks, ...data.own.map(({ id, name }) => ({ id, name, group: OWN_GROUP }))];
   deckCards.clear();
   for (const { id } of decks) {
     const words = wordsOf(data, id, fileCards.get(id));
@@ -111,7 +118,9 @@ async function loadDecks() {
     await Promise.all(fileDecks.filter((deck) => !fileCards.has(deck.id)).map(async (deck) => {
       try {
         const cards = parseDeck(await (await fetchOk(`decks/${encodeURIComponent(deck.file)}`)).text());
-        if (cards.length) fileCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id })));
+        if (cards.length) {
+          fileCards.set(deck.id, cards.map((card) => ({ ...card, deckId: deck.id, picture: picturePath(deck.pictures, card.name) })));
+        }
         applyChanges();
         updateStart();
         deckUi?.refresh();
@@ -140,12 +149,18 @@ function showChangedDecks() {
 window.addEventListener('storage', (event) => {
   if (event.key !== DECKS_KEY && event.key !== null) return;
   showChangedDecks();
-  deckUi?.refresh();
+  photos.load().then(() => deckUi?.refresh());
 });
 
 function fillDeckSelect() {
   if (!decks.length) return;
-  deckSelect.replaceChildren(...decks.map((deck) => new Option(deck.name, deck.id)));
+  deckSelect.replaceChildren(...groupDecks(decks).flatMap(({ name, decks: list }) => {
+    const options = list.map((deck) => new Option(deck.name, deck.id));
+    if (!name) return options;
+    const group = Object.assign(document.createElement('optgroup'), { label: name });
+    group.append(...options);
+    return [group];
+  }));
   const mix = savedMix();
   if (mixUi) deckSelect.add(new Option(mix ? `Mix: ${mix.length} decks` : 'Mix decks…', MIX));
   selectSavedDeck();
@@ -178,9 +193,58 @@ function updateStart() {
     $('deck-error-text').textContent = text;
   }
   $('deck-error').hidden = !failed && !isListMissing;
+  showHow(chosen);
   mixUi?.update(isMix(chosen));
   matchUi?.update(fileDecks.length > 0);
 }
+
+function showHow(chosen) {
+  const how = $('deck-how');
+  if (how) how.textContent = chosen?.how ?? ''; // missing only if an old copy of index.html was cached
+}
+
+// ---------------------------------------------------------------- pictures
+
+let pictureList = null; // pictures/list.json: which version of each picture there is, for its address
+
+const pictures = createPictureLoader({
+  hasPicture: (card) => Boolean(card.picture) || photos.has(card.deckId, card.name),
+  urlOf: pictureOf,
+});
+
+/** The address of the picture of a card, or null: the photo that was added here, or the one that comes with the deck. */
+async function pictureOf({ deckId, name, picture }) {
+  const photo = photos.has(deckId, name) ? await photos.url(deckId, name) : null;
+  return photo ?? (picture && pictureUrl(picture, pictureList));
+}
+
+/** Gets all pictures for offline play, in the background. What is missing after that comes when it is played. */
+async function keepPictures() {
+  if (!pictureList || !window.caches || !('serviceWorker' in navigator)) return;
+  const registration = await navigator.serviceWorker.ready;
+  await registration.update().catch(ignore);
+  await isActive(registration.installing ?? registration.waiting); // an old one would store all of them for nothing
+  const cache = await window.caches.open(PICTURE_CACHE);
+  await fillCache({ list: pictureList, cache, base: location.href, mayFetch: !navigator.connection?.saveData });
+}
+
+const isActive = (worker) => new Promise((resolve) => {
+  const check = () => { if (!worker || ['activated', 'redundant'].includes(worker.state)) resolve(); };
+  worker?.addEventListener('statechange', check);
+  check();
+});
+
+let isKeeping = false;
+async function loadPictures() {
+  if (isKeeping) return;
+  isKeeping = true;
+  try {
+    pictureList = cleanList(await (await fetchOk('pictures/list.json')).json()) ?? pictureList;
+    await keepPictures();
+  } catch { /* offline: it goes on the next time */ }
+  isKeeping = false;
+}
+window.addEventListener('online', loadPictures);
 
 // ---------------------------------------------------------------- film ratings
 
@@ -413,17 +477,28 @@ const backGuard = (() => {
 // ---------------------------------------------------------------- the big word
 
 const wordBox = $('word-box');
-const cardEl = $('card'); // the word and the small text under it, sized and moved as one
+const hudEl = wordBox.parentElement;
+const cardEl = $('card'); // the picture, the word and the small text under it, moved as one
+const textEl = element('div', 'card-text', ''); // the word and the small text, sized as one
 const wordEl = $('word');
 const detailEl = $('detail');
+textEl.append(wordEl, detailEl);
+cardEl.append(textEl);
+let pictureEl = null; // the box around the <img> of the card, or null
 let wordAnimations = [];
 let ghost = null;
 
-/** Largest font size at which the word and its detail both fit in the box. */
 function fitWord() {
+  if (!wordBox.clientWidth || !wordBox.clientHeight || !wordEl.textContent) return;
+  if (pictureEl && fitPicture()) return;
+  setPicture(null); // there is none, or no room for it
+  fitText();
+}
+
+/** Largest font size at which the word and its detail both fit in the box. */
+function fitText() {
   const width = wordBox.clientWidth;
   const height = wordBox.clientHeight;
-  if (!width || !height || !wordEl.textContent) return;
   const fits = (size) => {
     cardEl.style.fontSize = `${size}px`;
     return cardEl.scrollWidth <= width && cardEl.offsetHeight <= height;
@@ -458,6 +533,66 @@ function fitWord() {
   cardEl.style.fontSize = `${size}px`;
 }
 
+const COLUMN = 168; // px, room for the timer beside the pause button
+const PICTURE_GAP = 12;
+
+/** The picture as large as possible, with the text beside or under it. False if there is no room for it. */
+function fitPicture() {
+  const image = pictureEl.querySelector('img');
+  const { style } = textEl;
+  const heightOf = (width, size) => {
+    style.width = `${width}px`;
+    style.fontSize = `${size}px`;
+    return textEl.scrollWidth > Math.ceil(width) ? Infinity : textEl.offsetHeight;
+  };
+  const short = Math.min(window.innerWidth, window.innerHeight);
+  cardEl.classList.remove('break', 'beside');
+  Object.assign(style, { left: '', top: '' });
+  const place = () => layOut({
+    width: wordBox.clientWidth,
+    height: wordBox.clientHeight,
+    ratio: image.naturalWidth / image.naturalHeight,
+    top: $('timer').parentElement.offsetHeight + 4,
+    bottom: scoreEl.parentElement.offsetHeight + 6,
+    column: COLUMN,
+    gap: PICTURE_GAP,
+    size: Math.min(40, Math.max(24, Math.round(short * 0.085))), // can be read from about two metres
+    maxSize: Math.max(24, Math.round(short * 0.16)),
+    heightOf,
+  });
+  let layout = place();
+  if (!layout) { // one enormous word: allow it to wrap anywhere
+    cardEl.classList.add('break');
+    layout = place();
+  }
+  if (!layout) return false;
+  const px = (rect) => Object.fromEntries(Object.entries(rect).map(([side, value]) => [side, `${value}px`]));
+  Object.assign(pictureEl.style, px(layout.picture));
+  Object.assign(style, { ...px(layout.text), height: '', fontSize: `${layout.size}px` });
+  const isBeside = layout.side === 'beside';
+  hudEl.classList.toggle('text-beside', isBeside);
+  hudEl.style.setProperty('--column', isBeside ? `${layout.text.width}px` : '');
+  return true;
+}
+
+/** Gives the card a picture, or takes it away: then it is a normal word card. */
+function setPicture(image) {
+  if (!image && !pictureEl) return;
+  pictureEl?.remove();
+  pictureEl = null;
+  if (image) {
+    pictureEl = element('div', 'picture', '');
+    pictureEl.append(image, element('span', 'tint', ''));
+    cardEl.prepend(pictureEl);
+    cardEl.style.fontSize = '';
+  } else {
+    textEl.removeAttribute('style');
+    hudEl.classList.remove('text-beside');
+  }
+  hudEl.classList.toggle('with-picture', Boolean(image));
+  cardEl.classList.toggle('has-picture', Boolean(image));
+}
+
 function stopWordAnimation() {
   for (const animation of wordAnimations) animation.cancel();
   wordAnimations = [];
@@ -465,15 +600,27 @@ function stopWordAnimation() {
   ghost = null;
 }
 
+/** A copy of the card at the same place. It takes the picture along: a copied one could be empty at first. */
+function copyCard() {
+  const copy = cardEl.cloneNode(true);
+  for (const el of [copy, ...copy.querySelectorAll('[id]')]) el.removeAttribute('id');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelector('img')?.replaceWith(pictureEl.querySelector('img'));
+  const { left, top, width, height } = cardEl.getBoundingClientRect();
+  const hud = hudEl.getBoundingClientRect();
+  Object.assign(copy.style, {
+    left: `${left - hud.left}px`, top: `${top - hud.top}px`, right: 'auto', bottom: 'auto', width: `${width}px`, height: `${height}px`, translate: 'none',
+  });
+  return copy;
+}
+
 /** The real card holds the new word at once; only a copy of the old one slides away. */
-function showWord(text, detail, rating, slide) {
+function showWord({ text, detail, rating, image }, slide) {
   stopWordAnimation();
   const animate = slide && !reducedMotion.matches && typeof cardEl.animate === 'function';
   if (animate) {
-    ghost = cardEl.cloneNode(true);
-    for (const el of [ghost, ...ghost.children]) el.removeAttribute('id');
-    ghost.setAttribute('aria-hidden', 'true');
-    wordBox.append(ghost);
+    ghost = copyCard();
+    hudEl.append(ghost);
   }
   wordEl.textContent = text;
   detailEl.textContent = (detail ?? '').replace(/ ([·/]) /g, '\u00A0$1 '); // no line starts with a separator
@@ -483,6 +630,7 @@ function showWord(text, detail, rating, slide) {
     pill.append(element('small', '', 'IMDb'));
     detailEl.append(pill);
   }
+  setPicture(image ?? null);
   fitWord();
   if (!animate) return;
   const timing = { duration: 260, easing: 'ease-out' };
@@ -509,7 +657,12 @@ function buzz(kind) {
 function showFlash(kind) {
   stopFlash();
   flashEl.className = `flash is-${kind}`;
+  // A picture covers most of that colour, so it gets a layer of it too.
+  const tints = [...hudEl.querySelectorAll('.tint')];
+  for (const tint of tints) tint.className = `tint is-${kind}`;
   attempt(() => {
+    const isSteady = isDark || reducedMotion.matches;
+    for (const tint of tints) flashes.push(tint.animate({ opacity: isSteady ? [0.5, 0.5] : [0.6, 0.6, 0] }, FLASH_MS));
     if (isDark) {
       // Light text can't be read on the bright colour, nor dark text on a half faded one:
       // the text is dark while the colour is full, and both end at the same moment.
@@ -566,6 +719,7 @@ function updateHint(time) {
 const timerEl = $('timer');
 const scoreEl = $('score');
 let round = null;
+let dealt = []; // the cards of the round, in the order in which they come up
 let finished = null; // what the "Deck finished!" dialog is about: { game, turn }
 let game = null; // what the round is played with, see gameOf()
 let matchTurn = null; // the turn of the match that the round is, or null for a normal round
@@ -590,6 +744,7 @@ function gameOf(deckIds, seconds) {
     key: gameKey(ids),
     name: isOne ? found[0].name : `Mix of ${found.length} decks`,
     nameInText: isOne ? found[0].name : `this mix of ${found.length} decks`,
+    how: howOf(found),
     deckIds: ids,
     seconds,
   };
@@ -678,7 +833,9 @@ async function beginRound(wanted, turn, cards) {
   game = wanted;
   matchTurn = turn;
   recap = [];
-  round = createRound({ words: deal(game, matchTurn, cards), durationMs: game.seconds * 1000 });
+  dealt = deal(game, matchTurn, cards);
+  pictures.prepare(dealt.slice(0, READY_AHEAD));
+  round = createRound({ words: dealt, durationMs: game.seconds * 1000 });
   shown = {};
   resetTilt();
   $('pause-overlay').hidden = true;
@@ -746,8 +903,8 @@ function draw() {
   const key = counting ? `countdown ${text}` : `word ${state.wordIndex}`;
   if (text && shown.key !== key) {
     shown.key = key;
-    if (counting) showWord(text, null, null, false);
-    else showWord(text, card.detail, ratings.get(card.deckId, text), true);
+    if (counting) showWord({ text }, false);
+    else showCard(card, state.wordIndex);
   }
   if (shown.seconds !== state.secondsLeft) {
     shown.seconds = state.secondsLeft;
@@ -758,6 +915,17 @@ function draw() {
     shown.score = state.score;
     scoreEl.textContent = `Score: ${state.score}`;
   }
+}
+
+function showCard(card, index) {
+  pictures.prepare(dealt.slice(index, index + READY_AHEAD));
+  const { name: text, detail, deckId } = card;
+  showWord({ text, detail, rating: ratings.get(deckId, text), image: pictures.get(card) }, true);
+  pictures.whenReady(card, (image) => {
+    if (!round || dealt[round.state.wordIndex] !== card) return;
+    setPicture(image);
+    fitWord();
+  });
 }
 
 function bumpScore() {
@@ -799,6 +967,8 @@ function stopRound() {
   stopFlashAndBuzz();
   wordEl.textContent = '';
   detailEl.textContent = '';
+  setPicture(null);
+  pictures.prepare([]);
   wake.off();
   $('tilt-hint').hidden = true;
   $('pause-overlay').hidden = true;
@@ -872,6 +1042,17 @@ function recapItem(entry) {
   const { name, detail, deckId } = entry.card;
   const row = element('button', 'recap-item', '');
   row.type = 'button';
+  pictureOf(entry.card).then((url) => {
+    if (!url) return;
+    const image = Object.assign(element('img', 'recap-picture', ''), { alt: '', decoding: 'async', draggable: false });
+    image.onerror = () => {
+      image.remove();
+      row.classList.remove('has-picture');
+    };
+    image.src = url;
+    row.prepend(image);
+    row.classList.add('has-picture');
+  });
   row.append(element('span', 'recap-word', name));
   const rating = ratings.get(deckId, name);
   if (detail || rating) row.append(element('span', 'recap-detail', detail ?? ''));
@@ -946,6 +1127,7 @@ const deckUi = hasDeckScreen() ? createDeckUi(deckStore, {
   loadDecks,
   openDialog,
   goHome,
+  photos,
   changed: showChangedDecks,
   wordAdded: (deckId, name) => store.unmarkSeen(deckId, name),
   deckDeleted: (deckId) => store.forgetDeck(deckId),
@@ -1088,6 +1270,6 @@ showHighScores();
 backGuard.tookLink();
 backGuard.sync();
 sound.preload();
-loadDecks();
-
+photos.load().then(() => deckUi?.refresh());
 if ('serviceWorker' in navigator) attempt(() => navigator.serviceWorker.register('sw.js'));
+loadDecks().then(loadPictures);
