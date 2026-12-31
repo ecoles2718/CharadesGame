@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { parseDeck } from '../js/engine.js';
 import { isOwnDeck } from '../js/decks.js';
 import { picturePath, pictureSlug } from '../js/pictures.js';
-import { LEVELS, ofLevel, wordKey } from '../js/words.js';
+import { DIRECTORS_DECK, LEVELS, ofLevel, wordKey } from '../js/words.js';
 import { filesIn, makeList, toText, withVersion } from '../tools/update-version.mjs';
 
 const at = (path) => new URL(`../${path}`, import.meta.url);
@@ -51,7 +51,7 @@ for (const deck of bigDecks) {
 }
 
 test('the big Claude decks each have an easy, a medium and a hard one', () => {
-  const claude = decks.filter((deck) => deck.group === 'Claude versions');
+  const claude = decks.filter((deck) => deck.group === 'Claude versions' && deck.id !== DIRECTORS_DECK);
   assert.equal(claude.length, 8);
   assert.deepEqual(levelDecks, LEVELS.flatMap((level) => {
     const label = `${level[0].toUpperCase()}${level.slice(1)}`;
@@ -60,6 +60,14 @@ test('the big Claude decks each have an easy, a medium and a hard one', () => {
     }));
   }));
   assert.deepEqual(list('decks/levels/').sort(), claude.map((deck) => deck.file).sort());
+});
+
+test('Claude Movies has only titles, and the deck with directors has the same films in the same order', () => {
+  const films = cardsOf(decks.find((deck) => deck.id === 'claude-movies'));
+  const directed = cardsOf(decks.find((deck) => deck.id === DIRECTORS_DECK));
+  assert.deepEqual(films.filter((card) => card.detail), []);
+  assert.deepEqual(directed.filter((card) => !/^Directed by \S/.test(card.detail)), []);
+  assert.deepEqual(directed.map((card) => card.name), films.map((card) => card.name));
 });
 
 for (const file of new Set(levelDecks.map((deck) => deck.file))) {

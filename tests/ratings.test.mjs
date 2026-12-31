@@ -67,10 +67,10 @@ test('ratings survive a restart, in the agreed shape', () => {
   assert.ok(!ratings.has('movies'));
 });
 
-test('the films by level have the same ratings, and other decks have none', () => {
+test('the films by level and with directors have the same ratings, and other decks have none', () => {
   const ratings = createRatings(fakeBackend());
   ratings.useLink(link('11220033'), NAMES);
-  for (const id of ['claude-movies-easy', 'claude-movies-medium', 'claude-movies-hard']) {
+  for (const id of ['claude-movies-easy', 'claude-movies-medium', 'claude-movies-hard', 'claude-movies-directors']) {
     assert.ok(ratings.has(id), id);
     assert.equal(ratings.get(id, 'Film A'), 1.1, id);
   }

@@ -6,13 +6,20 @@ export const keyOf = (card) => wordKey(card.name);
 
 export const LEVELS = ['easy', 'medium', 'hard'];
 const BIGGER = 'claude-';
+/** The films of Claude Movies again, with the director as small text. */
+export const DIRECTORS_DECK = 'claude-movies-directors';
 const LEVEL_AT_END = new RegExp(`-(${LEVELS.join('|')})$`);
 
-/** `x`, `claude-x` and `claude-x-easy`, `-medium` and `-hard` are a family: a word seen in one counts as seen in all. */
+/**
+ * `x`, `claude-x` and `claude-x-easy`, `-medium` and `-hard` are a family: a word seen in one counts as seen in all.
+ * The deck with directors is in the family of the movies.
+ */
 export function familyOf(deckId) {
+  if (deckId === DIRECTORS_DECK) return familyOf('movies');
   const original = deckId.startsWith(BIGGER) ? deckId.slice(BIGGER.length).replace(LEVEL_AT_END, '') : deckId;
   const bigger = BIGGER + original;
-  return [original, bigger, ...LEVELS.map((level) => `${bigger}-${level}`)];
+  const more = original === 'movies' ? [DIRECTORS_DECK] : [];
+  return [original, bigger, ...LEVELS.map((level) => `${bigger}-${level}`), ...more];
 }
 
 /**
