@@ -40,9 +40,10 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
 
 - Tap the deck on the main menu to choose another: the decks are in groups, and each says how many words are left.
   **Surprise me** picks a random one that you have not finished.
-- 65 decks:
+- 66 decks:
   - **Your originals** and **Claude versions**: Characters, D&D, Harder Science, Movies, Science, TV Shows,
     Video Game Characters and Video Games, each with a bigger "Claude" version.
+    **Claude Movies with Directors** has the films of Claude Movies with the director under each title.
   - **Claude: Easy**, **Medium** and **Hard**: every Claude deck split by difficulty. Some words are in two of them.
   - **Pictures**: Movie Scenes, Video Game Scenes, Emoji Movies, Book Covers, Silly Scenes, Flags and Famous Art.
   - **New ways to play**: Act It Out, Do It Like..., Don't Say It, Sounds Only, Hum It and Movie Quotes.
@@ -55,9 +56,9 @@ Play it at <https://ecoles2718.github.io/CharadesGame/>
   a word that is in several decks comes up once, and each mix has its own high scores.
 - In a mix, each card says which deck it is from and, if the decks are played differently, how to play it.
 - Skipped words, and the one showing when the time runs out, come up again in a later round.
-- A word guessed in a deck does not come up in its matching ones either, such as Movies, Claude Movies and
-  Claude Movies (Easy).
-- Claude Movies shows the director, and can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
+- A word guessed in a deck does not come up in its matching ones either, such as Movies, Claude Movies,
+  Claude Movies with Directors and Claude Movies (Easy).
+- Claude Movies, with or without directors, can show [IMDb ratings](#film-ratings-in-claude-movies) kept only on your phone.
 - **Edit decks** on the main menu: make your own decks, and add or remove words in any deck. Removed words can be put back.
   These changes stay on that phone, unless you share a deck.
 - **Share a deck** that you made, with its photos: open it in **Edit decks** and tap **Share**. On the other phone, save
@@ -120,7 +121,8 @@ are a family: a word seen in one counts as seen in all of them.
 
 A deck with `"file": "claude-movies.txt", "level": "easy"` has some of the words in that file. Which ones is in
 `decks/levels/claude-movies.txt`, with a line for every word of the deck in the same order, such as `Jaws | easy`,
-or `Alien | easy medium` for a word that is in two levels. After changing a word in a Claude deck, change it there too.
+or `Alien | easy medium` for a word that is in two levels. After changing a word in a Claude deck, change it there too, and
+a film of Claude Movies also in `decks/claude-movies-directors.txt`.
 
 ### Pictures for a deck
 
@@ -156,7 +158,7 @@ game says so. The game checks everything in a file and makes the photos again be
 
 ## Film ratings in Claude Movies
 
-Claude Movies shows the director under each film. It can also show IMDb ratings, but these are for
+Claude Movies, its level decks and Claude Movies with Directors can show IMDb ratings, but these are for
 personal use only and must not be published, so they are **never in this repo**, not even in the tests.
 A private link loads them once, and they are then kept on that phone only:
 

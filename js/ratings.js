@@ -1,11 +1,11 @@
 // Film ratings for Claude Movies. They are private: a link brings them to the phone and they stay there,
 // so no rating is ever in this repo. Bad or missing data reads as none, and nothing here throws.
-import { LEVELS } from './words.js';
+import { DIRECTORS_DECK, LEVELS } from './words.js';
 
 /** The deck that a link is made for. */
 export const RATED_DECK = 'claude-movies';
-/** The decks that show them: that one, and the same films by level. */
-const SHOWN_IN = [RATED_DECK, ...LEVELS.map((level) => `${RATED_DECK}-${level}`)];
+/** The decks that show them: that one, and the same films by level and with directors. */
+const SHOWN_IN = [RATED_DECK, ...LEVELS.map((level) => `${RATED_DECK}-${level}`), DIRECTORS_DECK];
 
 const KEY = 'emilys-charades:ratings';
 const PREFIX = '#ratings=';

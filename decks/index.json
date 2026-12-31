@@ -11,6 +11,7 @@
   {"id": "claude-dnd", "name": "Claude D&D", "file": "claude-dnd.txt", "group": "Claude versions"},
   {"id": "claude-harder-science", "name": "Claude Harder Science", "file": "claude-harder-science.txt", "group": "Claude versions"},
   {"id": "claude-movies", "name": "Claude Movies", "file": "claude-movies.txt", "group": "Claude versions"},
+  {"id": "claude-movies-directors", "name": "Claude Movies with Directors", "file": "claude-movies-directors.txt", "group": "Claude versions"},
   {"id": "claude-science", "name": "Claude Science", "file": "claude-science.txt", "group": "Claude versions"},
   {"id": "claude-tv-shows", "name": "Claude TV Shows", "file": "claude-tv-shows.txt", "group": "Claude versions"},
   {"id": "claude-video-game-characters", "name": "Claude Video Game Characters", "file": "claude-video-game-characters.txt", "group": "Claude versions"},

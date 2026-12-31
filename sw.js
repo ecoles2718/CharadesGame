@@ -3,7 +3,7 @@
 // Other projects can share this github.io origin, so only touch caches with our prefix.
 const PREFIX = 'emilys-charades-';
 // Ends with a hash of all FILES. Phones only get a new version if it changes: run tools/update-version.mjs.
-const CACHE = PREFIX + 'v11-c29a19f581';
+const CACHE = PREFIX + 'v11-fbb1692291';
 // The pictures of the decks. They stay when the app is updated, and js/picture-cache.js keeps them up to date.
 const PICTURES = PREFIX + 'pictures';
 const TIMEOUT_MS = 2000;
@@ -58,6 +58,7 @@ const FILES = [
   'decks/claude-dnd.txt',
   'decks/claude-harder-science.txt',
   'decks/claude-movies.txt',
+  'decks/claude-movies-directors.txt',
   'decks/claude-science.txt',
   'decks/claude-tv-shows.txt',
   'decks/claude-video-game-characters.txt',
